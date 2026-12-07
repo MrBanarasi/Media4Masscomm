@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media 4 Masscomm Pvt. Ltd. | Events, Exhibitions & Site Branding</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold-light: #f6e27a;
+      --gold-mid: #d4af37;
+      --gold-dark: #996515;
+      --bg-black: #070709;
+      --bg-card: #101014;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: #f5f5f7;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', serif;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f6e27a 0%, #d4af37 45%, #aa771c 75%, #f6e27a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-border {
+      border-color: rgba(212, 175, 55, 0.28);
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.14);
+    }
+
+    /* Marquee Keyframes */
+    @keyframes scrollLeftToRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+
+    @keyframes scrollRightToLeft {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-wrapper {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 1.25rem;
+    }
+
+    .marquee-ltr {
+      animation: scrollLeftToRight 34s linear infinite;
+    }
+
+    .marquee-rtl {
+      animation: scrollRightToLeft 34s linear infinite;
+    }
+
+    .marquee-ltr-slow {
+      animation: scrollLeftToRight 42s linear infinite;
+    }
+
+    .marquee-rtl-slow {
+      animation: scrollRightToLeft 42s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Subtle Hero Ambient Spotlight */
+    .hero-spotlight {
+      background: radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.18) 0%, rgba(7, 7, 9, 0) 65%);
+    }
+
+    /* Clean Image Card Hover */
+    .clean-img-card img {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .clean-img-card:hover img {
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-black">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-md border-b gold-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Left: Company Logo -->
+      <a href="#home" class="flex items-center gap-3 shrink-0">
+        <div class="w-11 h-11 rounded-full border-2 border-amber-400 flex items-center justify-center bg-gradient-to-br from-amber-500/20 to-black shadow-lg">
+          <span class="font-display font-bold text-amber-300 text-sm tracking-tighter">M4M</span>
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-base sm:text-lg tracking-wider gold-gradient-text block">MEDIA 4 MASSCOMM</span>
+          <span class="text-[10px] tracking-[0.25em] text-zinc-400 uppercase block">Pvt. Ltd.</span>
+        </div>
+      </a>
+
+      <!-- Center: Navigation Menu -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-300">
+        <a href="#home" data-i18n="nav_home" class="hover:text-amber-400 transition">Home</a>
+        <a href="#about" data-i18n="nav_about" class="hover:text-amber-400 transition">About</a>
+        <a href="#service" data-i18n="nav_service" class="hover:text-amber-400 transition">Service</a>
+        <a href="#our-work" data-i18n="nav_work" class="hover:text-amber-400 transition">Our Work</a>
+        <a href="#team" data-i18n="nav_team" class="hover:text-amber-400 transition">Team</a>
+        <a href="#contact" data-i18n="nav_contact" class="hover:text-amber-400 transition">Contact Us</a>
+        <a href="#career" data-i18n="nav_career" class="hover:text-amber-400 transition">Career</a>
+      </nav>
+
+      <!-- Right Corner: Language Switcher + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <select id="langSwitcher" aria-label="Language"
+            class="bg-zinc-900/90 text-amber-300 border gold-border rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:border-amber-400 cursor-pointer">
+            <option value="en">English</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+          </select>
+        </div>
+
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg border gold-border text-amber-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-zinc-950 border-b gold-border px-6 py-4 space-y-3 text-sm">
+      <a href="#home" data-i18n="nav_home" class="block py-1 text-zinc-200 hover:text-amber-400">Home</a>
+      <a href="#about" data-i18n="nav_about" class="block py-1 text-zinc-200 hover:text-amber-400">About</a>
+      <a href="#service" data-i18n="nav_service" class="block py-1 text-zinc-200 hover:text-amber-400">Service</a>
+      <a href="#our-work" data-i18n="nav_work" class="block py-1 text-zinc-200 hover:text-amber-400">Our Work</a>
+      <a href="#team" data-i18n="nav_team" class="block py-1 text-zinc-200 hover:text-amber-400">Team</a>
+      <a href="#contact" data-i18n="nav_contact" class="block py-1 text-zinc-200 hover:text-amber-400">Contact Us</a>
+      <a href="#career" data-i18n="nav_career" class="block py-1 text-zinc-200 hover:text-amber-400">Career</a>
+    </div>
+  </header>
+
+  <main id="websiteContent" class="pt-20">
+
+    <!-- ==================== 1. WELCOME HERO ==================== -->
+    <section id="home" class="relative min-h-[82vh] flex items-center justify-center text-center px-4 hero-spotlight border-b gold-border">
+      <div class="max-w-4xl mx-auto py-20">
+        <p data-i18n="hero_tag" class="text-xs sm:text-sm uppercase tracking-[0.35em] text-amber-400 mb-5">
+          Events • Exhibitions • Site Branding
+        </p>
+        <h1 data-i18n="hero_title" class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-tight mb-6">
+          Welcome to <span class="gold-gradient-text">Media 4 Masscomm</span>
+        </h1>
+        <p data-i18n="hero_sub" class="text-zinc-400 text-base sm:text-xl max-w-2xl mx-auto mb-10">
+          Empowering brands across India with unforgettable corporate events, bespoke exhibitions, RWA activations, and architectural site branding.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="#our-work" data-i18n="hero_cta_work" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-sm tracking-wide hover:brightness-110 transition">
+            Explore Our Work
+          </a>
+          <a href="#contact" data-i18n="hero_cta_contact" class="px-8 py-3.5 rounded-full border gold-border text-amber-300 font-semibold text-sm tracking-wide hover:bg-amber-400/10 transition">
+            Get In Touch
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CLIENT LOGOS (3 LINES: LTR, RTL, LTR) ==================== -->
+    <section class="py-16 bg-zinc-950/70 border-b gold-border">
+      <div class="max-w-7xl mx-auto px-4 mb-10 text-center">
+        <h2 data-i18n="clients_heading" class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text">
+          Our Esteemed Clients
+        </h2>
+      </div>
+
+      <div class="space-y-5">
+        <!-- Line 1: Left to Right -->
+        <div class="marquee-wrapper">
+          <div id="clientRow1" class="marquee-track marquee-ltr"></div>
+        </div>
+        <!-- Line 2: Right to Left -->
+        <div class="marquee-wrapper">
+          <div id="clientRow2" class="marquee-track marquee-rtl"></div>
+        </div>
+        <!-- Line 3: Left to Right -->
+        <div class="marquee-wrapper">
+          <div id="clientRow3" class="marquee-track marquee-ltr"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ABOUT + EXPERIENCE & WORK DONE ==================== -->
+    <section id="about" class="py-20 border-b gold-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-14">
+          <h2 data-i18n="about_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text mb-4">
+            Experience & Work Done
+          </h2>
+          <p data-i18n="about_text" class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+            Media 4 Masscomm Pvt. Ltd. is a full-service experiential marketing, event production, exhibition fabrication, and site branding agency delivering end-to-end execution across India.
+          </p>
+        </div>
+
+        <!-- 4 Experience & Work Done Counters -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-zinc-900/60 border gold-border rounded-2xl p-7 text-center gold-glow">
+            <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">12+</div>
+            <div data-i18n="stat_exp" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Years Experience</div>
+          </div>
+          <div class="bg-zinc-900/60 border gold-border rounded-2xl p-7 text-center gold-glow">
+            <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">650+</div>
+            <div data-i18n="stat_projects" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Work Done</div>
+          </div>
+          <div class="bg-zinc-900/60 border gold-border rounded-2xl p-7 text-center gold-glow">
+            <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">45+</div>
+            <div data-i18n="stat_clients" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Enterprise Brands</div>
+          </div>
+          <div class="bg-zinc-900/60 border gold-border rounded-2xl p-7 text-center gold-glow">
+            <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">25+</div>
+            <div data-i18n="stat_cities" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Cities Across India</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SERVICES (4 CORE PILLARS) ==================== -->
+    <section id="service" class="py-20 bg-zinc-950/60 border-b gold-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 data-i18n="services_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
+            Our Core Services
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
+            <span class="text-amber-400 font-display text-xl font-bold">01</span>
+            <h3 data-i18n="srv_1" class="font-display text-xl font-bold text-white mt-2 mb-2">Events</h3>
+            <p data-i18n="srv_1_desc" class="text-zinc-400 text-sm">Corporate launches, channel partner meets, award galas, sound & stage lighting.</p>
+          </div>
+          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
+            <span class="text-amber-400 font-display text-xl font-bold">02</span>
+            <h3 data-i18n="srv_2" class="font-display text-xl font-bold text-white mt-2 mb-2">Exhibitions</h3>
+            <p data-i18n="srv_2_desc" class="text-zinc-400 text-sm">Custom 3D pavilions, expo stalls, and anamorphic LED installations.</p>
+          </div>
+          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
+            <span class="text-amber-400 font-display text-xl font-bold">03</span>
+            <h3 data-i18n="srv_3" class="font-display text-xl font-bold text-white mt-2 mb-2">RWA Activity</h3>
+            <p data-i18n="srv_3_desc" class="text-zinc-400 text-sm">Residential society carnivals, marathons, sports tournaments & live engagement.</p>
+          </div>
+          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
+            <span class="text-amber-400 font-display text-xl font-bold">04</span>
+            <h3 data-i18n="srv_4" class="font-display text-xl font-bold text-white mt-2 mb-2">Site Branding</h3>
+            <p data-i18n="srv_4_desc" class="text-zinc-400 text-sm">Architectural facades, backlit LED signage, totems, and OOH hoardings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. WORK GALLERY (6 ROWS ALTERNATING LTR / RTL, NO TEXT ON IMAGES) ==================== -->
+    <section id="our-work" class="py-20 border-b gold-border">
+      <div class="max-w-7xl mx-auto px-4 mb-12 text-center">
+        <h2 data-i18n="marquee_gallery_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
+          Work Showcase Stream
+        </h2>
+      </div>
+
+      <div id="sixRowMarqueeContainer" class="space-y-5">
+        <!-- 6 alternating rows injected cleanly via JS (6 images per row, zero text) -->
+      </div>
+    </section>
+
+    <!-- ==================== 6. WORK LINKS (INSTAGRAM REELS) ==================== -->
+    <section class="py-16 bg-zinc-950/80 border-b gold-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <h2 data-i18n="reels_heading" class="font-display text-2xl sm:text-4xl font-bold gold-gradient-text">
+            Live Work & Instagram Reels
+          </h2>
+        </div>
+
+        <div id="reelLinksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Reel links injected via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. 3D RENDER IMAGE vs ACTUAL WORK ==================== -->
+    <section class="py-20 border-b gold-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <h2 data-i18n="render_actual_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
+              3D Render vs Actual Work
+            </h2>
+          </div>
+          <div class="flex items-center gap-6 text-xs uppercase tracking-widest">
+            <span class="flex items-center gap-2 text-amber-300">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span data-i18n="label_3d">3D Render</span>
+            </span>
+            <span class="flex items-center gap-2 text-emerald-400">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span data-i18n="label_actual">Actual Work</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Paired 3D Render & Actual Execution Cards (Zero Text on Images) -->
+        <div id="renderVsActualGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. PROPER IMAGE GALLERY (REMAINING IMAGES, ZERO TEXT/DESCRIPTION) ==================== -->
+    <section class="py-20 bg-zinc-950/60 border-b gold-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 data-i18n="full_gallery_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
+            Complete Image Gallery
+          </h2>
+        </div>
+
+        <!-- Pure Image Grid (No text or descriptions on images) -->
+        <div id="remainingGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. LEADERSHIP TEAM ==================== -->
+    <section id="team" class="py-20 border-b gold-border">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 data-i18n="team_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
+            Leadership Team
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 flex items-center gap-5">
+            <img id="teamImg1" src="" alt="Mr. Sunil Negi" class="w-24 h-24 rounded-xl object-cover border gold-border shrink-0" />
+            <div>
+              <h3 class="font-display text-xl font-bold text-white">Mr. Sunil Negi</h3>
+              <p class="text-amber-400 text-sm font-medium mt-1">Director – Operations</p>
+              <p class="text-zinc-400 text-xs mt-2">12+ Years in Event Production & Logistics</p>
+            </div>
+          </div>
+
+          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 flex items-center gap-5">
+            <img id="teamImg2" src="" alt="Mr. Shubham Varshney" class="w-24 h-24 rounded-xl object-cover border gold-border shrink-0" />
+            <div>
+              <h3 class="font-display text-xl font-bold text-white">Mr. Shubham Varshney</h3>
+              <p class="text-amber-400 text-sm font-medium mt-1">Director – Business</p>
+              <p class="text-zinc-400 text-xs mt-2">7+ Years in Brand Strategy & Corporate Events</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. TESTIMONIALS ==================== -->
+    <section class="py-20 bg-zinc-950/70 border-b gold-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 data-i18n="testimonial_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
+            Client Testimonials
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-7">
+            <div class="text-amber-400 text-lg mb-3">★★★★★</div>
+            <p class="text-zinc-300 text-sm leading-relaxed mb-5">
+              "Media 4 Masscomm executed our Grand Allotment Day and Channel Partner Meet with zero flaws. Their 3D visualization matched the final stage 100%."
+            </p>
+            <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Senior Marketing Lead — Real Estate</div>
+          </div>
+
+          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-7">
+            <div class="text-amber-400 text-lg mb-3">★★★★★</div>
+            <p class="text-zinc-300 text-sm leading-relaxed mb-5">
+              "From perimeter site branding to backlit architectural signage across Gurugram and Bengaluru, their fabrication finish and speed are unmatched."
+            </p>
+            <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Brand Head — Infrastructure & Realty</div>
+          </div>
+
+          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-7">
+            <div class="text-amber-400 text-lg mb-3">★★★★★</div>
+            <p class="text-zinc-300 text-sm leading-relaxed mb-5">
+              "Their Anamorphic LED installation and exhibition booth drew the highest footfall at our national launch showcase."
+            </p>
+            <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold">National Events Manager — Automotive</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 11. CONTACT US & CAREER ==================== -->
+    <section id="contact" class="py-20 border-b gold-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10">
+        
+        <!-- Contact Us -->
+        <div class="bg-zinc-900/60 border gold-border rounded-2xl p-8">
+          <h2 data-i18n="contact_heading" class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text mb-3">
+            Contact Us
+          </h2>
+          <p class="text-zinc-400 text-sm mb-6">
+            101, 1st Floor, Vipul Business Park, Central Park II Road, Vipul World, Sector 48, Gurugram, Haryana, India
+          </p>
+          <form onsubmit="event.preventDefault(); alert('Thank you! Media 4 Masscomm team will contact you shortly.');" class="space-y-4">
+            <input type="text" required placeholder="Your Name" class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+            <input type="email" required placeholder="Work Email" class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+            <select class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-amber-400">
+              <option>Corporate Event / Launch</option>
+              <option>Exhibition / Anamorphic LED</option>
+              <option>RWA Activity</option>
+              <option>Site Branding & OOH</option>
+            </select>
+            <textarea rows="3" placeholder="Project Details" class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
+            <button type="submit" data-i18n="btn_send" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-sm hover:brightness-110 transition">
+              Send Inquiry
+            </button>
+          </form>
+        </div>
+
+        <!-- Career -->
+        <div id="career" class="bg-zinc-900/60 border gold-border rounded-2xl p-8">
+          <h2 data-i18n="career_heading" class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text mb-3">
+            Career at M4M
+          </h2>
+          <p class="text-zinc-400 text-sm mb-6">
+            Join our creative, 3D visualization, production, and client servicing team.
+          </p>
+          <form onsubmit="event.preventDefault(); alert('Application submitted! Our HR team will review your profile.');" class="space-y-4">
+            <input type="text" required placeholder="Full Name" class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+            <input type="tel" required placeholder="Phone Number" class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+            <select class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-amber-400">
+              <option>3D Event & Exhibition Designer</option>
+              <option>Graphic Designer</option>
+              <option>Event Operations Executive</option>
+              <option>Client Servicing / Business Development</option>
+            </select>
+            <input type="url" placeholder="Portfolio / Resume Link (Google Drive / Behance)" class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+            <button type="submit" data-i18n="btn_apply" class="w-full py-3.5 rounded-xl border border-amber-400 text-amber-300 font-semibold text-sm hover:bg-amber-400 hover:text-black transition">
+              Apply Now
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-black py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <span class="font-display font-bold text-lg gold-gradient-text">MEDIA 4 MASSCOMM PVT. LTD.</span>
+        <p class="text-zinc-500 text-xs mt-1">Sector 48, Gurugram, Haryana, India • @media4masscom_pvtltd</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <button id="downloadPdfBtn" class="px-5 py-2.5 rounded-full border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">
+          Download Website PDF
+        </button>
+        <a href="#home" class="text-xs text-zinc-400 hover:text-amber-300">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT: GALLERY DATA, MARQUEES, 3D vs ACTUAL & MULTILINGUAL ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * CENTRALIZED PHOTO & LINK CONFIGURATION
+     * Replace any URL below with your own hosted company images later.
+     * =========================================================================
+     */
+    const GALLERY_CONFIG = {
+      clients: [
+        "GODREJ PROPERTIES", "EMAAR INDIA", "SOBHA REALTY", "BPTP",
+        "BRIGADE GROUP", "ELDECO", "ALPHACORP", "SILVERGLADES",
+        "SMART WORLD", "VREDESTEIN TYRES", "ROOTS DEVELOPERS", "KALPATARU"
+      ],
+
+      // 6 Rows x 6 Images = 36 slots for the alternating 6-row marquee (no text on images)
+      sixRowImages: [
+        // Row 1 (Left -> Right)
+        [
+          "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=700&q=80"
+        ],
+        // Row 2 (Right -> Left)
+        [
+          "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1561489396-888724a1543d?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80"
+        ],
+        // Row 3 (Left -> Right)
+        [
+          "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=700&q=80"
+        ],
+        // Row 4 (Right -> Left)
+        [
+          "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=80"
+        ],
+        // Row 5 (Left -> Right)
+        [
+          "https://images.unsplash.com/photo-1551818255-e6e10975bc17?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1560439514-4e9645039924?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1591115765373-5207764f72e7?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=700&q=80"
+        ],
+        // Row 6 (Right -> Left)
+        [
+          "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=700&q=80"
+        ]
+      ],
+
+      // Official Instagram Reel Links from M4M Profile
+      workReels: [
+        { title: "Grand Allotment Day – Godrej Zenith", url: "https://www.instagram.com/reel/C9M1uOBSWZg/" },
+        { title: "Channel Partner Meet – Sobha Realty", url: "https://www.instagram.com/reel/DFfkZ6yTqAr/" },
+        { title: "Anamorphic LED Projection – Vredestein Tyres", url: "https://www.instagram.com/reel/C9ARdocyY4i/" },
+        { title: "Anamorphic LED Projection – Godrej Riverine", url: "https://www.instagram.com/reel/DGun_1pp-Wy/" },
+        { title: "Channel Partner Meet – Godrej Aristocrat", url: "https://www.instagram.com/reel/DDwXJLTTLwQ/" },
+        { title: "Grand Allotment Day – Godrej Vrikshya", url: "https://www.instagram.com/reel/C-j22jKJ6NN/" },
+        { title: "Grand Allotment Day – Godrej Jardinia", url: "https://www.instagram.com/reel/C99HhdKpNXL/" },
+        { title: "#RunWithBPTP Marathon – Surajkund", url: "https://www.instagram.com/reel/C9CPO71SY8R/" },
+        { title: "Sales Gallery – The Legacy by Silverglades", url: "https://www.instagram.com/reel/C_uhdKhJsHC/" }
+      ],
+
+      // Paired 3D Render vs Actual Execution Images (Zero text rendered on top of images)
+      renderVsActual: [
+        {
+          renderImg: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80",
+          actualImg: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          renderImg: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+          actualImg: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          renderImg: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
+          actualImg: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          renderImg: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80",
+          actualImg: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80"
+        }
+      ],
+
+      // Remaining Pure Image Gallery (Zero text or description on images)
+      remainingImages: [
+        "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1561489396-888724a1543d?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1551818255-e6e10975bc17?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=700&q=80"
+      ],
+
+      team: {
+        director1: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+        director2: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80"
+      }
+    };
+
+    // 1. Render 3 Client Logo Marquee Rows (LTR, RTL, LTR)
+    function renderClientRows() {
+      const rows = [
+        document.getElementById("clientRow1"),
+        document.getElementById("clientRow2"),
+        document.getElementById("clientRow3")
+      ];
+      rows.forEach((rowEl, idx) => {
+        const shifted = [...GALLERY_CONFIG.clients.slice(idx * 3), ...GALLERY_CONFIG.clients.slice(0, idx * 3)];
+        const doubled = [...shifted, ...shifted];
+        rowEl.innerHTML = doubled.map(name => `
+          <div class="px-8 py-4 rounded-xl bg-zinc-900/90 border gold-border flex items-center justify-center min-w-[210px]">
+            <span class="font-display text-sm sm:text-base font-bold tracking-widest text-amber-300">${name}</span>
+          </div>
+        `).join("");
+      });
+    }
+
+    // 2. Render 6-Row Alternating Photo Marquee (LTR, RTL, LTR, RTL, LTR, RTL — No Text on Images)
+    function renderSixRowGallery() {
+      const container = document.getElementById("sixRowMarqueeContainer");
+      container.innerHTML = GALLERY_CONFIG.sixRowImages.map((rowImgs, rowIndex) => {
+        const directionClass = rowIndex % 2 === 0 ? "marquee-ltr-slow" : "marquee-rtl-slow";
+        const doubled = [...rowImgs, ...rowImgs];
+        const cards = doubled.map(src => `
+          <div class="clean-img-card w-64 sm:w-72 h-44 sm:h-48 rounded-xl overflow-hidden border gold-border bg-zinc-900 shrink-0">
+            <img src="${src}" alt="" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+        `).join("");
+        return `
+          <div class="marquee-wrapper">
+            <div class="marquee-track ${directionClass}">
+              ${cards}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 3. Render Instagram Work Reel Links
+    function renderReelLinks() {
+      const grid = document.getElementById("reelLinksGrid");
+      grid.innerHTML = GALLERY_CONFIG.workReels.map((item, i) => `
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+           class="group flex items-center justify-between p-4 rounded-xl bg-zinc-900/70 border gold-border hover:border-amber-400 transition">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-9 h-9 rounded-full bg-amber-400/15 border gold-border flex items-center justify-center text-amber-400 text-xs font-bold shrink-0">
+              ▶
+            </span>
+            <span class="text-sm font-medium text-zinc-200 group-hover:text-amber-300 truncate">${item.title}</span>
+          </div>
+          <span class="text-xs text-amber-400 ml-3 shrink-0">Reel ↗</span>
+        </a>
+      `).join("");
+    }
+
+    // 4. Render 3D Render vs Actual Work Pairs (Zero Text on Images)
+    function render3DVsActual() {
+      const grid = document.getElementById("renderVsActualGrid");
+      grid.innerHTML = GALLERY_CONFIG.renderVsActual.map(pair => `
+        <div class="bg-zinc-900/60 border gold-border rounded-2xl p-3 grid grid-cols-2 gap-3 gold-glow">
+          <div class="clean-img-card aspect-[4/3] rounded-xl overflow-hidden bg-black">
+            <img src="${pair.renderImg}" alt="" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <div class="clean-img-card aspect-[4/3] rounded-xl overflow-hidden bg-black">
+            <img src="${pair.actualImg}" alt="" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // 5. Render Remaining Image Gallery (Zero Text or Description on Images)
+    function renderRemainingGallery() {
+      const grid = document.getElementById("remainingGalleryGrid");
+      grid.innerHTML = GALLERY_CONFIG.remainingImages.map(src => `
+        <div class="clean-img-card aspect-[4/3] rounded-xl overflow-hidden border gold-border bg-zinc-900">
+          <img src="${src}" alt="" loading="lazy" class="w-full h-full object-cover" />
+        </div>
+      `).join("");
+    }
+
+    // 6. Multilingual Dictionary (English Default, Hindi, Tamil)
+    const TRANSLATIONS = {
+      en: {
+        nav_home: "Home",
+        nav_about: "About",
+        nav_service: "Service",
+        nav_work: "Our Work",
+        nav_team: "Team",
+        nav_contact: "Contact Us",
+        nav_career: "Career",
+        hero_tag: "Events • Exhibitions • Site Branding",
+        hero_title: 'Welcome to <span class="gold-gradient-text">Media 4 Masscomm</span>',
+        hero_sub: "Empowering brands across India with unforgettable corporate events, bespoke exhibitions, RWA activations, and architectural site branding.",
+        hero_cta_work: "Explore Our Work",
+        hero_cta_contact: "Get In Touch",
+        clients_heading: "Our Esteemed Clients",
+        about_heading: "Experience & Work Done",
+        about_text: "Media 4 Masscomm Pvt. Ltd. is a full-service experiential marketing, event production, exhibition fabrication, and site branding agency delivering end-to-end execution across India.",
+        stat_exp: "Years Experience",
+        stat_projects: "Work Done",
+        stat_clients: "Enterprise Brands",
+        stat_cities: "Cities Across India",
+        services_heading: "Our Core Services",
+        srv_1: "Events",
+        srv_1_desc: "Corporate launches, channel partner meets, award galas, sound & stage lighting.",
+        srv_2: "Exhibitions",
+        srv_2_desc: "Custom 3D pavilions, expo stalls, and anamorphic LED installations.",
+        srv_3: "RWA Activity",
+        srv_3_desc: "Residential society carnivals, marathons, sports tournaments & live engagement.",
+        srv_4: "Site Branding",
+        srv_4_desc: "Architectural facades, backlit LED signage, totems, and OOH hoardings.",
+        marquee_gallery_heading: "Work Showcase Stream",
+        reels_heading: "Live Work & Instagram Reels",
+        render_actual_heading: "3D Render vs Actual Work",
+        label_3d: "3D Render",
+        label_actual: "Actual Work",
+        full_gallery_heading: "Complete Image Gallery",
+        team_heading: "Leadership Team",
+        testimonial_heading: "Client Testimonials",
+        contact_heading: "Contact Us",
+        career_heading: "Career at M4M",
+        btn_send: "Send Inquiry",
+        btn_apply: "Apply Now"
+      },
+      hi: {
+        nav_home: "होम",
+        nav_about: "हमारे बारे में",
+        nav_service: "सेवाएं",
+        nav_work: "हमारा काम",
+        nav_team: "टीम",
+        nav_contact: "संपर्क करें",
+        nav_career: "करियर",
+        hero_tag: "इवेंट्स • एग्जीबिशन • साइट ब्रांडिंग",
+        hero_title: '<span class="gold-gradient-text">मीडिया 4 मासकॉम</span> में आपका स्वागत है',
+        hero_sub: "पूरे भारत में कॉर्पोरेट इवेंट्स, भव्य एग्जीबिशन, आरडब्ल्यूए एक्टिविटी और प्रीमियम साइट ब्रांडिंग के साथ आपके ब्रांड को नई ऊंचाई देते हैं।",
+        hero_cta_work: "हमारा काम देखें",
+        hero_cta_contact: "संपर्क करें",
+        clients_heading: "हमारे सम्मानित क्लाइंट्स",
+        about_heading: "अनुभव और किया गया कार्य",
+        about_text: "मीडिया 4 मासकॉम प्रा. लि. एक संपूर्ण इवेंट प्रोडक्शन, एग्जीबिशन फैब्रिकेशन और साइट ब्रांडिंग एजेंसी है जो पूरे भारत में सेवाएं प्रदान करती है।",
+        stat_exp: "वर्षों का अनुभव",
+        stat_projects: "पूर्ण प्रोजेक्ट्स",
+        stat_clients: "प्रमुख ब्रांड्स",
+        stat_cities: "शहरों में उपस्थिति",
+        services_heading: "हमारी प्रमुख सेवाएं",
+        srv_1: "इवेंट्स",
+        srv_1_desc: "कॉर्पोरेट लॉन्च, चैनल पार्टनर मीट, अवार्ड शो, साउंड और स्टेज लाइटिंग।",
+        srv_2: "एग्जीबिशन",
+        srv_2_desc: "कस्टम 3D पवेलियन, एक्सपो स्टॉल और एनामॉर्फिक LED इंस्टॉलेशन।",
+        srv_3: "RWA एक्टिविटी",
+        srv_3_desc: "रेजिडेंशियल सोसाइटी कार्निवल, मैराथन और लाइव एंगेजमेंट।",
+        srv_4: "साइट ब्रांडिंग",
+        srv_4_desc: "आर्किटेक्चरल फसाड, बैकलिट LED साइनेज, टोटेम और आउटडोर ब्रांडिंग।",
+        marquee_gallery_heading: "वर्क गैलरी",
+        reels_heading: "लाइव वर्क और इंस्टाग्राम रील्स",
+        render_actual_heading: "3D रेंडर बनाम वास्तविक कार्य",
+        label_3d: "3D रेंडर",
+        label_actual: "वास्तविक कार्य",
+        full_gallery_heading: "संपूर्ण इमेज गैलरी",
+        team_heading: "नेतृत्व टीम",
+        testimonial_heading: "क्लाइंट अनुभव",
+        contact_heading: "संपर्क करें",
+        career_heading: "करियर",
+        btn_send: "संदेश भेजें",
+        btn_apply: "आवेदन करें"
+      },
+      ta: {
+        nav_home: "முகப்பு",
+        nav_about: "எங்களைப் பற்றி",
+        nav_service: "சேவைகள்",
+        nav_work: "எங்கள் படைப்புகள்",
+        nav_team: "குழு",
+        nav_contact: "தொடர்பு கொள்ள",
+        nav_career: "வேலைவாய்ப்பு",
+        hero_tag: "நிகழ்வுகள் • கண்காட்சிகள் • சைட் பிராண்டிங்",
+        hero_title: '<span class="gold-gradient-text">மீடியா 4 மாஸ்காம்</span> உங்களை வரவேற்கிறது',
+        hero_sub: "இந்தியா முழுவதும் கார்ப்பரேட் நிகழ்வுகள், கண்காட்சிகள், RWA செயல்பாடுகள் மற்றும் சைட் பிராண்டிங் மூலம் உங்கள் பிராண்டை மேம்படுத்துகிறோம்.",
+        hero_cta_work: "படைப்புகளைப் பார்க்க",
+        hero_cta_contact: "தொடர்பு கொள்ள",
+        clients_heading: "எங்கள் மதிப்புமிக்க வாடிக்கையாளர்கள்",
+        about_heading: "அனுபவம் மற்றும் சாதனைகள்",
+        about_text: "மீடியா 4 மாஸ்காம் பிரைவேட் லிமிடெட் இந்தியா முழுவதும் நிகழ்வு மேலாண்மை, கண்காட்சி வடிவமைப்பு மற்றும் சைட் பிராண்டிங் சேவைகளை வழங்குகிறது.",
+        stat_exp: "ஆண்டுகள் அனுபவம்",
+        stat_projects: "முடிக்கப்பட்ட திட்டங்கள்",
+        stat_clients: "முன்னணி பிராண்டுகள்",
+        stat_cities: "நகரங்களில் சேவை",
+        services_heading: "எங்கள் முக்கிய சேவைகள்",
+        srv_1: "நிகழ்வுகள்",
+        srv_1_desc: "கார்ப்பரேட் வெளியீடுகள், விருது விழாக்கள், ஒலி மற்றும் மேடை விளக்குகள்.",
+        srv_2: "கண்காட்சிகள்",
+        srv_2_desc: "3D அரங்குகள், எக்ஸ்போ ஸ்டால்கள் மற்றும் அனமார்பிக் LED காட்சிகள்.",
+        srv_3: "RWA செயல்பாடு",
+        srv_3_desc: "குடியிருப்பு சங்க விழாக்கள், மாரத்தான் மற்றும் நேரடி நிகழ்ச்சிகள்.",
+        srv_4: "சைட் பிராண்டிங்",
+        srv_4_desc: "LED சைனேஜ், டோட்டம்கள் மற்றும் வெளிப்புற விளம்பர பலகைகள்.",
+        marquee_gallery_heading: "படைப்புகள் தொகுப்பு",
+        reels_heading: "இன்ஸ்டாகிராம் ரீல்ஸ் இணைப்புகள்",
+        render_actual_heading: "3D வடிவமைப்பு மற்றும் நேரடி செயல்பாடு",
+        label_3d: "3D வடிவமைப்பு",
+        label_actual: "நேரடி செயல்பாடு",
+        full_gallery_heading: "முழு புகைப்பட தொகுப்பு",
+        team_heading: "தலைமைக் குழு",
+        testimonial_heading: "வாடிக்கையாளர் கருத்துக்கள்",
+        contact_heading: "தொடர்பு கொள்ள",
+        career_heading: "வேலைவாய்ப்பு",
+        btn_send: "அனுப்புக",
+        btn_apply: "விண்ணப்பிக்கவும்"
+      }
+    };
+
+    function applyLanguage(lang) {
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+    }
+
+    // Initialize everything on DOM load
+    document.addEventListener("DOMContentLoaded", () => {
+      renderClientRows();
+      renderSixRowGallery();
+      renderReelLinks();
+      render3DVsActual();
+      renderRemainingGallery();
+
+      document.getElementById("teamImg1").src = GALLERY_CONFIG.team.director1;
+      document.getElementById("teamImg2").src = GALLERY_CONFIG.team.director2;
+
+      // Language Switcher
+      const langSelect = document.getElementById("langSwitcher");
+      langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
+
+      // Mobile Menu Toggle
+      const mobileBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+
+      // Download PDF Button
+      document.getElementById("downloadPdfBtn").addEventListener("click", () => {
+        const element = document.getElementById("websiteContent");
+        html2pdf().set({
+          margin: 0.2,
+          filename: "Media_4_Masscomm_Profile_2026.pdf",
+          image: { type: "jpeg", quality: 0.92 },
+          html2canvas: { scale: 1.5, useCORS: true, backgroundColor: "#070709" },
+          jsPDF: { unit: "in", format: "a4", orientation: "portrait" }
+        }).from(element).save();
+      });
+    });
+  </script>
+</body>
+</html>
