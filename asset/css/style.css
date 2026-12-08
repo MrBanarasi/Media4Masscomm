@@ -33,13 +33,23 @@ body {
 
 /* Marquee Keyframes */
 @keyframes scrollLeftToRight {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0%); }
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0%);
+  }
 }
 
 @keyframes scrollRightToLeft {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .marquee-wrapper {
@@ -103,9 +113,17 @@ body {
 
 /* Continuous Auto-Playing 9:16 Reel Motion */
 @keyframes reelKenBurns {
-  0% { transform: scale(1) translate3d(0, 0, 0); }
-  50% { transform: scale(1.12) translate3d(-2%, -2%, 0); }
-  100% { transform: scale(1.04) translate3d(2%, 1%, 0); }
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.12) translate3d(-2%, -2%, 0);
+  }
+
+  100% {
+    transform: scale(1.04) translate3d(2%, 1%, 0);
+  }
 }
 
 .reel-slide-active {
