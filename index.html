@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +9,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --gold-light: #f6e27a;
@@ -45,13 +48,23 @@
 
     /* Marquee Keyframes */
     @keyframes scrollLeftToRight {
-      0% { transform: translateX(-50%); }
-      100% { transform: translateX(0%); }
+      0% {
+        transform: translateX(-50%);
+      }
+
+      100% {
+        transform: translateX(0%);
+      }
     }
 
     @keyframes scrollRightToLeft {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
+      0% {
+        transform: translateX(0%);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
     }
 
     .marquee-wrapper {
@@ -97,6 +110,7 @@
     .clean-img-card img {
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .clean-img-card:hover img {
       transform: scale(1.06);
     }
@@ -111,19 +125,22 @@
     }
   </style>
 </head>
+
 <body class="antialiased selection:bg-amber-400 selection:text-black">
 
   <!-- ==================== HEADER ==================== -->
   <header class="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-md border-b gold-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      
+
       <!-- Left: Company Logo -->
       <a href="#home" class="flex items-center gap-3 shrink-0">
-        <div class="w-11 h-11 rounded-full border-2 border-amber-400 flex items-center justify-center bg-gradient-to-br from-amber-500/20 to-black shadow-lg">
+        <div
+          class="w-11 h-11 rounded-full border-2 border-amber-400 flex items-center justify-center bg-gradient-to-br from-amber-500/20 to-black shadow-lg">
           <span class="font-display font-bold text-amber-300 text-sm tracking-tighter">M4M</span>
         </div>
         <div class="leading-tight">
-          <span class="font-display font-bold text-base sm:text-lg tracking-wider gold-gradient-text block">MEDIA 4 MASSCOMM</span>
+          <span class="font-display font-bold text-base sm:text-lg tracking-wider gold-gradient-text block">MEDIA 4
+            MASSCOMM</span>
           <span class="text-[10px] tracking-[0.25em] text-zinc-400 uppercase block">Pvt. Ltd.</span>
         </div>
       </a>
@@ -152,7 +169,7 @@
 
         <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg border gold-border text-amber-300">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
       </div>
@@ -173,22 +190,27 @@
   <main id="websiteContent" class="pt-20">
 
     <!-- ==================== 1. WELCOME HERO ==================== -->
-    <section id="home" class="relative min-h-[82vh] flex items-center justify-center text-center px-4 hero-spotlight border-b gold-border">
+    <section id="home"
+      class="relative min-h-[82vh] flex items-center justify-center text-center px-4 hero-spotlight border-b gold-border">
       <div class="max-w-4xl mx-auto py-20">
         <p data-i18n="hero_tag" class="text-xs sm:text-sm uppercase tracking-[0.35em] text-amber-400 mb-5">
           Events • Exhibitions • Site Branding
         </p>
-        <h1 data-i18n="hero_title" class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-tight mb-6">
+        <h1 data-i18n="hero_title"
+          class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-tight mb-6">
           Welcome to <span class="gold-gradient-text">Media 4 Masscomm</span>
         </h1>
         <p data-i18n="hero_sub" class="text-zinc-400 text-base sm:text-xl max-w-2xl mx-auto mb-10">
-          Empowering brands across India with unforgettable corporate events, bespoke exhibitions, RWA activations, and architectural site branding.
+          Empowering brands across India with unforgettable corporate events, bespoke exhibitions, RWA activations, and
+          architectural site branding.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-4">
-          <a href="#our-work" data-i18n="hero_cta_work" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-sm tracking-wide hover:brightness-110 transition">
+          <a href="#our-work" data-i18n="hero_cta_work"
+            class="px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-sm tracking-wide hover:brightness-110 transition">
             Explore Our Work
           </a>
-          <a href="#contact" data-i18n="hero_cta_contact" class="px-8 py-3.5 rounded-full border gold-border text-amber-300 font-semibold text-sm tracking-wide hover:bg-amber-400/10 transition">
+          <a href="#contact" data-i18n="hero_cta_contact"
+            class="px-8 py-3.5 rounded-full border gold-border text-amber-300 font-semibold text-sm tracking-wide hover:bg-amber-400/10 transition">
             Get In Touch
           </a>
         </div>
@@ -224,7 +246,8 @@
             Experience & Work Done
           </h2>
           <p data-i18n="about_text" class="text-zinc-400 text-sm sm:text-base leading-relaxed">
-            Media 4 Masscomm Pvt. Ltd. is a full-service experiential marketing, event production, exhibition fabrication, and site branding agency delivering end-to-end execution across India.
+            Media 4 Masscomm Pvt. Ltd. is a full-service experiential marketing, event production, exhibition
+            fabrication, and site branding agency delivering end-to-end execution across India.
           </p>
         </div>
 
@@ -234,25 +257,29 @@
             <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">
               <span class="stat-counter" data-target="12" data-suffix="+">0+</span>
             </div>
-            <div data-i18n="stat_exp" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Years Experience</div>
+            <div data-i18n="stat_exp" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Years
+              Experience</div>
           </div>
           <div class="bg-zinc-900/60 border gold-border rounded-2xl p-7 text-center gold-glow">
             <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">
               <span class="stat-counter" data-target="650" data-suffix="+">0+</span>
             </div>
-            <div data-i18n="stat_projects" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Work Done</div>
+            <div data-i18n="stat_projects" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Work Done
+            </div>
           </div>
           <div class="bg-zinc-900/60 border gold-border rounded-2xl p-7 text-center gold-glow">
             <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">
               <span class="stat-counter" data-target="45" data-suffix="+">0+</span>
             </div>
-            <div data-i18n="stat_clients" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Enterprise Brands</div>
+            <div data-i18n="stat_clients" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Enterprise
+              Brands</div>
           </div>
           <div class="bg-zinc-900/60 border gold-border rounded-2xl p-7 text-center gold-glow">
             <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">
               <span class="stat-counter" data-target="25" data-suffix="+">0+</span>
             </div>
-            <div data-i18n="stat_cities" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Cities Across India</div>
+            <div data-i18n="stat_cities" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Cities
+              Across India</div>
           </div>
         </div>
       </div>
@@ -271,22 +298,26 @@
           <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
             <span class="text-amber-400 font-display text-xl font-bold">01</span>
             <h3 data-i18n="srv_1" class="font-display text-xl font-bold text-white mt-2 mb-2">Events</h3>
-            <p data-i18n="srv_1_desc" class="text-zinc-400 text-sm">Corporate launches, channel partner meets, award galas, sound & stage lighting.</p>
+            <p data-i18n="srv_1_desc" class="text-zinc-400 text-sm">Corporate launches, channel partner meets, award
+              galas, sound & stage lighting.</p>
           </div>
           <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
             <span class="text-amber-400 font-display text-xl font-bold">02</span>
             <h3 data-i18n="srv_2" class="font-display text-xl font-bold text-white mt-2 mb-2">Exhibitions</h3>
-            <p data-i18n="srv_2_desc" class="text-zinc-400 text-sm">Custom 3D pavilions, expo stalls, and anamorphic LED installations.</p>
+            <p data-i18n="srv_2_desc" class="text-zinc-400 text-sm">Custom 3D pavilions, expo stalls, and anamorphic LED
+              installations.</p>
           </div>
           <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
             <span class="text-amber-400 font-display text-xl font-bold">03</span>
             <h3 data-i18n="srv_3" class="font-display text-xl font-bold text-white mt-2 mb-2">RWA Activity</h3>
-            <p data-i18n="srv_3_desc" class="text-zinc-400 text-sm">Residential society carnivals, marathons, sports tournaments & live engagement.</p>
+            <p data-i18n="srv_3_desc" class="text-zinc-400 text-sm">Residential society carnivals, marathons, sports
+              tournaments & live engagement.</p>
           </div>
           <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
             <span class="text-amber-400 font-display text-xl font-bold">04</span>
             <h3 data-i18n="srv_4" class="font-display text-xl font-bold text-white mt-2 mb-2">Site Branding</h3>
-            <p data-i18n="srv_4_desc" class="text-zinc-400 text-sm">Architectural facades, backlit LED signage, totems, and OOH hoardings.</p>
+            <p data-i18n="srv_4_desc" class="text-zinc-400 text-sm">Architectural facades, backlit LED signage, totems,
+              and OOH hoardings.</p>
           </div>
         </div>
       </div>
@@ -329,7 +360,8 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
-            <h2 data-i18n="render_actual_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
+            <h2 data-i18n="render_actual_heading"
+              class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
               3D Render vs Actual Work
             </h2>
           </div>
@@ -378,7 +410,8 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 flex items-center gap-5">
-            <img id="teamImg1" src="" alt="Mr. Sunil Negi" class="w-24 h-24 rounded-xl object-cover border gold-border shrink-0" />
+            <img id="teamImg1" src="" alt="Mr. Sunil Negi"
+              class="w-24 h-24 rounded-xl object-cover border gold-border shrink-0" />
             <div>
               <h3 class="font-display text-xl font-bold text-white">Mr. Sunil Negi</h3>
               <p class="text-amber-400 text-sm font-medium mt-1">Director – Operations</p>
@@ -387,7 +420,8 @@
           </div>
 
           <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 flex items-center gap-5">
-            <img id="teamImg2" src="" alt="Mr. Shubham Varshney" class="w-24 h-24 rounded-xl object-cover border gold-border shrink-0" />
+            <img id="teamImg2" src="" alt="Mr. Shubham Varshney"
+              class="w-24 h-24 rounded-xl object-cover border gold-border shrink-0" />
             <div>
               <h3 class="font-display text-xl font-bold text-white">Mr. Shubham Varshney</h3>
               <p class="text-amber-400 text-sm font-medium mt-1">Director – Business</p>
@@ -411,25 +445,31 @@
           <div class="bg-zinc-900/70 border gold-border rounded-2xl p-7">
             <div class="text-amber-400 text-lg mb-3">★★★★★</div>
             <p class="text-zinc-300 text-sm leading-relaxed mb-5">
-              "Media 4 Masscomm executed our Grand Allotment Day and Channel Partner Meet with zero flaws. Their 3D visualization matched the final stage 100%."
+              "Media 4 Masscomm executed our Grand Allotment Day and Channel Partner Meet with zero flaws. Their 3D
+              visualization matched the final stage 100%."
             </p>
-            <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Senior Marketing Lead — Real Estate</div>
+            <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Senior Marketing Lead — Real
+              Estate</div>
           </div>
 
           <div class="bg-zinc-900/70 border gold-border rounded-2xl p-7">
             <div class="text-amber-400 text-lg mb-3">★★★★★</div>
             <p class="text-zinc-300 text-sm leading-relaxed mb-5">
-              "From perimeter site branding to backlit architectural signage across Gurugram and Bengaluru, their fabrication finish and speed are unmatched."
+              "From perimeter site branding to backlit architectural signage across Gurugram and Bengaluru, their
+              fabrication finish and speed are unmatched."
             </p>
-            <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Brand Head — Infrastructure & Realty</div>
+            <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Brand Head — Infrastructure &
+              Realty</div>
           </div>
 
           <div class="bg-zinc-900/70 border gold-border rounded-2xl p-7">
             <div class="text-amber-400 text-lg mb-3">★★★★★</div>
             <p class="text-zinc-300 text-sm leading-relaxed mb-5">
-              "Their Anamorphic LED installation and exhibition booth drew the highest footfall at our national launch showcase."
+              "Their Anamorphic LED installation and exhibition booth drew the highest footfall at our national launch
+              showcase."
             </p>
-            <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold">National Events Manager — Automotive</div>
+            <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold">National Events Manager —
+              Automotive</div>
           </div>
         </div>
       </div>
@@ -438,7 +478,7 @@
     <!-- ==================== 11. CONTACT US & CAREER ==================== -->
     <section id="contact" class="py-20 border-b gold-border">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10">
-        
+
         <!-- Contact Us -->
         <div class="bg-zinc-900/60 border gold-border rounded-2xl p-8">
           <h2 data-i18n="contact_heading" class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text mb-3">
@@ -447,17 +487,23 @@
           <p class="text-zinc-400 text-sm mb-6">
             101, 1st Floor, Vipul Business Park, Central Park II Road, Vipul World, Sector 48, Gurugram, Haryana, India
           </p>
-          <form onsubmit="event.preventDefault(); alert('Thank you! Media 4 Masscomm team will contact you shortly.');" class="space-y-4">
-            <input type="text" required placeholder="Your Name" class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-            <input type="email" required placeholder="Work Email" class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-            <select class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-amber-400">
+          <form onsubmit="event.preventDefault(); alert('Thank you! Media 4 Masscomm team will contact you shortly.');"
+            class="space-y-4">
+            <input type="text" required placeholder="Your Name"
+              class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+            <input type="email" required placeholder="Work Email"
+              class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+            <select
+              class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-amber-400">
               <option>Corporate Event / Launch</option>
               <option>Exhibition / Anamorphic LED</option>
               <option>RWA Activity</option>
               <option>Site Branding & OOH</option>
             </select>
-            <textarea rows="3" placeholder="Project Details" class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
-            <button type="submit" data-i18n="btn_send" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-sm hover:brightness-110 transition">
+            <textarea rows="3" placeholder="Project Details"
+              class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
+            <button type="submit" data-i18n="btn_send"
+              class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-sm hover:brightness-110 transition">
               Send Inquiry
             </button>
           </form>
@@ -471,17 +517,24 @@
           <p class="text-zinc-400 text-sm mb-6">
             Join our creative, 3D visualization, production, and client servicing team.
           </p>
-          <form onsubmit="event.preventDefault(); alert('Application submitted! Our HR team will review your profile.');" class="space-y-4">
-            <input type="text" required placeholder="Full Name" class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-            <input type="tel" required placeholder="Phone Number" class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-            <select class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-amber-400">
+          <form
+            onsubmit="event.preventDefault(); alert('Application submitted! Our HR team will review your profile.');"
+            class="space-y-4">
+            <input type="text" required placeholder="Full Name"
+              class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+            <input type="tel" required placeholder="Phone Number"
+              class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+            <select
+              class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-amber-400">
               <option>3D Event & Exhibition Designer</option>
               <option>Graphic Designer</option>
               <option>Event Operations Executive</option>
               <option>Client Servicing / Business Development</option>
             </select>
-            <input type="url" placeholder="Portfolio / Resume Link (Google Drive / Behance)" class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-            <button type="submit" data-i18n="btn_apply" class="w-full py-3.5 rounded-xl border border-amber-400 text-amber-300 font-semibold text-sm hover:bg-amber-400 hover:text-black transition">
+            <input type="url" placeholder="Portfolio / Resume Link (Google Drive / Behance)"
+              class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+            <button type="submit" data-i18n="btn_apply"
+              class="w-full py-3.5 rounded-xl border border-amber-400 text-amber-300 font-semibold text-sm hover:bg-amber-400 hover:text-black transition">
               Apply Now
             </button>
           </form>
@@ -501,7 +554,8 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-4">
-        <button id="downloadPdfBtn" class="px-5 py-2.5 rounded-full border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">
+        <button id="downloadPdfBtn"
+          class="px-5 py-2.5 rounded-full border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">
           Download Website PDF
         </button>
         <a href="#home" class="text-xs text-zinc-400 hover:text-amber-300">Back to Top ↑</a>
@@ -882,4 +936,5 @@
     });
   </script>
 </body>
+
 </html>
