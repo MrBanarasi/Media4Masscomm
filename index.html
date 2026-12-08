@@ -100,6 +100,15 @@
     .clean-img-card:hover img {
       transform: scale(1.06);
     }
+
+    /* Instagram Embed Container Styling */
+    .reel-embed-frame {
+      width: 100%;
+      height: 540px;
+      border: none;
+      border-radius: 0.75rem;
+      background: #0d0d11;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-400 selection:text-black">
@@ -195,22 +204,19 @@
       </div>
 
       <div class="space-y-5">
-        <!-- Line 1: Left to Right -->
         <div class="marquee-wrapper">
           <div id="clientRow1" class="marquee-track marquee-ltr"></div>
         </div>
-        <!-- Line 2: Right to Left -->
         <div class="marquee-wrapper">
           <div id="clientRow2" class="marquee-track marquee-rtl"></div>
         </div>
-        <!-- Line 3: Left to Right -->
         <div class="marquee-wrapper">
           <div id="clientRow3" class="marquee-track marquee-ltr"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 3. ABOUT + EXPERIENCE & WORK DONE ==================== -->
+    <!-- ==================== 3. ABOUT + ANIMATED EXPERIENCE & WORK DONE ==================== -->
     <section id="about" class="py-20 border-b gold-border">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mx-auto text-center mb-14">
@@ -222,22 +228,30 @@
           </p>
         </div>
 
-        <!-- 4 Experience & Work Done Counters -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- 4 Experience & Work Done Animated Counters -->
+        <div id="statsCounterGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-5">
           <div class="bg-zinc-900/60 border gold-border rounded-2xl p-7 text-center gold-glow">
-            <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">12+</div>
+            <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">
+              <span class="stat-counter" data-target="12" data-suffix="+">0+</span>
+            </div>
             <div data-i18n="stat_exp" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Years Experience</div>
           </div>
           <div class="bg-zinc-900/60 border gold-border rounded-2xl p-7 text-center gold-glow">
-            <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">650+</div>
+            <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">
+              <span class="stat-counter" data-target="650" data-suffix="+">0+</span>
+            </div>
             <div data-i18n="stat_projects" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Work Done</div>
           </div>
           <div class="bg-zinc-900/60 border gold-border rounded-2xl p-7 text-center gold-glow">
-            <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">45+</div>
+            <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">
+              <span class="stat-counter" data-target="45" data-suffix="+">0+</span>
+            </div>
             <div data-i18n="stat_clients" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Enterprise Brands</div>
           </div>
           <div class="bg-zinc-900/60 border gold-border rounded-2xl p-7 text-center gold-glow">
-            <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">25+</div>
+            <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">
+              <span class="stat-counter" data-target="25" data-suffix="+">0+</span>
+            </div>
             <div data-i18n="stat_cities" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Cities Across India</div>
           </div>
         </div>
@@ -287,21 +301,25 @@
       </div>
 
       <div id="sixRowMarqueeContainer" class="space-y-5">
-        <!-- 6 alternating rows injected cleanly via JS (6 images per row, zero text) -->
+        <!-- 6 alternating rows injected via JS -->
       </div>
     </section>
 
-    <!-- ==================== 6. WORK LINKS (INSTAGRAM REELS) ==================== -->
-    <section class="py-16 bg-zinc-950/80 border-b gold-border">
+    <!-- ==================== 6. LIVE INSTAGRAM REELS PREVIEW ==================== -->
+    <section class="py-20 bg-zinc-950/80 border-b gold-border">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10">
+        <div class="text-center mb-12">
           <h2 data-i18n="reels_heading" class="font-display text-2xl sm:text-4xl font-bold gold-gradient-text">
             Live Work & Instagram Reels
           </h2>
+          <p class="text-zinc-400 text-xs sm:text-sm mt-2">
+            Watch our live on-ground event executions directly below
+          </p>
         </div>
 
-        <div id="reelLinksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <!-- Reel links injected via JS -->
+        <!-- Live Embedded Instagram Reels Grid -->
+        <div id="reelPreviewGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Embedded Reels injected via JS -->
         </div>
       </div>
     </section>
@@ -343,7 +361,6 @@
           </h2>
         </div>
 
-        <!-- Pure Image Grid (No text or descriptions on images) -->
         <div id="remainingGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           <!-- Injected via JS -->
         </div>
@@ -492,14 +509,11 @@
     </div>
   </footer>
 
-  <!-- ==================== JAVASCRIPT: GALLERY DATA, MARQUEES, 3D vs ACTUAL & MULTILINGUAL ==================== -->
+  <!-- Official Instagram Embed SDK -->
+  <script async src="https://www.instagram.com/embed.js"></script>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    /**
-     * =========================================================================
-     * CENTRALIZED PHOTO & LINK CONFIGURATION
-     * Replace any URL below with your own hosted company images later.
-     * =========================================================================
-     */
     const GALLERY_CONFIG = {
       clients: [
         "GODREJ PROPERTIES", "EMAAR INDIA", "SOBHA REALTY", "BPTP",
@@ -507,9 +521,8 @@
         "SMART WORLD", "VREDESTEIN TYRES", "ROOTS DEVELOPERS", "KALPATARU"
       ],
 
-      // 6 Rows x 6 Images = 36 slots for the alternating 6-row marquee (no text on images)
+      // 6 Rows x 6 Images = 36 slots (Zero text on images)
       sixRowImages: [
-        // Row 1 (Left -> Right)
         [
           "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=80",
           "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=700&q=80",
@@ -518,7 +531,6 @@
           "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700&q=80",
           "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=700&q=80"
         ],
-        // Row 2 (Right -> Left)
         [
           "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=80",
           "https://images.unsplash.com/photo-1561489396-888724a1543d?auto=format&fit=crop&w=700&q=80",
@@ -527,7 +539,6 @@
           "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=700&q=80",
           "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80"
         ],
-        // Row 3 (Left -> Right)
         [
           "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80",
           "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80",
@@ -536,7 +547,6 @@
           "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80",
           "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=700&q=80"
         ],
-        // Row 4 (Right -> Left)
         [
           "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80",
           "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=700&q=80",
@@ -545,7 +555,6 @@
           "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=700&q=80",
           "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=80"
         ],
-        // Row 5 (Left -> Right)
         [
           "https://images.unsplash.com/photo-1551818255-e6e10975bc17?auto=format&fit=crop&w=700&q=80",
           "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=700&q=80",
@@ -554,7 +563,6 @@
           "https://images.unsplash.com/photo-1591115765373-5207764f72e7?auto=format&fit=crop&w=700&q=80",
           "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=700&q=80"
         ],
-        // Row 6 (Right -> Left)
         [
           "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=700&q=80",
           "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80",
@@ -565,20 +573,16 @@
         ]
       ],
 
-      // Official Instagram Reel Links from M4M Profile
+      // Official Instagram Reel IDs for Live Embedded Previews
       workReels: [
-        { title: "Grand Allotment Day – Godrej Zenith", url: "https://www.instagram.com/reel/C9M1uOBSWZg/" },
-        { title: "Channel Partner Meet – Sobha Realty", url: "https://www.instagram.com/reel/DFfkZ6yTqAr/" },
-        { title: "Anamorphic LED Projection – Vredestein Tyres", url: "https://www.instagram.com/reel/C9ARdocyY4i/" },
-        { title: "Anamorphic LED Projection – Godrej Riverine", url: "https://www.instagram.com/reel/DGun_1pp-Wy/" },
-        { title: "Channel Partner Meet – Godrej Aristocrat", url: "https://www.instagram.com/reel/DDwXJLTTLwQ/" },
-        { title: "Grand Allotment Day – Godrej Vrikshya", url: "https://www.instagram.com/reel/C-j22jKJ6NN/" },
-        { title: "Grand Allotment Day – Godrej Jardinia", url: "https://www.instagram.com/reel/C99HhdKpNXL/" },
-        { title: "#RunWithBPTP Marathon – Surajkund", url: "https://www.instagram.com/reel/C9CPO71SY8R/" },
-        { title: "Sales Gallery – The Legacy by Silverglades", url: "https://www.instagram.com/reel/C_uhdKhJsHC/" }
+        { title: "Grand Allotment Day – Godrej Zenith", reelId: "C9M1uOBSWZg", url: "https://www.instagram.com/reel/C9M1uOBSWZg/" },
+        { title: "Channel Partner Meet – Sobha Realty", reelId: "DFfkZ6yTqAr", url: "https://www.instagram.com/reel/DFfkZ6yTqAr/" },
+        { title: "Anamorphic LED – Vredestein Tyres", reelId: "C9ARdocyY4i", url: "https://www.instagram.com/reel/C9ARdocyY4i/" },
+        { title: "Anamorphic LED – Godrej Riverine", reelId: "DGun_1pp-Wy", url: "https://www.instagram.com/reel/DGun_1pp-Wy/" },
+        { title: "Channel Partner Meet – Godrej Aristocrat", reelId: "DDwXJLTTLwQ", url: "https://www.instagram.com/reel/DDwXJLTTLwQ/" },
+        { title: "Grand Allotment Day – Godrej Vrikshya", reelId: "C-j22jKJ6NN", url: "https://www.instagram.com/reel/C-j22jKJ6NN/" }
       ],
 
-      // Paired 3D Render vs Actual Execution Images (Zero text rendered on top of images)
       renderVsActual: [
         {
           renderImg: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80",
@@ -598,7 +602,6 @@
         }
       ],
 
-      // Remaining Pure Image Gallery (Zero text or description on images)
       remainingImages: [
         "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80",
         "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80",
@@ -620,7 +623,7 @@
       }
     };
 
-    // 1. Render 3 Client Logo Marquee Rows (LTR, RTL, LTR)
+    // 1. Render 3 Client Logo Marquee Rows
     function renderClientRows() {
       const rows = [
         document.getElementById("clientRow1"),
@@ -638,7 +641,51 @@
       });
     }
 
-    // 2. Render 6-Row Alternating Photo Marquee (LTR, RTL, LTR, RTL, LTR, RTL — No Text on Images)
+    // 2. Animated Number Counter on Scroll (Experience & Work Done)
+    function initStatCounters() {
+      const counters = document.querySelectorAll(".stat-counter");
+      let animated = false;
+
+      const animateAll = () => {
+        if (animated) return;
+        animated = true;
+        counters.forEach(counter => {
+          const target = parseInt(counter.getAttribute("data-target"), 10);
+          const suffix = counter.getAttribute("data-suffix") || "";
+          const duration = 2000; // 2 seconds smooth count
+          const startTime = performance.now();
+
+          function updateCount(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Smooth ease-out curve
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.floor(eased * target);
+            counter.textContent = current + suffix;
+            if (progress < 1) {
+              requestAnimationFrame(updateCount);
+            } else {
+              counter.textContent = target + suffix;
+            }
+          }
+          requestAnimationFrame(updateCount);
+        });
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateAll();
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.35 });
+
+      const targetSection = document.getElementById("statsCounterGrid");
+      if (targetSection) observer.observe(targetSection);
+    }
+
+    // 3. Render 6-Row Alternating Photo Marquee
     function renderSixRowGallery() {
       const container = document.getElementById("sixRowMarqueeContainer");
       container.innerHTML = GALLERY_CONFIG.sixRowImages.map((rowImgs, rowIndex) => {
@@ -659,24 +706,38 @@
       }).join("");
     }
 
-    // 3. Render Instagram Work Reel Links
-    function renderReelLinks() {
-      const grid = document.getElementById("reelLinksGrid");
-      grid.innerHTML = GALLERY_CONFIG.workReels.map((item, i) => `
-        <a href="${item.url}" target="_blank" rel="noopener noreferrer"
-           class="group flex items-center justify-between p-4 rounded-xl bg-zinc-900/70 border gold-border hover:border-amber-400 transition">
-          <div class="flex items-center gap-3.5 min-w-0">
-            <span class="w-9 h-9 rounded-full bg-amber-400/15 border gold-border flex items-center justify-center text-amber-400 text-xs font-bold shrink-0">
-              ▶
-            </span>
-            <span class="text-sm font-medium text-zinc-200 group-hover:text-amber-300 truncate">${item.title}</span>
+    // 4. Render Live Embedded Instagram Reels Preview Cards
+    function renderReelPreviews() {
+      const grid = document.getElementById("reelPreviewGrid");
+      grid.innerHTML = GALLERY_CONFIG.workReels.map(item => `
+        <div class="bg-zinc-900/80 border gold-border rounded-2xl p-3.5 flex flex-col justify-between gold-glow">
+          <div class="overflow-hidden rounded-xl bg-black border border-zinc-800">
+            <iframe
+              class="reel-embed-frame"
+              src="https://www.instagram.com/reel/${item.reelId}/embed/"
+              allowtransparency="true"
+              allowfullscreen="true"
+              frameborder="0"
+              scrolling="no"
+              loading="lazy">
+            </iframe>
           </div>
-          <span class="text-xs text-amber-400 ml-3 shrink-0">Reel ↗</span>
-        </a>
+          <div class="pt-3 px-1 flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-medium text-zinc-200 truncate">${item.title}</span>
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+               class="text-xs text-amber-400 hover:underline shrink-0 font-semibold">
+              Open ↗
+            </a>
+          </div>
+        </div>
       `).join("");
+
+      if (window.instgrm && window.instgrm.Embeds) {
+        window.instgrm.Embeds.process();
+      }
     }
 
-    // 4. Render 3D Render vs Actual Work Pairs (Zero Text on Images)
+    // 5. Render 3D Render vs Actual Work Pairs
     function render3DVsActual() {
       const grid = document.getElementById("renderVsActualGrid");
       grid.innerHTML = GALLERY_CONFIG.renderVsActual.map(pair => `
@@ -691,7 +752,7 @@
       `).join("");
     }
 
-    // 5. Render Remaining Image Gallery (Zero Text or Description on Images)
+    // 6. Render Remaining Image Gallery
     function renderRemainingGallery() {
       const grid = document.getElementById("remainingGalleryGrid");
       grid.innerHTML = GALLERY_CONFIG.remainingImages.map(src => `
@@ -701,133 +762,85 @@
       `).join("");
     }
 
-    // 6. Multilingual Dictionary (English Default, Hindi, Tamil)
+    // 7. Multilingual Support (English, Hindi, Tamil)
     const TRANSLATIONS = {
       en: {
-        nav_home: "Home",
-        nav_about: "About",
-        nav_service: "Service",
-        nav_work: "Our Work",
-        nav_team: "Team",
-        nav_contact: "Contact Us",
-        nav_career: "Career",
+        nav_home: "Home", nav_about: "About", nav_service: "Service", nav_work: "Our Work",
+        nav_team: "Team", nav_contact: "Contact Us", nav_career: "Career",
         hero_tag: "Events • Exhibitions • Site Branding",
         hero_title: 'Welcome to <span class="gold-gradient-text">Media 4 Masscomm</span>',
         hero_sub: "Empowering brands across India with unforgettable corporate events, bespoke exhibitions, RWA activations, and architectural site branding.",
-        hero_cta_work: "Explore Our Work",
-        hero_cta_contact: "Get In Touch",
+        hero_cta_work: "Explore Our Work", hero_cta_contact: "Get In Touch",
         clients_heading: "Our Esteemed Clients",
         about_heading: "Experience & Work Done",
         about_text: "Media 4 Masscomm Pvt. Ltd. is a full-service experiential marketing, event production, exhibition fabrication, and site branding agency delivering end-to-end execution across India.",
-        stat_exp: "Years Experience",
-        stat_projects: "Work Done",
-        stat_clients: "Enterprise Brands",
-        stat_cities: "Cities Across India",
+        stat_exp: "Years Experience", stat_projects: "Work Done", stat_clients: "Enterprise Brands", stat_cities: "Cities Across India",
         services_heading: "Our Core Services",
-        srv_1: "Events",
-        srv_1_desc: "Corporate launches, channel partner meets, award galas, sound & stage lighting.",
-        srv_2: "Exhibitions",
-        srv_2_desc: "Custom 3D pavilions, expo stalls, and anamorphic LED installations.",
-        srv_3: "RWA Activity",
-        srv_3_desc: "Residential society carnivals, marathons, sports tournaments & live engagement.",
-        srv_4: "Site Branding",
-        srv_4_desc: "Architectural facades, backlit LED signage, totems, and OOH hoardings.",
+        srv_1: "Events", srv_1_desc: "Corporate launches, channel partner meets, award galas, sound & stage lighting.",
+        srv_2: "Exhibitions", srv_2_desc: "Custom 3D pavilions, expo stalls, and anamorphic LED installations.",
+        srv_3: "RWA Activity", srv_3_desc: "Residential society carnivals, marathons, sports tournaments & live engagement.",
+        srv_4: "Site Branding", srv_4_desc: "Architectural facades, backlit LED signage, totems, and OOH hoardings.",
         marquee_gallery_heading: "Work Showcase Stream",
         reels_heading: "Live Work & Instagram Reels",
         render_actual_heading: "3D Render vs Actual Work",
-        label_3d: "3D Render",
-        label_actual: "Actual Work",
+        label_3d: "3D Render", label_actual: "Actual Work",
         full_gallery_heading: "Complete Image Gallery",
         team_heading: "Leadership Team",
         testimonial_heading: "Client Testimonials",
-        contact_heading: "Contact Us",
-        career_heading: "Career at M4M",
-        btn_send: "Send Inquiry",
-        btn_apply: "Apply Now"
+        contact_heading: "Contact Us", career_heading: "Career at M4M",
+        btn_send: "Send Inquiry", btn_apply: "Apply Now"
       },
       hi: {
-        nav_home: "होम",
-        nav_about: "हमारे बारे में",
-        nav_service: "सेवाएं",
-        nav_work: "हमारा काम",
-        nav_team: "टीम",
-        nav_contact: "संपर्क करें",
-        nav_career: "करियर",
+        nav_home: "होम", nav_about: "हमारे बारे में", nav_service: "सेवाएं", nav_work: "हमारा काम",
+        nav_team: "टीम", nav_contact: "संपर्क करें", nav_career: "करियर",
         hero_tag: "इवेंट्स • एग्जीबिशन • साइट ब्रांडिंग",
         hero_title: '<span class="gold-gradient-text">मीडिया 4 मासकॉम</span> में आपका स्वागत है',
         hero_sub: "पूरे भारत में कॉर्पोरेट इवेंट्स, भव्य एग्जीबिशन, आरडब्ल्यूए एक्टिविटी और प्रीमियम साइट ब्रांडिंग के साथ आपके ब्रांड को नई ऊंचाई देते हैं।",
-        hero_cta_work: "हमारा काम देखें",
-        hero_cta_contact: "संपर्क करें",
+        hero_cta_work: "हमारा काम देखें", hero_cta_contact: "संपर्क करें",
         clients_heading: "हमारे सम्मानित क्लाइंट्स",
         about_heading: "अनुभव और किया गया कार्य",
         about_text: "मीडिया 4 मासकॉम प्रा. लि. एक संपूर्ण इवेंट प्रोडक्शन, एग्जीबिशन फैब्रिकेशन और साइट ब्रांडिंग एजेंसी है जो पूरे भारत में सेवाएं प्रदान करती है।",
-        stat_exp: "वर्षों का अनुभव",
-        stat_projects: "पूर्ण प्रोजेक्ट्स",
-        stat_clients: "प्रमुख ब्रांड्स",
-        stat_cities: "शहरों में उपस्थिति",
+        stat_exp: "वर्षों का अनुभव", stat_projects: "पूर्ण प्रोजेक्ट्स", stat_clients: "प्रमुख ब्रांड्स", stat_cities: "शहरों में उपस्थिति",
         services_heading: "हमारी प्रमुख सेवाएं",
-        srv_1: "इवेंट्स",
-        srv_1_desc: "कॉर्पोरेट लॉन्च, चैनल पार्टनर मीट, अवार्ड शो, साउंड और स्टेज लाइटिंग।",
-        srv_2: "एग्जीबिशन",
-        srv_2_desc: "कस्टम 3D पवेलियन, एक्सपो स्टॉल और एनामॉर्फिक LED इंस्टॉलेशन।",
-        srv_3: "RWA एक्टिविटी",
-        srv_3_desc: "रेजिडेंशियल सोसाइटी कार्निवल, मैराथन और लाइव एंगेजमेंट।",
-        srv_4: "साइट ब्रांडिंग",
-        srv_4_desc: "आर्किटेक्चरल फसाड, बैकलिट LED साइनेज, टोटेम और आउटडोर ब्रांडिंग।",
+        srv_1: "इवेंट्स", srv_1_desc: "कॉर्पोरेट लॉन्च, चैनल पार्टनर मीट, अवार्ड शो, साउंड और स्टेज लाइटिंग।",
+        srv_2: "एग्जीबिशन", srv_2_desc: "कस्टम 3D पवेलियन, एक्सपो स्टॉल और एनामॉर्फिक LED इंस्टॉलेशन।",
+        srv_3: "RWA एक्टिविटी", srv_3_desc: "रेजिडेंशियल सोसाइटी कार्निवल, मैराथन और लाइव एंगेजमेंट।",
+        srv_4: "साइट ब्रांडिंग", srv_4_desc: "आर्किटेक्चरल फसाड, बैकलिट LED साइनेज, टोटेम और आउटडोर ब्रांडिंग।",
         marquee_gallery_heading: "वर्क गैलरी",
         reels_heading: "लाइव वर्क और इंस्टाग्राम रील्स",
         render_actual_heading: "3D रेंडर बनाम वास्तविक कार्य",
-        label_3d: "3D रेंडर",
-        label_actual: "वास्तविक कार्य",
+        label_3d: "3D रेंडर", label_actual: "वास्तविक कार्य",
         full_gallery_heading: "संपूर्ण इमेज गैलरी",
         team_heading: "नेतृत्व टीम",
         testimonial_heading: "क्लाइंट अनुभव",
-        contact_heading: "संपर्क करें",
-        career_heading: "करियर",
-        btn_send: "संदेश भेजें",
-        btn_apply: "आवेदन करें"
+        contact_heading: "संपर्क करें", career_heading: "करियर",
+        btn_send: "संदेश भेजें", btn_apply: "आवेदन करें"
       },
       ta: {
-        nav_home: "முகப்பு",
-        nav_about: "எங்களைப் பற்றி",
-        nav_service: "சேவைகள்",
-        nav_work: "எங்கள் படைப்புகள்",
-        nav_team: "குழு",
-        nav_contact: "தொடர்பு கொள்ள",
-        nav_career: "வேலைவாய்ப்பு",
+        nav_home: "முகப்பு", nav_about: "எங்களைப் பற்றி", nav_service: "சேவைகள்", nav_work: "எங்கள் படைப்புகள்",
+        nav_team: "குழு", nav_contact: "தொடர்பு கொள்ள", nav_career: "வேலைவாய்ப்பு",
         hero_tag: "நிகழ்வுகள் • கண்காட்சிகள் • சைட் பிராண்டிங்",
         hero_title: '<span class="gold-gradient-text">மீடியா 4 மாஸ்காம்</span> உங்களை வரவேற்கிறது',
         hero_sub: "இந்தியா முழுவதும் கார்ப்பரேட் நிகழ்வுகள், கண்காட்சிகள், RWA செயல்பாடுகள் மற்றும் சைட் பிராண்டிங் மூலம் உங்கள் பிராண்டை மேம்படுத்துகிறோம்.",
-        hero_cta_work: "படைப்புகளைப் பார்க்க",
-        hero_cta_contact: "தொடர்பு கொள்ள",
+        hero_cta_work: "படைப்புகளைப் பார்க்க", hero_cta_contact: "தொடர்பு கொள்ள",
         clients_heading: "எங்கள் மதிப்புமிக்க வாடிக்கையாளர்கள்",
         about_heading: "அனுபவம் மற்றும் சாதனைகள்",
         about_text: "மீடியா 4 மாஸ்காம் பிரைவேட் லிமிடெட் இந்தியா முழுவதும் நிகழ்வு மேலாண்மை, கண்காட்சி வடிவமைப்பு மற்றும் சைட் பிராண்டிங் சேவைகளை வழங்குகிறது.",
-        stat_exp: "ஆண்டுகள் அனுபவம்",
-        stat_projects: "முடிக்கப்பட்ட திட்டங்கள்",
-        stat_clients: "முன்னணி பிராண்டுகள்",
-        stat_cities: "நகரங்களில் சேவை",
+        stat_exp: "ஆண்டுகள் அனுபவம்", stat_projects: "முடிக்கப்பட்ட திட்டங்கள்", stat_clients: "முன்னணி பிராண்டுகள்", stat_cities: "நகரங்களில் சேவை",
         services_heading: "எங்கள் முக்கிய சேவைகள்",
-        srv_1: "நிகழ்வுகள்",
-        srv_1_desc: "கார்ப்பரேட் வெளியீடுகள், விருது விழாக்கள், ஒலி மற்றும் மேடை விளக்குகள்.",
-        srv_2: "கண்காட்சிகள்",
-        srv_2_desc: "3D அரங்குகள், எக்ஸ்போ ஸ்டால்கள் மற்றும் அனமார்பிக் LED காட்சிகள்.",
-        srv_3: "RWA செயல்பாடு",
-        srv_3_desc: "குடியிருப்பு சங்க விழாக்கள், மாரத்தான் மற்றும் நேரடி நிகழ்ச்சிகள்.",
-        srv_4: "சைட் பிராண்டிங்",
-        srv_4_desc: "LED சைனேஜ், டோட்டம்கள் மற்றும் வெளிப்புற விளம்பர பலகைகள்.",
+        srv_1: "நிகழ்வுகள்", srv_1_desc: "கார்ப்பரேட் வெளியீடுகள், விருது விழாக்கள், ஒலி மற்றும் மேடை விளக்குகள்.",
+        srv_2: "கண்காட்சிகள்", srv_2_desc: "3D அரங்குகள், எக்ஸ்போ ஸ்டால்கள் மற்றும் அனமார்பிக் LED காட்சிகள்.",
+        srv_3: "RWA செயல்பாடு", srv_3_desc: "குடியிருப்பு சங்க விழாக்கள், மாரத்தான் மற்றும் நேரடி நிகழ்ச்சிகள்.",
+        srv_4: "சைட் பிராண்டிங்", srv_4_desc: "LED சைனேஜ், டோட்டம்கள் மற்றும் வெளிப்புற விளம்பர பலகைகள்.",
         marquee_gallery_heading: "படைப்புகள் தொகுப்பு",
         reels_heading: "இன்ஸ்டாகிராம் ரீல்ஸ் இணைப்புகள்",
         render_actual_heading: "3D வடிவமைப்பு மற்றும் நேரடி செயல்பாடு",
-        label_3d: "3D வடிவமைப்பு",
-        label_actual: "நேரடி செயல்பாடு",
+        label_3d: "3D வடிவமைப்பு", label_actual: "நேரடி செயல்பாடு",
         full_gallery_heading: "முழு புகைப்பட தொகுப்பு",
         team_heading: "தலைமைக் குழு",
         testimonial_heading: "வாடிக்கையாளர் கருத்துக்கள்",
-        contact_heading: "தொடர்பு கொள்ள",
-        career_heading: "வேலைவாய்ப்பு",
-        btn_send: "அனுப்புக",
-        btn_apply: "விண்ணப்பிக்கவும்"
+        contact_heading: "தொடர்பு கொள்ள", career_heading: "வேலைவாய்ப்பு",
+        btn_send: "அனுப்புக", btn_apply: "விண்ணப்பிக்கவும்"
       }
     };
 
@@ -835,33 +848,27 @@
       const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
-        if (dict[key]) {
-          el.innerHTML = dict[key];
-        }
+        if (dict[key]) el.innerHTML = dict[key];
       });
     }
 
-    // Initialize everything on DOM load
     document.addEventListener("DOMContentLoaded", () => {
       renderClientRows();
+      initStatCounters();
       renderSixRowGallery();
-      renderReelLinks();
+      renderReelPreviews();
       render3DVsActual();
       renderRemainingGallery();
 
       document.getElementById("teamImg1").src = GALLERY_CONFIG.team.director1;
       document.getElementById("teamImg2").src = GALLERY_CONFIG.team.director2;
 
-      // Language Switcher
-      const langSelect = document.getElementById("langSwitcher");
-      langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
+      document.getElementById("langSwitcher").addEventListener("change", (e) => applyLanguage(e.target.value));
 
-      // Mobile Menu Toggle
       const mobileBtn = document.getElementById("mobileMenuBtn");
       const mobileMenu = document.getElementById("mobileMenu");
       mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
 
-      // Download PDF Button
       document.getElementById("downloadPdfBtn").addEventListener("click", () => {
         const element = document.getElementById("websiteContent");
         html2pdf().set({
