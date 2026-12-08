@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career | Media 4 Masscomm Pvt. Ltd. — Join Our Team</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gold-light: #f6e27a;
+      --gold-mid: #d4af37;
+      --gold-dark: #996515;
+      --bg-black: #070709;
+      --bg-card: #101014;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: #f5f5f7;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', serif;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f6e27a 0%, #d4af37 45%, #aa771c 75%, #f6e27a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-border {
+      border-color: rgba(212, 175, 55, 0.28);
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.14);
+    }
+
+    .hero-spotlight {
+      background: radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.18) 0%, rgba(7, 7, 9, 0) 65%);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-amber-400 selection:text-black">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-md border-b gold-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
+        <div
+          class="w-11 h-11 rounded-full border-2 border-amber-400 flex items-center justify-center bg-gradient-to-br from-amber-500/20 to-black shadow-lg">
+          <span class="font-display font-bold text-amber-300 text-sm tracking-tighter">M4M</span>
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-base sm:text-lg tracking-wider gold-gradient-text block">MEDIA 4
+            MASSCOMM</span>
+          <span class="text-[10px] tracking-[0.25em] text-zinc-400 uppercase block">Pvt. Ltd.</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-300">
+        <a href="index.html" data-nav="index.html" data-i18n="nav_home" class="nav-link hover:text-amber-400 transition">Home</a>
+        <a href="about.html" data-nav="about.html" data-i18n="nav_about" class="nav-link hover:text-amber-400 transition">About</a>
+
+        <div class="relative group" id="serviceDropdownWrapper">
+          <div class="inline-flex items-center gap-1 py-2">
+            <a href="service.html" data-nav="service.html" data-i18n="nav_service" class="nav-link hover:text-amber-400 transition">Service</a>
+            <button type="button" id="serviceDropdownBtn" aria-expanded="false" aria-haspopup="true"
+              aria-label="Toggle Service Menu" class="hover:text-amber-400 transition focus:outline-none p-0.5">
+              <svg id="serviceDropdownChevron" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+          <div id="serviceDropdownMenu"
+            class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-60 z-50">
+            <div class="bg-zinc-950/95 backdrop-blur-md border gold-border rounded-2xl py-2 shadow-2xl gold-glow">
+              <a href="service.html#service-event" data-i18n="srv_menu_event" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Event</a>
+              <a href="service.html#service-exhibition" data-i18n="srv_menu_exhibition" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Exhibition</a>
+              <a href="service.html#service-site-branding" data-i18n="srv_menu_site" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Site Branding</a>
+              <a href="service.html#service-outdoor-branding" data-i18n="srv_menu_outdoor" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Out Door Branding</a>
+              <a href="service.html#service-rwa" data-i18n="srv_menu_rwa" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">RWA Activities</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="work.html" data-nav="work.html" data-i18n="nav_work" class="nav-link hover:text-amber-400 transition">Our Work</a>
+        <a href="team.html" data-nav="team.html" data-i18n="nav_team" class="nav-link hover:text-amber-400 transition">Team</a>
+        <a href="contact.html" data-nav="contact.html" data-i18n="nav_contact" class="nav-link hover:text-amber-400 transition">Contact Us</a>
+        <a href="career.html" data-nav="career.html" data-i18n="nav_career" class="nav-link text-amber-400 border-b border-amber-400 pb-0.5 transition">Career</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <select id="langSwitcher" aria-label="Language"
+            class="bg-zinc-900/90 text-amber-300 border gold-border rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:border-amber-400 cursor-pointer">
+            <option value="en">English</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+          </select>
+        </div>
+
+        <button id="mobileMenuBtn" aria-label="Toggle Menu"
+          class="lg:hidden p-2 rounded-lg border gold-border text-amber-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden lg:hidden bg-zinc-950 border-b gold-border px-6 py-4 space-y-3 text-sm">
+      <a href="index.html" data-nav="index.html" data-i18n="nav_home" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Home</a>
+      <a href="about.html" data-nav="about.html" data-i18n="nav_about" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">About</a>
+
+      <div>
+        <div class="flex items-center justify-between py-1">
+          <a href="service.html" data-nav="service.html" data-i18n="nav_service" class="mobile-nav-item text-zinc-200 hover:text-amber-400">Service</a>
+          <button type="button" id="mobileServiceBtn" aria-expanded="false" aria-label="Expand Services"
+            class="p-1 text-amber-300 focus:outline-none">
+            <svg id="mobileServiceChevron" class="w-4 h-4 transition-transform duration-200" fill="none"
+              stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+        <div id="mobileServiceSubmenu" class="hidden pl-4 mt-1.5 space-y-2 border-l gold-border">
+          <a href="service.html#service-event" data-i18n="srv_menu_event" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Event</a>
+          <a href="service.html#service-exhibition" data-i18n="srv_menu_exhibition" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Exhibition</a>
+          <a href="service.html#service-site-branding" data-i18n="srv_menu_site" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Site Branding</a>
+          <a href="service.html#service-outdoor-branding" data-i18n="srv_menu_outdoor" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Out Door Branding</a>
+          <a href="service.html#service-rwa" data-i18n="srv_menu_rwa" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">RWA Activities</a>
+        </div>
+      </div>
+
+      <a href="work.html" data-nav="work.html" data-i18n="nav_work" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Our Work</a>
+      <a href="team.html" data-nav="team.html" data-i18n="nav_team" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Team</a>
+      <a href="contact.html" data-nav="contact.html" data-i18n="nav_contact" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Contact Us</a>
+      <a href="career.html" data-nav="career.html" data-i18n="nav_career" class="mobile-nav-item block py-1 text-amber-400 font-semibold">Career</a>
+    </div>
+  </header>
+
+  <main id="careerPageContent" class="pt-20">
+
+    <!-- ==================== 1. CAREER HERO ==================== -->
+    <section id="career-top" class="relative py-24 sm:py-28 px-4 hero-spotlight border-b gold-border text-center">
+      <div class="max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 text-xs text-zinc-400 mb-6 px-4 py-1.5 rounded-full bg-zinc-900/80 border gold-border">
+          <a href="index.html" data-i18n="nav_home" class="hover:text-amber-300 transition">Home</a>
+          <span class="text-amber-500">/</span>
+          <span data-i18n="breadcrumb_career" class="text-amber-300 font-medium">Career</span>
+        </div>
+
+        <p data-i18n="career_hero_tag" class="text-xs sm:text-sm uppercase tracking-[0.35em] text-amber-400 mb-4">
+          Build Your Future • Gurugram HQ
+        </p>
+
+        <h1 data-i18n="career_hero_title"
+          class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6">
+          Create Iconic Experiences <span class="gold-gradient-text">With Team M4M</span>
+        </h1>
+
+        <p data-i18n="career_hero_sub" class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+          Join our fast-growing creative studio, 3D visualization unit, operations command, and client servicing team
+          delivering landmark events and branding across 25+ Indian cities.
+        </p>
+
+        <a href="#apply-form" data-i18n="btn_apply_scroll"
+          class="inline-block px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-sm tracking-wide hover:brightness-110 transition">
+          Apply Now
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== 2. OPEN POSITIONS ==================== -->
+    <section class="py-20 border-b gold-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <p data-i18n="openings_kicker" class="text-xs uppercase tracking-[0.3em] text-amber-400 mb-2">Current Openings</p>
+          <h2 data-i18n="openings_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
+            Open Positions at M4M
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 flex flex-col justify-between gold-glow">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Creative • Gurugram</span>
+              <h3 class="font-display text-xl font-bold text-white mt-2 mb-2">3D Event & Exhibition Designer</h3>
+              <p class="text-zinc-400 text-sm mb-5">3ds Max / SketchUp / Blender rendering for luxury stages, 3D pavilions, and Anamorphic LED layouts.</p>
+            </div>
+            <button type="button" data-role="3D Event & Exhibition Designer"
+              class="apply-role-btn w-full py-2.5 rounded-xl border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">
+              Apply for this Role →
+            </button>
+          </div>
+
+          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 flex flex-col justify-between gold-glow">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Design • Gurugram</span>
+              <h3 class="font-display text-xl font-bold text-white mt-2 mb-2">Graphic Designer</h3>
+              <p class="text-zinc-400 text-sm mb-5">Large-format OOH creatives, site branding print layouts, event collaterals, and digital brand assets.</p>
+            </div>
+            <button type="button" data-role="Graphic Designer"
+              class="apply-role-btn w-full py-2.5 rounded-xl border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">
+              Apply for this Role →
+            </button>
+          </div>
+
+          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 flex flex-col justify-between gold-glow">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Operations • Pan-India</span>
+              <h3 class="font-display text-xl font-bold text-white mt-2 mb-2">Event Operations Executive</h3>
+              <p class="text-zinc-400 text-sm mb-5">On-site vendor coordination, rigging supervision, RWA activation delivery, and live show logistics.</p>
+            </div>
+            <button type="button" data-role="Event Operations Executive"
+              class="apply-role-btn w-full py-2.5 rounded-xl border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">
+              Apply for this Role →
+            </button>
+          </div>
+
+          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 flex flex-col justify-between gold-glow">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Business • Gurugram</span>
+              <h3 class="font-display text-xl font-bold text-white mt-2 mb-2">Client Servicing / Business Development</h3>
+              <p class="text-zinc-400 text-sm mb-5">Enterprise client acquisition, pitch decks, key account management, and project coordination.</p>
+            </div>
+            <button type="button" data-role="Client Servicing / Business Development"
+              class="apply-role-btn w-full py-2.5 rounded-xl border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">
+              Apply for this Role →
+            </button>
+          </div>
+
+          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 flex flex-col justify-between gold-glow">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Branding • Delhi NCR</span>
+              <h3 class="font-display text-xl font-bold text-white mt-2 mb-2">Site & Outdoor Branding Supervisor</h3>
+              <p class="text-zinc-400 text-sm mb-5">Site recce, signage installation oversight, fabrication quality control, and OOH execution.</p>
+            </div>
+            <button type="button" data-role="Site & Outdoor Branding Supervisor"
+              class="apply-role-btn w-full py-2.5 rounded-xl border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">
+              Apply for this Role →
+            </button>
+          </div>
+
+          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 flex flex-col justify-between gold-glow">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Production • Gurugram</span>
+              <h3 class="font-display text-xl font-bold text-white mt-2 mb-2">AV & Production Coordinator</h3>
+              <p class="text-zinc-400 text-sm mb-5">LED walls, sound & stage lighting coordination, technical riders, and live event run-sheets.</p>
+            </div>
+            <button type="button" data-role="AV & Production Coordinator"
+              class="apply-role-btn w-full py-2.5 rounded-xl border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">
+              Apply for this Role →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. APPLICATION FORM ==================== -->
+    <section id="apply-form" class="py-20 bg-zinc-950/70 border-b gold-border scroll-mt-20">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-zinc-900/60 border gold-border rounded-2xl p-8 gold-glow">
+          <h2 data-i18n="career_heading" class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text mb-2">
+            Apply at Media 4 Masscomm
+          </h2>
+          <p data-i18n="career_form_sub" class="text-zinc-400 text-sm mb-6">
+            Submit your details and portfolio link. Our HR team will review your profile and reach out.
+          </p>
+
+          <div id="careerSuccessBanner" class="hidden mb-5 p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 text-sm">
+            Application submitted! Our HR team will review your profile and get in touch soon.
+          </div>
+
+          <form id="careerForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" required placeholder="Full Name"
+                class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+              <input type="tel" required placeholder="Phone Number"
+                class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="email" required placeholder="Email Address"
+                class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+              <input type="text" placeholder="Years of Experience"
+                class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+            </div>
+
+            <select id="roleSelect"
+              class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-amber-400">
+              <option>3D Event & Exhibition Designer</option>
+              <option>Graphic Designer</option>
+              <option>Event Operations Executive</option>
+              <option>Client Servicing / Business Development</option>
+              <option>Site & Outdoor Branding Supervisor</option>
+              <option>AV & Production Coordinator</option>
+            </select>
+
+            <input type="url" placeholder="Portfolio / Resume Link (Google Drive / Behance / LinkedIn)"
+              class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+
+            <textarea rows="3" placeholder="Tell us briefly about your key projects or strengths"
+              class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
+
+            <button type="submit" data-i18n="btn_apply"
+              class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-sm hover:brightness-110 transition">
+              Submit Application
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-black py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <span class="font-display font-bold text-lg gold-gradient-text">MEDIA 4 MASSCOMM PVT. LTD.</span>
+        <p class="text-zinc-500 text-xs mt-1">101, 1st Floor, Vipul Business Park, Sector 48, Gurugram, Haryana, India • @media4masscom_pvtltd</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <button id="downloadPdfBtn" data-i18n="btn_pdf"
+          class="px-5 py-2.5 rounded-full border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">
+          Download Careers PDF
+        </button>
+        <a href="#career-top" data-i18n="btn_top" class="text-xs text-zinc-400 hover:text-amber-300">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TRANSLATIONS = {
+      en: {
+        nav_home: "Home", nav_about: "About", nav_service: "Service", nav_work: "Our Work",
+        nav_team: "Team", nav_contact: "Contact Us", nav_career: "Career",
+        srv_menu_event: "Event", srv_menu_exhibition: "Exhibition", srv_menu_site: "Site Branding",
+        srv_menu_outdoor: "Out Door Branding", srv_menu_rwa: "RWA Activities",
+        breadcrumb_career: "Career",
+        career_hero_tag: "Build Your Future • Gurugram HQ",
+        career_hero_title: 'Create Iconic Experiences <span class="gold-gradient-text">With Team M4M</span>',
+        career_hero_sub: "Join our fast-growing creative studio, 3D visualization unit, operations command, and client servicing team delivering landmark events and branding across 25+ Indian cities.",
+        btn_apply_scroll: "Apply Now", openings_kicker: "Current Openings", openings_heading: "Open Positions at M4M",
+        career_heading: "Apply at Media 4 Masscomm",
+        career_form_sub: "Submit your details and portfolio link. Our HR team will review your profile and reach out.",
+        btn_apply: "Submit Application", btn_pdf: "Download Careers PDF", btn_top: "Back to Top ↑"
+      },
+      hi: {
+        nav_home: "होम", nav_about: "हमारे बारे में", nav_service: "सेवाएं", nav_work: "हमारा काम",
+        nav_team: "टीम", nav_contact: "संपर्क करें", nav_career: "करियर",
+        srv_menu_event: "इवेंट", srv_menu_exhibition: "एग्जीबिशन", srv_menu_site: "साइट ब्रांडिंग",
+        srv_menu_outdoor: "आउटडोर ब्रांडिंग", srv_menu_rwa: "RWA एक्टिविटीज़",
+        breadcrumb_career: "करियर",
+        career_hero_tag: "अपना भविष्य बनाएं • गुरुग्राम मुख्यालय",
+        career_hero_title: 'टीम M4M के साथ <span class="gold-gradient-text">यादगार अनुभव गढ़ें</span>',
+        career_hero_sub: "हमारे क्रिएटिव स्टूडियो, 3D विज़ुअलाइज़ेशन, ऑपरेशंस और क्लाइंट सर्विसिंग टीम से जुड़ें।",
+        btn_apply_scroll: "अभी आवेदन करें", openings_kicker: "वर्तमान अवसर", openings_heading: "M4M में रिक्त पद",
+        career_heading: "मीडिया 4 मासकॉम में आवेदन करें",
+        career_form_sub: "अपना विवरण और पोर्टफोलियो लिंक जमा करें। हमारी HR टीम आपसे संपर्क करेगी।",
+        btn_apply: "आवेदन जमा करें", btn_pdf: "Careers PDF डाउनलोड करें", btn_top: "ऊपर जाएं ↑"
+      },
+      ta: {
+        nav_home: "முகப்பு", nav_about: "எங்களைப் பற்றி", nav_service: "சேவைகள்", nav_work: "எங்கள் படைப்புகள்",
+        nav_team: "குழு", nav_contact: "தொடர்பு கொள்ள", nav_career: "வேலைவாய்ப்பு",
+        srv_menu_event: "நிகழ்வுகள்", srv_menu_exhibition: "கண்காட்சிகள்", srv_menu_site: "சைட் பிராண்டிங்",
+        srv_menu_outdoor: "வெளிப்புற பிராண்டிங்", srv_menu_rwa: "RWA செயல்பாடுகள்",
+        breadcrumb_career: "வேலைவாய்ப்பு",
+        career_hero_tag: "எதிர்காலத்தை உருவாக்குங்கள் • குருகிராம்",
+        career_hero_title: 'M4M குழுவுடன் <span class="gold-gradient-text">சிறந்த அனுபவங்களை உருவாக்குங்கள்</span>',
+        career_hero_sub: "எங்கள் 3D வடிவமைப்பு, செயல்பாட்டு மற்றும் வாடிக்கையாளர் சேவைக் குழுவில் இணையுங்கள்.",
+        btn_apply_scroll: "இப்போது விண்ணப்பிக்கவும்", openings_kicker: "தற்போதைய வாய்ப்புகள்", openings_heading: "M4M வேலைவாய்ப்புகள்",
+        career_heading: "விண்ணப்பப் படிவம்",
+        career_form_sub: "உங்கள் விவரங்களைச் சமர்ப்பிக்கவும்; எங்கள் HR குழு உங்களைத் தொடர்பு கொள்ளும்.",
+        btn_apply: "விண்ணப்பிக்கவும்", btn_pdf: "Careers PDF பதிவிறக்கவும்", btn_top: "மேலே செல்ல ↑"
+      }
+    };
+
+    function highlightActiveNav() {
+      const page = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+      document.querySelectorAll(".nav-link").forEach(el => {
+        const target = (el.getAttribute("data-nav") || "").toLowerCase();
+        if (target === page) {
+          el.classList.add("text-amber-400", "border-b", "border-amber-400", "pb-0.5");
+        } else {
+          el.classList.remove("text-amber-400", "border-b", "border-amber-400", "pb-0.5");
+        }
+      });
+      document.querySelectorAll(".mobile-nav-item").forEach(el => {
+        const target = (el.getAttribute("data-nav") || "").toLowerCase();
+        if (target === page) {
+          el.classList.add("text-amber-400", "font-semibold");
+          el.classList.remove("text-zinc-200");
+        } else {
+          el.classList.remove("text-amber-400", "font-semibold");
+          el.classList.add("text-zinc-200");
+        }
+      });
+    }
+
+    function initNavigationMenus() {
+      const mobileBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (mobileBtn && mobileMenu) mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+
+      const serviceBtn = document.getElementById("serviceDropdownBtn");
+      const serviceMenu = document.getElementById("serviceDropdownMenu");
+      const serviceWrapper = document.getElementById("serviceDropdownWrapper");
+      const serviceChevron = document.getElementById("serviceDropdownChevron");
+
+      const closeDesktopDropdown = () => {
+        if (!serviceMenu || !serviceBtn) return;
+        serviceBtn.setAttribute("aria-expanded", "false");
+        serviceMenu.classList.add("invisible", "opacity-0", "translate-y-2");
+        serviceMenu.classList.remove("visible", "opacity-100", "translate-y-0");
+        if (serviceChevron) serviceChevron.classList.remove("rotate-180");
+      };
+
+      if (serviceBtn && serviceMenu) {
+        serviceBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isOpen = serviceBtn.getAttribute("aria-expanded") === "true";
+          if (isOpen) closeDesktopDropdown();
+          else {
+            serviceBtn.setAttribute("aria-expanded", "true");
+            serviceMenu.classList.remove("invisible", "opacity-0", "translate-y-2");
+            serviceMenu.classList.add("visible", "opacity-100", "translate-y-0");
+            if (serviceChevron) serviceChevron.classList.add("rotate-180");
+          }
+        });
+        document.addEventListener("click", (e) => {
+          if (serviceWrapper && !serviceWrapper.contains(e.target)) closeDesktopDropdown();
+        });
+        document.querySelectorAll(".service-dropdown-item").forEach(item => item.addEventListener("click", closeDesktopDropdown));
+      }
+
+      const mobileServiceBtn = document.getElementById("mobileServiceBtn");
+      const mobileServiceSubmenu = document.getElementById("mobileServiceSubmenu");
+      const mobileServiceChevron = document.getElementById("mobileServiceChevron");
+      if (mobileServiceBtn && mobileServiceSubmenu) {
+        mobileServiceBtn.addEventListener("click", () => {
+          const expanded = mobileServiceBtn.getAttribute("aria-expanded") === "true";
+          mobileServiceBtn.setAttribute("aria-expanded", String(!expanded));
+          mobileServiceSubmenu.classList.toggle("hidden");
+          if (mobileServiceChevron) mobileServiceChevron.classList.toggle("rotate-180");
+        });
+      }
+      document.querySelectorAll(".mobile-nav-link").forEach(link => link.addEventListener("click", () => mobileMenu.classList.add("hidden")));
+    }
+
+    function applyLanguage(lang) {
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      highlightActiveNav();
+      initNavigationMenus();
+      document.getElementById("langSwitcher").addEventListener("change", (e) => applyLanguage(e.target.value));
+
+      const roleSelect = document.getElementById("roleSelect");
+      const applySection = document.getElementById("apply-form");
+      document.querySelectorAll(".apply-role-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const role = btn.getAttribute("data-role");
+          if (roleSelect && role) roleSelect.value = role;
+          applySection.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      const form = document.getElementById("careerForm");
+      const banner = document.getElementById("careerSuccessBanner");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        banner.classList.remove("hidden");
+        form.reset();
+      });
+
+      document.getElementById("downloadPdfBtn").addEventListener("click", () => {
+        const element = document.getElementById("careerPageContent");
+        html2pdf().set({
+          margin: 0.2,
+          filename: "Media_4_Masscomm_Careers_2026.pdf",
+          image: { type: "jpeg", quality: 0.92 },
+          html2canvas: { scale: 1.5, useCORS: true, backgroundColor: "#070709" },
+          jsPDF: { unit: "in", format: "a4", orientation: "portrait" }
+        }).from(element).save();
+      });
+    });
+  </script>
+</body>
+
+</html>
+

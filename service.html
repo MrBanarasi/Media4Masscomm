@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | Media 4 Masscomm Pvt. Ltd. — Events, Exhibitions & Branding</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gold-light: #f6e27a;
+      --gold-mid: #d4af37;
+      --gold-dark: #996515;
+      --bg-black: #070709;
+      --bg-card: #101014;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: #f5f5f7;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', serif;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f6e27a 0%, #d4af37 45%, #aa771c 75%, #f6e27a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-border {
+      border-color: rgba(212, 175, 55, 0.28);
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.14);
+    }
+
+    .hero-spotlight {
+      background: radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.18) 0%, rgba(7, 7, 9, 0) 65%);
+    }
+
+    .clean-img-card img {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .clean-img-card:hover img {
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-amber-400 selection:text-black">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-md border-b gold-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+      <!-- Left: Company Logo -->
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
+        <div
+          class="w-11 h-11 rounded-full border-2 border-amber-400 flex items-center justify-center bg-gradient-to-br from-amber-500/20 to-black shadow-lg">
+          <span class="font-display font-bold text-amber-300 text-sm tracking-tighter">M4M</span>
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-base sm:text-lg tracking-wider gold-gradient-text block">MEDIA 4
+            MASSCOMM</span>
+          <span class="text-[10px] tracking-[0.25em] text-zinc-400 uppercase block">Pvt. Ltd.</span>
+        </div>
+      </a>
+
+      <!-- Center: Navigation Menu -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-300">
+        <a href="index.html" data-nav="index.html" data-i18n="nav_home" class="nav-link hover:text-amber-400 transition">Home</a>
+        <a href="about.html" data-nav="about.html" data-i18n="nav_about" class="nav-link hover:text-amber-400 transition">About</a>
+
+        <!-- Service Dropdown -->
+        <div class="relative group" id="serviceDropdownWrapper">
+          <div class="inline-flex items-center gap-1 py-2">
+            <a href="service.html" data-nav="service.html" data-i18n="nav_service"
+              class="nav-link text-amber-400 border-b border-amber-400 pb-0.5 transition">Service</a>
+            <button type="button" id="serviceDropdownBtn" aria-expanded="false" aria-haspopup="true"
+              aria-label="Toggle Service Menu" class="text-amber-400 hover:text-amber-300 transition focus:outline-none p-0.5">
+              <svg id="serviceDropdownChevron" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="serviceDropdownMenu"
+            class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-60 z-50">
+            <div class="bg-zinc-950/95 backdrop-blur-md border gold-border rounded-2xl py-2 shadow-2xl gold-glow">
+              <a href="service.html#service-event" data-i18n="srv_menu_event"
+                class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Event</a>
+              <a href="service.html#service-exhibition" data-i18n="srv_menu_exhibition"
+                class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Exhibition</a>
+              <a href="service.html#service-site-branding" data-i18n="srv_menu_site"
+                class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Site Branding</a>
+              <a href="service.html#service-outdoor-branding" data-i18n="srv_menu_outdoor"
+                class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Out Door Branding</a>
+              <a href="service.html#service-rwa" data-i18n="srv_menu_rwa"
+                class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">RWA Activities</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="work.html" data-nav="work.html" data-i18n="nav_work" class="nav-link hover:text-amber-400 transition">Our Work</a>
+        <a href="team.html" data-nav="team.html" data-i18n="nav_team" class="nav-link hover:text-amber-400 transition">Team</a>
+        <a href="contact.html" data-nav="contact.html" data-i18n="nav_contact" class="nav-link hover:text-amber-400 transition">Contact Us</a>
+        <a href="career.html" data-nav="career.html" data-i18n="nav_career" class="nav-link hover:text-amber-400 transition">Career</a>
+      </nav>
+
+      <!-- Right Corner: Language Switcher + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <select id="langSwitcher" aria-label="Language"
+            class="bg-zinc-900/90 text-amber-300 border gold-border rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:border-amber-400 cursor-pointer">
+            <option value="en">English</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+          </select>
+        </div>
+
+        <button id="mobileMenuBtn" aria-label="Toggle Menu"
+          class="lg:hidden p-2 rounded-lg border gold-border text-amber-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-zinc-950 border-b gold-border px-6 py-4 space-y-3 text-sm">
+      <a href="index.html" data-nav="index.html" data-i18n="nav_home" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Home</a>
+      <a href="about.html" data-nav="about.html" data-i18n="nav_about" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">About</a>
+
+      <div>
+        <div class="flex items-center justify-between py-1">
+          <a href="service.html" data-nav="service.html" data-i18n="nav_service" class="mobile-nav-item text-amber-400 font-semibold">Service</a>
+          <button type="button" id="mobileServiceBtn" aria-expanded="false" aria-label="Expand Services"
+            class="p-1 text-amber-300 focus:outline-none">
+            <svg id="mobileServiceChevron" class="w-4 h-4 transition-transform duration-200" fill="none"
+              stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+        <div id="mobileServiceSubmenu" class="pl-4 mt-1.5 space-y-2 border-l gold-border">
+          <a href="service.html#service-event" data-i18n="srv_menu_event" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Event</a>
+          <a href="service.html#service-exhibition" data-i18n="srv_menu_exhibition" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Exhibition</a>
+          <a href="service.html#service-site-branding" data-i18n="srv_menu_site" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Site Branding</a>
+          <a href="service.html#service-outdoor-branding" data-i18n="srv_menu_outdoor" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Out Door Branding</a>
+          <a href="service.html#service-rwa" data-i18n="srv_menu_rwa" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">RWA Activities</a>
+        </div>
+      </div>
+
+      <a href="work.html" data-nav="work.html" data-i18n="nav_work" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Our Work</a>
+      <a href="team.html" data-nav="team.html" data-i18n="nav_team" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Team</a>
+      <a href="contact.html" data-nav="contact.html" data-i18n="nav_contact" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Contact Us</a>
+      <a href="career.html" data-nav="career.html" data-i18n="nav_career" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Career</a>
+    </div>
+  </header>
+
+  <main id="servicePageContent" class="pt-20">
+
+    <!-- ==================== 1. SERVICES HERO ==================== -->
+    <section id="service-top" class="relative py-24 sm:py-28 px-4 hero-spotlight border-b gold-border text-center">
+      <div class="max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 text-xs text-zinc-400 mb-6 px-4 py-1.5 rounded-full bg-zinc-900/80 border gold-border">
+          <a href="index.html" data-i18n="nav_home" class="hover:text-amber-300 transition">Home</a>
+          <span class="text-amber-500">/</span>
+          <span data-i18n="breadcrumb_service" class="text-amber-300 font-medium">Services</span>
+        </div>
+
+        <p data-i18n="srv_hero_tag" class="text-xs sm:text-sm uppercase tracking-[0.35em] text-amber-400 mb-4">
+          End-to-End Turnkey Solutions • Pan-India
+        </p>
+
+        <h1 data-i18n="srv_hero_title"
+          class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6">
+          Five Pillars of <span class="gold-gradient-text">Experiential Mastery</span>
+        </h1>
+
+        <p data-i18n="srv_hero_sub" class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+          From bespoke 3D exhibition pavilions and grand corporate events to architectural site branding, outdoor OOH
+          displays, and community RWA activations—we deliver 100% concept-to-ground execution.
+        </p>
+
+        <!-- Quick Jump Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="#service-event" data-i18n="srv_menu_event"
+            class="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-xs sm:text-sm tracking-wide hover:brightness-110 transition">Event</a>
+          <a href="#service-exhibition" data-i18n="srv_menu_exhibition"
+            class="px-5 py-2.5 rounded-full border gold-border text-amber-300 font-semibold text-xs sm:text-sm tracking-wide hover:bg-amber-400/10 transition">Exhibition</a>
+          <a href="#service-site-branding" data-i18n="srv_menu_site"
+            class="px-5 py-2.5 rounded-full border gold-border text-amber-300 font-semibold text-xs sm:text-sm tracking-wide hover:bg-amber-400/10 transition">Site Branding</a>
+          <a href="#service-outdoor-branding" data-i18n="srv_menu_outdoor"
+            class="px-5 py-2.5 rounded-full border gold-border text-amber-300 font-semibold text-xs sm:text-sm tracking-wide hover:bg-amber-400/10 transition">Out Door Branding</a>
+          <a href="#service-rwa" data-i18n="srv_menu_rwa"
+            class="px-5 py-2.5 rounded-full border gold-border text-amber-300 font-semibold text-xs sm:text-sm tracking-wide hover:bg-amber-400/10 transition">RWA Activities</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. DETAILED 5 SERVICE SHOWCASE ==================== -->
+    <section class="py-20 border-b gold-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+        <!-- 01. EVENT -->
+        <div id="service-event"
+          class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-zinc-900/50 border gold-border rounded-3xl p-6 sm:p-10 gold-glow">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-block text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold">Service 01</span>
+            <h2 data-i18n="srv_1" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">Event</h2>
+            <p data-i18n="srv_1_long" class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+              We orchestrate high-stakes corporate launches, Grand Allotment Days for premier real estate developers,
+              Channel Partner Meets, and black-tie award galas with zero-error live production.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-zinc-400 pt-1">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Grand Allotment Days & Launches</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Channel Partner Meets & Galas</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Concert Audio, AV & Stage Lighting</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Celebrity & Artist Hospitality</li>
+            </ul>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a href="contact.html" data-i18n="btn_quote"
+                class="px-6 py-3 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-xs sm:text-sm hover:brightness-110 transition">Request Quote</a>
+              <a href="work.html" data-i18n="btn_see_work"
+                class="px-6 py-3 rounded-full border gold-border text-amber-300 font-semibold text-xs sm:text-sm hover:bg-amber-400/10 transition">View Projects</a>
+            </div>
+          </div>
+          <div class="lg:col-span-6 clean-img-card rounded-2xl overflow-hidden border gold-border bg-black">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80"
+              alt="Corporate Event Production" class="w-full h-72 sm:h-80 object-cover" />
+          </div>
+        </div>
+
+        <!-- 02. EXHIBITION -->
+        <div id="service-exhibition"
+          class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-zinc-900/50 border gold-border rounded-3xl p-6 sm:p-10 gold-glow">
+          <div class="lg:col-span-6 lg:order-2 space-y-5">
+            <span class="inline-block text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold">Service 02</span>
+            <h2 data-i18n="srv_2" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">Exhibition</h2>
+            <p data-i18n="srv_2_long" class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+              Architectural 3D exhibition pavilions, custom multi-tier trade show stalls, and showstopping Anamorphic LED
+              installations engineered to command maximum visitor footfall.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-zinc-400 pt-1">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>3D Anamorphic LED Screens</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Custom Island & Mezzanine Stalls</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Interactive Product Experience Zones</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>100% Render-to-Ground Fidelity</li>
+            </ul>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a href="contact.html" data-i18n="btn_quote"
+                class="px-6 py-3 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-xs sm:text-sm hover:brightness-110 transition">Request Quote</a>
+              <a href="work.html" data-i18n="btn_see_work"
+                class="px-6 py-3 rounded-full border gold-border text-amber-300 font-semibold text-xs sm:text-sm hover:bg-amber-400/10 transition">View Projects</a>
+            </div>
+          </div>
+          <div class="lg:col-span-6 lg:order-1 clean-img-card rounded-2xl overflow-hidden border gold-border bg-black">
+            <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80"
+              alt="Custom Exhibition Pavilion" class="w-full h-72 sm:h-80 object-cover" />
+          </div>
+        </div>
+
+        <!-- 03. SITE BRANDING -->
+        <div id="service-site-branding"
+          class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-zinc-900/50 border gold-border rounded-3xl p-6 sm:p-10 gold-glow">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-block text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold">Service 03</span>
+            <h2 data-i18n="srv_4" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">Site Branding</h2>
+            <p data-i18n="srv_4_long" class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+              Elevate real estate project sites, sales lounges, and corporate campuses with weather-proof architectural
+              facades, backlit acrylic LED signage, directional totems, and luxury experience-center interiors.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-zinc-400 pt-1">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Backlit Architectural Signage</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Monolith Pylons & Wayfinding Totems</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Sales Gallery & Experience Centers</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>ACP Cladding & 3D Channel Letters</li>
+            </ul>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a href="contact.html" data-i18n="btn_quote"
+                class="px-6 py-3 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-xs sm:text-sm hover:brightness-110 transition">Request Quote</a>
+              <a href="work.html" data-i18n="btn_see_work"
+                class="px-6 py-3 rounded-full border gold-border text-amber-300 font-semibold text-xs sm:text-sm hover:bg-amber-400/10 transition">View Projects</a>
+            </div>
+          </div>
+          <div class="lg:col-span-6 clean-img-card rounded-2xl overflow-hidden border gold-border bg-black">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"
+              alt="Architectural Site Branding" class="w-full h-72 sm:h-80 object-cover" />
+          </div>
+        </div>
+
+        <!-- 04. OUT DOOR BRANDING -->
+        <div id="service-outdoor-branding"
+          class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-zinc-900/50 border gold-border rounded-3xl p-6 sm:p-10 gold-glow">
+          <div class="lg:col-span-6 lg:order-2 space-y-5">
+            <span class="inline-block text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold">Service 04</span>
+            <h2 data-i18n="srv_5" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">Out Door Branding</h2>
+            <p data-i18n="srv_5_long" class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+              Dominate arterial highways and urban corridors with large-format OOH hoardings, unipoles, gantry displays,
+              perimeter site walls, and high-visibility transit media across 25+ cities.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-zinc-400 pt-1">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Highway Hoardings & Unipoles</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Perimeter Boundary Wall Branding</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Metro, Mall & Transit Media</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Weather-Proof UV Flex & Vinyl</li>
+            </ul>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a href="contact.html" data-i18n="btn_quote"
+                class="px-6 py-3 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-xs sm:text-sm hover:brightness-110 transition">Request Quote</a>
+              <a href="work.html" data-i18n="btn_see_work"
+                class="px-6 py-3 rounded-full border gold-border text-amber-300 font-semibold text-xs sm:text-sm hover:bg-amber-400/10 transition">View Projects</a>
+            </div>
+          </div>
+          <div class="lg:col-span-6 lg:order-1 clean-img-card rounded-2xl overflow-hidden border gold-border bg-black">
+            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=80"
+              alt="Outdoor Branding & OOH Hoardings" class="w-full h-72 sm:h-80 object-cover" />
+          </div>
+        </div>
+
+        <!-- 05. RWA ACTIVITIES -->
+        <div id="service-rwa"
+          class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-zinc-900/50 border gold-border rounded-3xl p-6 sm:p-10 gold-glow">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-block text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold">Service 05</span>
+            <h2 data-i18n="srv_3" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">RWA Activities</h2>
+            <p data-i18n="srv_3_long" class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+              Connect directly with premium residential communities through vibrant society carnivals, festive melas,
+              morning wellness marathons, sports tournaments, and hyper-local product demos.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-zinc-400 pt-1">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Gated Society Carnivals & Melas</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Community Marathons & Yoga Drives</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Cricket, Badminton & Kids Zones</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>On-Spot Lead Capture & Engagement</li>
+            </ul>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a href="contact.html" data-i18n="btn_quote"
+                class="px-6 py-3 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-xs sm:text-sm hover:brightness-110 transition">Request Quote</a>
+              <a href="work.html" data-i18n="btn_see_work"
+                class="px-6 py-3 rounded-full border gold-border text-amber-300 font-semibold text-xs sm:text-sm hover:bg-amber-400/10 transition">View Projects</a>
+            </div>
+          </div>
+          <div class="lg:col-span-6 clean-img-card rounded-2xl overflow-hidden border gold-border bg-black">
+            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80"
+              alt="RWA Community Activations" class="w-full h-72 sm:h-80 object-cover" />
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3. CTA ==================== -->
+    <section class="py-20 hero-spotlight border-b gold-border text-center px-4">
+      <div class="max-w-3xl mx-auto">
+        <p data-i18n="srv_cta_kicker" class="text-xs uppercase tracking-[0.3em] text-amber-400 mb-3">Pan-India Execution</p>
+        <h2 data-i18n="srv_cta_title" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text mb-4">
+          Need a Custom Turnkey Proposal?
+        </h2>
+        <p data-i18n="srv_cta_sub" class="text-zinc-400 text-sm sm:text-base mb-8">
+          Share your event date, exhibition booth size, or site branding locations and our Gurugram team will prepare a
+          tailored 3D concept and commercial plan.
+        </p>
+        <a href="contact.html" data-i18n="btn_contact_now"
+          class="inline-block px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-sm tracking-wide hover:brightness-110 transition">
+          Get a Custom Proposal
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-black py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <span class="font-display font-bold text-lg gold-gradient-text">MEDIA 4 MASSCOMM PVT. LTD.</span>
+        <p class="text-zinc-500 text-xs mt-1">101, 1st Floor, Vipul Business Park, Sector 48, Gurugram, Haryana, India • @media4masscom_pvtltd</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <button id="downloadPdfBtn" data-i18n="btn_pdf"
+          class="px-5 py-2.5 rounded-full border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">
+          Download Services PDF
+        </button>
+        <a href="#service-top" data-i18n="btn_top" class="text-xs text-zinc-400 hover:text-amber-300">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TRANSLATIONS = {
+      en: {
+        nav_home: "Home", nav_about: "About", nav_service: "Service", nav_work: "Our Work",
+        nav_team: "Team", nav_contact: "Contact Us", nav_career: "Career",
+        srv_menu_event: "Event", srv_menu_exhibition: "Exhibition", srv_menu_site: "Site Branding",
+        srv_menu_outdoor: "Out Door Branding", srv_menu_rwa: "RWA Activities",
+        breadcrumb_service: "Services",
+        srv_hero_tag: "End-to-End Turnkey Solutions • Pan-India",
+        srv_hero_title: 'Five Pillars of <span class="gold-gradient-text">Experiential Mastery</span>',
+        srv_hero_sub: "From bespoke 3D exhibition pavilions and grand corporate events to architectural site branding, outdoor OOH displays, and community RWA activations—we deliver 100% concept-to-ground execution.",
+        srv_1: "Event",
+        srv_1_long: "We orchestrate high-stakes corporate launches, Grand Allotment Days for premier real estate developers, Channel Partner Meets, and black-tie award galas with zero-error live production.",
+        srv_2: "Exhibition",
+        srv_2_long: "Architectural 3D exhibition pavilions, custom multi-tier trade show stalls, and showstopping Anamorphic LED installations engineered to command maximum visitor footfall.",
+        srv_4: "Site Branding",
+        srv_4_long: "Elevate real estate project sites, sales lounges, and corporate campuses with weather-proof architectural facades, backlit acrylic LED signage, directional totems, and luxury experience-center interiors.",
+        srv_5: "Out Door Branding",
+        srv_5_long: "Dominate arterial highways and urban corridors with large-format OOH hoardings, unipoles, gantry displays, perimeter site walls, and high-visibility transit media across 25+ cities.",
+        srv_3: "RWA Activities",
+        srv_3_long: "Connect directly with premium residential communities through vibrant society carnivals, festive melas, morning wellness marathons, sports tournaments, and hyper-local product demos.",
+        btn_quote: "Request Quote", btn_see_work: "View Projects",
+        srv_cta_kicker: "Pan-India Execution", srv_cta_title: "Need a Custom Turnkey Proposal?",
+        srv_cta_sub: "Share your event date, exhibition booth size, or site branding locations and our Gurugram team will prepare a tailored 3D concept and commercial plan.",
+        btn_contact_now: "Get a Custom Proposal", btn_pdf: "Download Services PDF", btn_top: "Back to Top ↑"
+      },
+      hi: {
+        nav_home: "होम", nav_about: "हमारे बारे में", nav_service: "सेवाएं", nav_work: "हमारा काम",
+        nav_team: "टीम", nav_contact: "संपर्क करें", nav_career: "करियर",
+        srv_menu_event: "इवेंट", srv_menu_exhibition: "एग्जीबिशन", srv_menu_site: "साइट ब्रांडिंग",
+        srv_menu_outdoor: "आउटडोर ब्रांडिंग", srv_menu_rwa: "RWA एक्टिविटीज़",
+        breadcrumb_service: "सेवाएं",
+        srv_hero_tag: "संपूर्ण टर्नकी समाधान • पैन-इंडिया",
+        srv_hero_title: 'ब्रांड अनुभव के <span class="gold-gradient-text">पांच प्रमुख स्तंभ</span>',
+        srv_hero_sub: "कस्टम 3D एग्जीबिशन पवेलियन और कॉर्पोरेट इवेंट्स से लेकर आर्किटेक्चरल साइट ब्रांडिंग, आउटडोर OOH डिस्प्ले और RWA एक्टिवेशन तक—हम 100% कॉन्सेप्ट-टू-ग्राउंड डिलीवरी देते हैं।",
+        srv_1: "इवेंट",
+        srv_1_long: "हम कॉर्पोरेट लॉन्च, ग्रैंड अलॉटमेंट डे, चैनल पार्टनर मीट और अवार्ड शो का बेदाग़ लाइव प्रोडक्शन और संचालन करते हैं।",
+        srv_2: "एग्जीबिशन",
+        srv_2_long: "अधिकतम विज़िटर फुटफॉल के लिए कस्टम 3D पवेलियन, एक्सपो स्टॉल और भव्य एनामॉर्फिक LED इंस्टॉलेशन।",
+        srv_4: "साइट ब्रांडिंग",
+        srv_4_long: "आर्किटेक्चरल फसाड, बैकलिट एक्रेलिक LED साइनेज, टोटेम और लग्ज़री एक्सपीरियंस सेंटर ब्रांडिंग।",
+        srv_5: "आउटडोर ब्रांडिंग",
+        srv_5_long: "25+ शहरों में हाई-इम्पैक्ट OOH होर्डिंग्स, यूनिपोल, पेरीमीटर वॉल और ट्रांजिट मीडिया।",
+        srv_3: "RWA एक्टिविटीज़",
+        srv_3_long: "रेजिडेंशियल सोसाइटी कार्निवल, फेस्टिव मेले, मैराथन और स्पोर्ट्स टूर्नामेंट के ज़रिए सीधा जुड़ाव।",
+        btn_quote: "कोटेशन मांगें", btn_see_work: "प्रोजेक्ट्स देखें",
+        srv_cta_kicker: "पैन-इंडिया सेवा", srv_cta_title: "क्या आपको कस्टम टर्नकी प्रस्ताव चाहिए?",
+        srv_cta_sub: "अपने इवेंट की तारीख, बूथ साइज या साइट लोकेशन साझा करें—हमारी गुरुग्राम टीम 3D कॉन्सेप्ट और बजट प्लान तैयार करेगी।",
+        btn_contact_now: "प्रस्ताव प्राप्त करें", btn_pdf: "Services PDF डाउनलोड करें", btn_top: "ऊपर जाएं ↑"
+      },
+      ta: {
+        nav_home: "முகப்பு", nav_about: "எங்களைப் பற்றி", nav_service: "சேவைகள்", nav_work: "எங்கள் படைப்புகள்",
+        nav_team: "குழு", nav_contact: "தொடர்பு கொள்ள", nav_career: "வேலைவாய்ப்பு",
+        srv_menu_event: "நிகழ்வுகள்", srv_menu_exhibition: "கண்காட்சிகள்", srv_menu_site: "சைட் பிராண்டிங்",
+        srv_menu_outdoor: "வெளிப்புற பிராண்டிங்", srv_menu_rwa: "RWA செயல்பாடுகள்",
+        breadcrumb_service: "சேவைகள்",
+        srv_hero_tag: "முழுமையான டர்ன்கீ தீர்வுகள் • இந்தியா முழுவதும்",
+        srv_hero_title: 'சிறந்த பிராண்ட் அனுபவத்தின் <span class="gold-gradient-text">ஐந்து தூண்கள்</span>',
+        srv_hero_sub: "3D கண்காட்சி அரங்குகள், கார்ப்பரேட் நிகழ்வுகள், சைட் பிராண்டிங், வெளிப்புற OOH மற்றும் RWA செயல்பாடுகள் வரை முழுமையான சேவைகள்.",
+        srv_1: "நிகழ்வுகள்",
+        srv_1_long: "கார்ப்பரேட் வெளியீடுகள், Grand Allotment Days, விருது விழாக்கள் மற்றும் நேரடி மேடை நிகழ்ச்சிகள்.",
+        srv_2: "கண்காட்சிகள்",
+        srv_2_long: "3D கண்காட்சி அரங்குகள், எக்ஸ்போ ஸ்டால்கள் மற்றும் அனமார்பிக் LED காட்சிகள்.",
+        srv_4: "சைட் பிராண்டிங்",
+        srv_4_long: "LED சைனேஜ், டோட்டம்கள், கட்டிடக்கலை முகப்புகள் மற்றும் அனுபவ மையங்கள்.",
+        srv_5: "வெளிப்புற பிராண்டிங்",
+        srv_5_long: "25+ நகரங்களில் OOH விளம்பர பலகைகள், யூனிபோல்கள் மற்றும் போக்குவரத்து விளம்பரங்கள்.",
+        srv_3: "RWA செயல்பாடுகள்",
+        srv_3_long: "குடியிருப்பு சங்க விழாக்கள், மாரத்தான் மற்றும் விளையாட்டுப் போட்டிகள்.",
+        btn_quote: "விலைப்பட்டியல் கோரவும்", btn_see_work: "திட்டங்களைப் பார்க்க",
+        srv_cta_kicker: "இந்தியா முழுவதும்", srv_cta_title: "பிரத்யேக திட்ட அறிக்கை தேவையா?",
+        srv_cta_sub: "உங்கள் நிகழ்வு விவரங்களைப் பகிருங்கள்; எங்கள் குருகிராம் குழு 3D வடிவமைப்பு மற்றும் திட்ட அறிக்கையை வழங்கும்.",
+        btn_contact_now: "திட்ட அறிக்கை பெற", btn_pdf: "Services PDF பதிவிறக்கவும்", btn_top: "மேலே செல்ல ↑"
+      }
+    };
+
+    function highlightActiveNav() {
+      const page = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+      document.querySelectorAll(".nav-link").forEach(el => {
+        const target = (el.getAttribute("data-nav") || "").toLowerCase();
+        if (target === page) {
+          el.classList.add("text-amber-400", "border-b", "border-amber-400", "pb-0.5");
+        } else {
+          el.classList.remove("text-amber-400", "border-b", "border-amber-400", "pb-0.5");
+        }
+      });
+      document.querySelectorAll(".mobile-nav-item").forEach(el => {
+        const target = (el.getAttribute("data-nav") || "").toLowerCase();
+        if (target === page) {
+          el.classList.add("text-amber-400", "font-semibold");
+          el.classList.remove("text-zinc-200");
+        } else {
+          el.classList.remove("text-amber-400", "font-semibold");
+          el.classList.add("text-zinc-200");
+        }
+      });
+    }
+
+    function initNavigationMenus() {
+      const mobileBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+      }
+
+      const serviceBtn = document.getElementById("serviceDropdownBtn");
+      const serviceMenu = document.getElementById("serviceDropdownMenu");
+      const serviceWrapper = document.getElementById("serviceDropdownWrapper");
+      const serviceChevron = document.getElementById("serviceDropdownChevron");
+
+      const closeDesktopDropdown = () => {
+        if (!serviceMenu || !serviceBtn) return;
+        serviceBtn.setAttribute("aria-expanded", "false");
+        serviceMenu.classList.add("invisible", "opacity-0", "translate-y-2");
+        serviceMenu.classList.remove("visible", "opacity-100", "translate-y-0");
+        if (serviceChevron) serviceChevron.classList.remove("rotate-180");
+      };
+
+      if (serviceBtn && serviceMenu) {
+        serviceBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isOpen = serviceBtn.getAttribute("aria-expanded") === "true";
+          if (isOpen) {
+            closeDesktopDropdown();
+          } else {
+            serviceBtn.setAttribute("aria-expanded", "true");
+            serviceMenu.classList.remove("invisible", "opacity-0", "translate-y-2");
+            serviceMenu.classList.add("visible", "opacity-100", "translate-y-0");
+            if (serviceChevron) serviceChevron.classList.add("rotate-180");
+          }
+        });
+        document.addEventListener("click", (e) => {
+          if (serviceWrapper && !serviceWrapper.contains(e.target)) closeDesktopDropdown();
+        });
+        document.querySelectorAll(".service-dropdown-item").forEach(item => {
+          item.addEventListener("click", closeDesktopDropdown);
+        });
+      }
+
+      const mobileServiceBtn = document.getElementById("mobileServiceBtn");
+      const mobileServiceSubmenu = document.getElementById("mobileServiceSubmenu");
+      const mobileServiceChevron = document.getElementById("mobileServiceChevron");
+      if (mobileServiceBtn && mobileServiceSubmenu) {
+        mobileServiceBtn.addEventListener("click", () => {
+          const expanded = mobileServiceBtn.getAttribute("aria-expanded") === "true";
+          mobileServiceBtn.setAttribute("aria-expanded", String(!expanded));
+          mobileServiceSubmenu.classList.toggle("hidden");
+          if (mobileServiceChevron) mobileServiceChevron.classList.toggle("rotate-180");
+        });
+      }
+      document.querySelectorAll(".mobile-nav-link").forEach(link => {
+        link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+    }
+
+    function applyLanguage(lang) {
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      highlightActiveNav();
+      initNavigationMenus();
+      document.getElementById("langSwitcher").addEventListener("change", (e) => applyLanguage(e.target.value));
+
+      document.getElementById("downloadPdfBtn").addEventListener("click", () => {
+        const element = document.getElementById("servicePageContent");
+        html2pdf().set({
+          margin: 0.2,
+          filename: "Media_4_Masscomm_Services_2026.pdf",
+          image: { type: "jpeg", quality: 0.92 },
+          html2canvas: { scale: 1.5, useCORS: true, backgroundColor: "#070709" },
+          jsPDF: { unit: "in", format: "a4", orientation: "portrait" }
+        }).from(element).save();
+      });
+    });
+  </script>
+</body>
+
+</html>
+

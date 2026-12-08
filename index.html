@@ -115,13 +115,20 @@
       transform: scale(1.06);
     }
 
-    /* Instagram Embed Container Styling */
-    .reel-embed-frame {
-      width: 100%;
-      height: 540px;
-      border: none;
-      border-radius: 0.75rem;
-      background: #0d0d11;
+    /* Continuous Auto-Playing 9:16 Reel Motion */
+    @keyframes reelKenBurns {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.12) translate3d(-2%, -2%, 0); }
+      100% { transform: scale(1.04) translate3d(2%, 1%, 0); }
+    }
+
+    .reel-slide-active {
+      opacity: 1 !important;
+      animation: reelKenBurns 7s ease-in-out infinite alternate;
+    }
+
+    .reel-slide-paused {
+      animation-play-state: paused !important;
     }
   </style>
 </head>
@@ -133,7 +140,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
 
       <!-- Left: Company Logo -->
-      <a href="#home" class="flex items-center gap-3 shrink-0">
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
         <div
           class="w-11 h-11 rounded-full border-2 border-amber-400 flex items-center justify-center bg-gradient-to-br from-amber-500/20 to-black shadow-lg">
           <span class="font-display font-bold text-amber-300 text-sm tracking-tighter">M4M</span>
@@ -147,13 +154,54 @@
 
       <!-- Center: Navigation Menu -->
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-300">
-        <a href="#home" data-i18n="nav_home" class="hover:text-amber-400 transition">Home</a>
-        <a href="#about" data-i18n="nav_about" class="hover:text-amber-400 transition">About</a>
-        <a href="#service" data-i18n="nav_service" class="hover:text-amber-400 transition">Service</a>
-        <a href="#our-work" data-i18n="nav_work" class="hover:text-amber-400 transition">Our Work</a>
-        <a href="#team" data-i18n="nav_team" class="hover:text-amber-400 transition">Team</a>
-        <a href="#contact" data-i18n="nav_contact" class="hover:text-amber-400 transition">Contact Us</a>
-        <a href="#career" data-i18n="nav_career" class="hover:text-amber-400 transition">Career</a>
+        <a href="index.html" data-nav="index.html" data-i18n="nav_home"
+          class="nav-link text-amber-400 border-b border-amber-400 pb-0.5 transition">Home</a>
+        <a href="about.html" data-nav="about.html" data-i18n="nav_about" class="nav-link hover:text-amber-400 transition">About</a>
+
+        <!-- Service Dropdown -->
+        <div class="relative group" id="serviceDropdownWrapper">
+          <div class="inline-flex items-center gap-1 py-2">
+            <a href="service.html" data-nav="service.html" data-i18n="nav_service" class="nav-link hover:text-amber-400 transition">Service</a>
+            <button type="button" id="serviceDropdownBtn" aria-expanded="false" aria-haspopup="true"
+              aria-label="Toggle Service Menu" class="hover:text-amber-400 transition focus:outline-none p-0.5">
+              <svg id="serviceDropdownChevron" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="serviceDropdownMenu"
+            class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-60 z-50">
+            <div class="bg-zinc-950/95 backdrop-blur-md border gold-border rounded-2xl py-2 shadow-2xl gold-glow">
+              <a href="service.html#service-event" data-i18n="srv_menu_event"
+                class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">
+                Event
+              </a>
+              <a href="service.html#service-exhibition" data-i18n="srv_menu_exhibition"
+                class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">
+                Exhibition
+              </a>
+              <a href="service.html#service-site-branding" data-i18n="srv_menu_site"
+                class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">
+                Site Branding
+              </a>
+              <a href="service.html#service-outdoor-branding" data-i18n="srv_menu_outdoor"
+                class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">
+                Out Door Branding
+              </a>
+              <a href="service.html#service-rwa" data-i18n="srv_menu_rwa"
+                class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">
+                RWA Activities
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="work.html" data-nav="work.html" data-i18n="nav_work" class="nav-link hover:text-amber-400 transition">Our Work</a>
+        <a href="team.html" data-nav="team.html" data-i18n="nav_team" class="nav-link hover:text-amber-400 transition">Team</a>
+        <a href="contact.html" data-nav="contact.html" data-i18n="nav_contact" class="nav-link hover:text-amber-400 transition">Contact Us</a>
+        <a href="career.html" data-nav="career.html" data-i18n="nav_career" class="nav-link hover:text-amber-400 transition">Career</a>
       </nav>
 
       <!-- Right Corner: Language Switcher + Mobile Menu Button -->
@@ -177,13 +225,38 @@
 
     <!-- Mobile Dropdown Menu -->
     <div id="mobileMenu" class="hidden lg:hidden bg-zinc-950 border-b gold-border px-6 py-4 space-y-3 text-sm">
-      <a href="#home" data-i18n="nav_home" class="block py-1 text-zinc-200 hover:text-amber-400">Home</a>
-      <a href="#about" data-i18n="nav_about" class="block py-1 text-zinc-200 hover:text-amber-400">About</a>
-      <a href="#service" data-i18n="nav_service" class="block py-1 text-zinc-200 hover:text-amber-400">Service</a>
-      <a href="#our-work" data-i18n="nav_work" class="block py-1 text-zinc-200 hover:text-amber-400">Our Work</a>
-      <a href="#team" data-i18n="nav_team" class="block py-1 text-zinc-200 hover:text-amber-400">Team</a>
-      <a href="#contact" data-i18n="nav_contact" class="block py-1 text-zinc-200 hover:text-amber-400">Contact Us</a>
-      <a href="#career" data-i18n="nav_career" class="block py-1 text-zinc-200 hover:text-amber-400">Career</a>
+      <a href="index.html" data-nav="index.html" data-i18n="nav_home" class="mobile-nav-item block py-1 text-amber-400 font-semibold">Home</a>
+      <a href="about.html" data-nav="about.html" data-i18n="nav_about" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">About</a>
+
+      <div>
+        <div class="flex items-center justify-between py-1">
+          <a href="service.html" data-nav="service.html" data-i18n="nav_service" class="mobile-nav-item text-zinc-200 hover:text-amber-400">Service</a>
+          <button type="button" id="mobileServiceBtn" aria-expanded="false" aria-label="Expand Services"
+            class="p-1 text-amber-300 focus:outline-none">
+            <svg id="mobileServiceChevron" class="w-4 h-4 transition-transform duration-200" fill="none"
+              stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+        <div id="mobileServiceSubmenu" class="hidden pl-4 mt-1.5 space-y-2 border-l gold-border">
+          <a href="service.html#service-event" data-i18n="srv_menu_event"
+            class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Event</a>
+          <a href="service.html#service-exhibition" data-i18n="srv_menu_exhibition"
+            class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Exhibition</a>
+          <a href="service.html#service-site-branding" data-i18n="srv_menu_site"
+            class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Site Branding</a>
+          <a href="service.html#service-outdoor-branding" data-i18n="srv_menu_outdoor"
+            class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Out Door Branding</a>
+          <a href="service.html#service-rwa" data-i18n="srv_menu_rwa"
+            class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">RWA Activities</a>
+        </div>
+      </div>
+
+      <a href="work.html" data-nav="work.html" data-i18n="nav_work" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Our Work</a>
+      <a href="team.html" data-nav="team.html" data-i18n="nav_team" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Team</a>
+      <a href="contact.html" data-nav="contact.html" data-i18n="nav_contact" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Contact Us</a>
+      <a href="career.html" data-nav="career.html" data-i18n="nav_career" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Career</a>
     </div>
   </header>
 
@@ -285,8 +358,8 @@
       </div>
     </section>
 
-    <!-- ==================== 4. SERVICES (4 CORE PILLARS) ==================== -->
-    <section id="service" class="py-20 bg-zinc-950/60 border-b gold-border">
+    <!-- ==================== 4. SERVICES (5 CORE PILLARS) ==================== -->
+    <section id="service" class="py-20 bg-zinc-950/60 border-b gold-border scroll-mt-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
           <h2 data-i18n="services_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
@@ -294,30 +367,41 @@
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+          <div id="service-event"
+            class="scroll-mt-24 bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
             <span class="text-amber-400 font-display text-xl font-bold">01</span>
-            <h3 data-i18n="srv_1" class="font-display text-xl font-bold text-white mt-2 mb-2">Events</h3>
+            <h3 data-i18n="srv_1" class="font-display text-xl font-bold text-white mt-2 mb-2">Event</h3>
             <p data-i18n="srv_1_desc" class="text-zinc-400 text-sm">Corporate launches, channel partner meets, award
               galas, sound & stage lighting.</p>
           </div>
-          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
+          <div id="service-exhibition"
+            class="scroll-mt-24 bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
             <span class="text-amber-400 font-display text-xl font-bold">02</span>
-            <h3 data-i18n="srv_2" class="font-display text-xl font-bold text-white mt-2 mb-2">Exhibitions</h3>
+            <h3 data-i18n="srv_2" class="font-display text-xl font-bold text-white mt-2 mb-2">Exhibition</h3>
             <p data-i18n="srv_2_desc" class="text-zinc-400 text-sm">Custom 3D pavilions, expo stalls, and anamorphic LED
               installations.</p>
           </div>
-          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
+          <div id="service-site-branding"
+            class="scroll-mt-24 bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
             <span class="text-amber-400 font-display text-xl font-bold">03</span>
-            <h3 data-i18n="srv_3" class="font-display text-xl font-bold text-white mt-2 mb-2">RWA Activity</h3>
+            <h3 data-i18n="srv_4" class="font-display text-xl font-bold text-white mt-2 mb-2">Site Branding</h3>
+            <p data-i18n="srv_4_desc" class="text-zinc-400 text-sm">Architectural facades, backlit LED signage, directional
+              totems & experience centers.</p>
+          </div>
+          <div id="service-outdoor-branding"
+            class="scroll-mt-24 bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
+            <span class="text-amber-400 font-display text-xl font-bold">04</span>
+            <h3 data-i18n="srv_5" class="font-display text-xl font-bold text-white mt-2 mb-2">Out Door Branding</h3>
+            <p data-i18n="srv_5_desc" class="text-zinc-400 text-sm">High-impact OOH hoardings, unipoles, transit media,
+              and city-wide perimeter displays.</p>
+          </div>
+          <div id="service-rwa"
+            class="scroll-mt-24 bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
+            <span class="text-amber-400 font-display text-xl font-bold">05</span>
+            <h3 data-i18n="srv_3" class="font-display text-xl font-bold text-white mt-2 mb-2">RWA Activities</h3>
             <p data-i18n="srv_3_desc" class="text-zinc-400 text-sm">Residential society carnivals, marathons, sports
               tournaments & live engagement.</p>
-          </div>
-          <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
-            <span class="text-amber-400 font-display text-xl font-bold">04</span>
-            <h3 data-i18n="srv_4" class="font-display text-xl font-bold text-white mt-2 mb-2">Site Branding</h3>
-            <p data-i18n="srv_4_desc" class="text-zinc-400 text-sm">Architectural facades, backlit LED signage, totems,
-              and OOH hoardings.</p>
           </div>
         </div>
       </div>
@@ -495,10 +579,11 @@
               class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
             <select
               class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-amber-400">
-              <option>Corporate Event / Launch</option>
+              <option>Event / Corporate Launch</option>
               <option>Exhibition / Anamorphic LED</option>
-              <option>RWA Activity</option>
-              <option>Site Branding & OOH</option>
+              <option>Site Branding</option>
+              <option>Out Door Branding</option>
+              <option>RWA Activities</option>
             </select>
             <textarea rows="3" placeholder="Project Details"
               class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
@@ -563,9 +648,6 @@
     </div>
   </footer>
 
-  <!-- Official Instagram Embed SDK -->
-  <script async src="https://www.instagram.com/embed.js"></script>
-
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
     const GALLERY_CONFIG = {
@@ -627,14 +709,74 @@
         ]
       ],
 
-      // Official Instagram Reel IDs for Live Embedded Previews
+      // Continuous Auto-Playing 9:16 Reels (Add local/hosted MP4 path to videoUrl anytime, or uses animated live showcase frames)
       workReels: [
-        { title: "Grand Allotment Day – Godrej Zenith", reelId: "C9M1uOBSWZg", url: "https://www.instagram.com/reel/C9M1uOBSWZg/" },
-        { title: "Channel Partner Meet – Sobha Realty", reelId: "DFfkZ6yTqAr", url: "https://www.instagram.com/reel/DFfkZ6yTqAr/" },
-        { title: "Anamorphic LED – Vredestein Tyres", reelId: "C9ARdocyY4i", url: "https://www.instagram.com/reel/C9ARdocyY4i/" },
-        { title: "Anamorphic LED – Godrej Riverine", reelId: "DGun_1pp-Wy", url: "https://www.instagram.com/reel/DGun_1pp-Wy/" },
-        { title: "Channel Partner Meet – Godrej Aristocrat", reelId: "DDwXJLTTLwQ", url: "https://www.instagram.com/reel/DDwXJLTTLwQ/" },
-        { title: "Grand Allotment Day – Godrej Vrikshya", reelId: "C-j22jKJ6NN", url: "https://www.instagram.com/reel/C-j22jKJ6NN/" }
+        {
+          title: "Grand Allotment Day – Godrej Zenith",
+          tag: "EVENT • GURUGRAM",
+          url: "https://www.instagram.com/reel/C9M1uOBSWZg/",
+          videoUrl: "",
+          frames: [
+            "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=700&q=80"
+          ]
+        },
+        {
+          title: "Channel Partner Meet – Sobha Realty",
+          tag: "CORPORATE GALA",
+          url: "https://www.instagram.com/reel/DFfkZ6yTqAr/",
+          videoUrl: "",
+          frames: [
+            "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=700&q=80"
+          ]
+        },
+        {
+          title: "Anamorphic LED – Vredestein Tyres",
+          tag: "3D EXHIBITION",
+          url: "https://www.instagram.com/reel/C9ARdocyY4i/",
+          videoUrl: "",
+          frames: [
+            "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=700&q=80"
+          ]
+        },
+        {
+          title: "Anamorphic LED – Godrej Riverine",
+          tag: "IMMERSIVE LED",
+          url: "https://www.instagram.com/reel/DGun_1pp-Wy/",
+          videoUrl: "",
+          frames: [
+            "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=700&q=80"
+          ]
+        },
+        {
+          title: "Channel Partner Meet – Godrej Aristocrat",
+          tag: "LUXURY LAUNCH",
+          url: "https://www.instagram.com/reel/DDwXJLTTLwQ/",
+          videoUrl: "",
+          frames: [
+            "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1561489396-888724a1543d?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80"
+          ]
+        },
+        {
+          title: "Grand Allotment Day – Godrej Vrikshya",
+          tag: "SITE & EVENT",
+          url: "https://www.instagram.com/reel/C-j22jKJ6NN/",
+          videoUrl: "",
+          frames: [
+            "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=700&q=80"
+          ]
+        }
       ],
 
       renderVsActual: [
@@ -760,35 +902,114 @@
       }).join("");
     }
 
-    // 4. Render Live Embedded Instagram Reels Preview Cards
+    // 4. Render Continuous Auto-Playing 9:16 Reels
     function renderReelPreviews() {
       const grid = document.getElementById("reelPreviewGrid");
-      grid.innerHTML = GALLERY_CONFIG.workReels.map(item => `
-        <div class="bg-zinc-900/80 border gold-border rounded-2xl p-3.5 flex flex-col justify-between gold-glow">
-          <div class="overflow-hidden rounded-xl bg-black border border-zinc-800">
-            <iframe
-              class="reel-embed-frame"
-              src="https://www.instagram.com/reel/${item.reelId}/embed/"
-              allowtransparency="true"
-              allowfullscreen="true"
-              frameborder="0"
-              scrolling="no"
-              loading="lazy">
-            </iframe>
-          </div>
-          <div class="pt-3 px-1 flex items-center justify-between gap-2">
-            <span class="text-xs sm:text-sm font-medium text-zinc-200 truncate">${item.title}</span>
-            <a href="${item.url}" target="_blank" rel="noopener noreferrer"
-               class="text-xs text-amber-400 hover:underline shrink-0 font-semibold">
-              Open ↗
-            </a>
-          </div>
-        </div>
-      `).join("");
+      grid.innerHTML = GALLERY_CONFIG.workReels.map((item, idx) => {
+        const mediaContent = item.videoUrl
+          ? `<video class="reel-video w-full h-full object-cover" src="${item.videoUrl}" autoplay muted loop playsinline></video>`
+          : item.frames.map((src, fIdx) => `
+              <img src="${src}" alt="${item.title}"
+                class="reel-frame-${idx} ${fIdx === 0 ? "reel-slide-active" : "opacity-0"} absolute inset-0 w-full h-full object-cover transition-opacity duration-1000" />
+            `).join("");
 
-      if (window.instgrm && window.instgrm.Embeds) {
-        window.instgrm.Embeds.process();
-      }
+        return `
+          <div class="bg-zinc-900/85 border gold-border rounded-2xl p-3.5 flex flex-col justify-between gold-glow">
+            <div class="relative aspect-[9/16] rounded-xl overflow-hidden bg-black border border-zinc-800">
+              ${mediaContent}
+
+              <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/85 via-black/40 to-transparent pointer-events-none"></div>
+              <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/95 via-black/55 to-transparent pointer-events-none"></div>
+
+              <div class="absolute top-2.5 left-3 right-3 flex gap-1.5 z-10">
+                ${item.frames.map((_, barIdx) => `
+                  <div class="flex-1 h-0.5 rounded-full bg-white/25 overflow-hidden">
+                    <div class="reel-bar-${idx} h-full bg-amber-400 transition-all duration-300" style="width:${barIdx === 0 ? "100%" : "0%"}"></div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="absolute top-5 left-3 right-3 flex items-center justify-between z-10">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-full border border-amber-400 bg-black/80 flex items-center justify-center text-[10px] font-display font-bold text-amber-300">M4M</div>
+                  <div>
+                    <div class="text-xs font-semibold text-white leading-none">@media4masscom_pvtltd</div>
+                    <div class="text-[10px] text-amber-300 mt-0.5">${item.tag}</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/70 border border-amber-400/50 text-[10px] text-amber-300 font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  LIVE
+                </span>
+              </div>
+
+              <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2 z-10">
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-semibold text-white truncate">${item.title}</p>
+                  <p class="text-[11px] text-zinc-300 mt-0.5">Media 4 Masscomm Pvt. Ltd.</p>
+                </div>
+                <button type="button" data-reel-toggle="${idx}" aria-label="Pause or Play Reel"
+                  class="shrink-0 w-9 h-9 rounded-full bg-black/75 border gold-border text-amber-300 flex items-center justify-center hover:bg-amber-400 hover:text-black transition">
+                  ❚❚
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-3 px-1 flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-medium text-zinc-200 truncate">${item.title}</span>
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+                class="text-xs text-amber-400 hover:underline shrink-0 font-semibold">
+                Instagram ↗
+              </a>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const reelStates = GALLERY_CONFIG.workReels.map(() => ({ index: 0, paused: false }));
+
+      document.querySelectorAll("[data-reel-toggle]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-reel-toggle"), 10);
+          const state = reelStates[idx];
+          state.paused = !state.paused;
+          btn.textContent = state.paused ? "▶" : "❚❚";
+
+          const card = btn.closest(".relative");
+          const vid = card ? card.querySelector("video") : null;
+          if (vid) {
+            state.paused ? vid.pause() : vid.play();
+          } else {
+            document.querySelectorAll(`.reel-frame-${idx}`).forEach(img => {
+              img.classList.toggle("reel-slide-paused", state.paused);
+            });
+          }
+        });
+      });
+
+      setInterval(() => {
+        GALLERY_CONFIG.workReels.forEach((item, idx) => {
+          if (item.videoUrl || reelStates[idx].paused) return;
+          const frames = document.querySelectorAll(`.reel-frame-${idx}`);
+          const bars = document.querySelectorAll(`.reel-bar-${idx}`);
+          if (!frames.length) return;
+          reelStates[idx].index = (reelStates[idx].index + 1) % frames.length;
+          const activeIdx = reelStates[idx].index;
+
+          frames.forEach((img, fIdx) => {
+            if (fIdx === activeIdx) {
+              img.classList.remove("opacity-0");
+              img.classList.add("reel-slide-active");
+            } else {
+              img.classList.remove("reel-slide-active");
+              img.classList.add("opacity-0");
+            }
+          });
+          bars.forEach((bar, bIdx) => {
+            bar.style.width = bIdx <= activeIdx ? "100%" : "0%";
+          });
+        });
+      }, 3200);
     }
 
     // 5. Render 3D Render vs Actual Work Pairs
@@ -830,10 +1051,13 @@
         about_text: "Media 4 Masscomm Pvt. Ltd. is a full-service experiential marketing, event production, exhibition fabrication, and site branding agency delivering end-to-end execution across India.",
         stat_exp: "Years Experience", stat_projects: "Work Done", stat_clients: "Enterprise Brands", stat_cities: "Cities Across India",
         services_heading: "Our Core Services",
-        srv_1: "Events", srv_1_desc: "Corporate launches, channel partner meets, award galas, sound & stage lighting.",
-        srv_2: "Exhibitions", srv_2_desc: "Custom 3D pavilions, expo stalls, and anamorphic LED installations.",
-        srv_3: "RWA Activity", srv_3_desc: "Residential society carnivals, marathons, sports tournaments & live engagement.",
-        srv_4: "Site Branding", srv_4_desc: "Architectural facades, backlit LED signage, totems, and OOH hoardings.",
+        srv_menu_event: "Event", srv_menu_exhibition: "Exhibition", srv_menu_site: "Site Branding",
+        srv_menu_outdoor: "Out Door Branding", srv_menu_rwa: "RWA Activities",
+        srv_1: "Event", srv_1_desc: "Corporate launches, channel partner meets, award galas, sound & stage lighting.",
+        srv_2: "Exhibition", srv_2_desc: "Custom 3D pavilions, expo stalls, and anamorphic LED installations.",
+        srv_3: "RWA Activities", srv_3_desc: "Residential society carnivals, marathons, sports tournaments & live engagement.",
+        srv_4: "Site Branding", srv_4_desc: "Architectural facades, backlit LED signage, directional totems & experience centers.",
+        srv_5: "Out Door Branding", srv_5_desc: "High-impact OOH hoardings, unipoles, transit media, and city-wide perimeter displays.",
         marquee_gallery_heading: "Work Showcase Stream",
         reels_heading: "Live Work & Instagram Reels",
         render_actual_heading: "3D Render vs Actual Work",
@@ -856,10 +1080,13 @@
         about_text: "मीडिया 4 मासकॉम प्रा. लि. एक संपूर्ण इवेंट प्रोडक्शन, एग्जीबिशन फैब्रिकेशन और साइट ब्रांडिंग एजेंसी है जो पूरे भारत में सेवाएं प्रदान करती है।",
         stat_exp: "वर्षों का अनुभव", stat_projects: "पूर्ण प्रोजेक्ट्स", stat_clients: "प्रमुख ब्रांड्स", stat_cities: "शहरों में उपस्थिति",
         services_heading: "हमारी प्रमुख सेवाएं",
-        srv_1: "इवेंट्स", srv_1_desc: "कॉर्पोरेट लॉन्च, चैनल पार्टनर मीट, अवार्ड शो, साउंड और स्टेज लाइटिंग।",
+        srv_menu_event: "इवेंट", srv_menu_exhibition: "एग्जीबिशन", srv_menu_site: "साइट ब्रांडिंग",
+        srv_menu_outdoor: "आउटडोर ब्रांडिंग", srv_menu_rwa: "RWA एक्टिविटीज़",
+        srv_1: "इवेंट", srv_1_desc: "कॉर्पोरेट लॉन्च, चैनल पार्टनर मीट, अवार्ड शो, साउंड और स्टेज लाइटिंग।",
         srv_2: "एग्जीबिशन", srv_2_desc: "कस्टम 3D पवेलियन, एक्सपो स्टॉल और एनामॉर्फिक LED इंस्टॉलेशन।",
-        srv_3: "RWA एक्टिविटी", srv_3_desc: "रेजिडेंशियल सोसाइटी कार्निवल, मैराथन और लाइव एंगेजमेंट।",
-        srv_4: "साइट ब्रांडिंग", srv_4_desc: "आर्किटेक्चरल फसाड, बैकलिट LED साइनेज, टोटेम और आउटडोर ब्रांडिंग।",
+        srv_3: "RWA एक्टिविटीज़", srv_3_desc: "रेजिडेंशियल सोसाइटी कार्निवल, मैराथन और लाइव एंगेजमेंट।",
+        srv_4: "साइट ब्रांडिंग", srv_4_desc: "आर्किटेक्चरल फसाड, बैकलिट LED साइनेज, टोटेम और एक्सपीरियंस सेंटर।",
+        srv_5: "आउटडोर ब्रांडिंग", srv_5_desc: "हाई-इम्पैक्ट OOH होर्डिंग्स, यूनिपोल, ट्रांजिट मीडिया और सिटी-वाइड डिस्प्ले।",
         marquee_gallery_heading: "वर्क गैलरी",
         reels_heading: "लाइव वर्क और इंस्टाग्राम रील्स",
         render_actual_heading: "3D रेंडर बनाम वास्तविक कार्य",
@@ -882,10 +1109,13 @@
         about_text: "மீடியா 4 மாஸ்காம் பிரைவேட் லிமிடெட் இந்தியா முழுவதும் நிகழ்வு மேலாண்மை, கண்காட்சி வடிவமைப்பு மற்றும் சைட் பிராண்டிங் சேவைகளை வழங்குகிறது.",
         stat_exp: "ஆண்டுகள் அனுபவம்", stat_projects: "முடிக்கப்பட்ட திட்டங்கள்", stat_clients: "முன்னணி பிராண்டுகள்", stat_cities: "நகரங்களில் சேவை",
         services_heading: "எங்கள் முக்கிய சேவைகள்",
+        srv_menu_event: "நிகழ்வுகள்", srv_menu_exhibition: "கண்காட்சிகள்", srv_menu_site: "சைட் பிராண்டிங்",
+        srv_menu_outdoor: "வெளிப்புற பிராண்டிங்", srv_menu_rwa: "RWA செயல்பாடுகள்",
         srv_1: "நிகழ்வுகள்", srv_1_desc: "கார்ப்பரேட் வெளியீடுகள், விருது விழாக்கள், ஒலி மற்றும் மேடை விளக்குகள்.",
         srv_2: "கண்காட்சிகள்", srv_2_desc: "3D அரங்குகள், எக்ஸ்போ ஸ்டால்கள் மற்றும் அனமார்பிக் LED காட்சிகள்.",
-        srv_3: "RWA செயல்பாடு", srv_3_desc: "குடியிருப்பு சங்க விழாக்கள், மாரத்தான் மற்றும் நேரடி நிகழ்ச்சிகள்.",
-        srv_4: "சைட் பிராண்டிங்", srv_4_desc: "LED சைனேஜ், டோட்டம்கள் மற்றும் வெளிப்புற விளம்பர பலகைகள்.",
+        srv_3: "RWA செயல்பாடுகள்", srv_3_desc: "குடியிருப்பு சங்க விழாக்கள், மாரத்தான் மற்றும் நேரடி நிகழ்ச்சிகள்.",
+        srv_4: "சைட் பிராண்டிங்", srv_4_desc: "LED சைனேஜ், டோட்டம்கள் மற்றும் அனுபவ மையங்கள்.",
+        srv_5: "வெளிப்புற பிராண்டிங்", srv_5_desc: "OOH விளம்பர பலகைகள், யூனிபோல்கள் மற்றும் நகர அளவிலான விளம்பரங்கள்.",
         marquee_gallery_heading: "படைப்புகள் தொகுப்பு",
         reels_heading: "இன்ஸ்டாகிராம் ரீல்ஸ் இணைப்புகள்",
         render_actual_heading: "3D வடிவமைப்பு மற்றும் நேரடி செயல்பாடு",
@@ -906,7 +1136,30 @@
       });
     }
 
+    function highlightActiveNav() {
+      const page = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+      document.querySelectorAll(".nav-link").forEach(el => {
+        const target = (el.getAttribute("data-nav") || "").toLowerCase();
+        if (target === page) {
+          el.classList.add("text-amber-400", "border-b", "border-amber-400", "pb-0.5");
+        } else {
+          el.classList.remove("text-amber-400", "border-b", "border-amber-400", "pb-0.5");
+        }
+      });
+      document.querySelectorAll(".mobile-nav-item").forEach(el => {
+        const target = (el.getAttribute("data-nav") || "").toLowerCase();
+        if (target === page) {
+          el.classList.add("text-amber-400", "font-semibold");
+          el.classList.remove("text-zinc-200");
+        } else {
+          el.classList.remove("text-amber-400", "font-semibold");
+          el.classList.add("text-zinc-200");
+        }
+      });
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
+      highlightActiveNav();
       renderClientRows();
       initStatCounters();
       renderSixRowGallery();
@@ -922,6 +1175,60 @@
       const mobileBtn = document.getElementById("mobileMenuBtn");
       const mobileMenu = document.getElementById("mobileMenu");
       mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+
+      // Desktop & Mobile Service Dropdown
+      const serviceBtn = document.getElementById("serviceDropdownBtn");
+      const serviceMenu = document.getElementById("serviceDropdownMenu");
+      const serviceWrapper = document.getElementById("serviceDropdownWrapper");
+      const serviceChevron = document.getElementById("serviceDropdownChevron");
+
+      const closeDesktopDropdown = () => {
+        if (!serviceMenu || !serviceBtn) return;
+        serviceBtn.setAttribute("aria-expanded", "false");
+        serviceMenu.classList.add("invisible", "opacity-0", "translate-y-2");
+        serviceMenu.classList.remove("visible", "opacity-100", "translate-y-0");
+        if (serviceChevron) serviceChevron.classList.remove("rotate-180");
+      };
+
+      if (serviceBtn && serviceMenu) {
+        serviceBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isOpen = serviceBtn.getAttribute("aria-expanded") === "true";
+          if (isOpen) {
+            closeDesktopDropdown();
+          } else {
+            serviceBtn.setAttribute("aria-expanded", "true");
+            serviceMenu.classList.remove("invisible", "opacity-0", "translate-y-2");
+            serviceMenu.classList.add("visible", "opacity-100", "translate-y-0");
+            if (serviceChevron) serviceChevron.classList.add("rotate-180");
+          }
+        });
+
+        document.addEventListener("click", (e) => {
+          if (serviceWrapper && !serviceWrapper.contains(e.target)) {
+            closeDesktopDropdown();
+          }
+        });
+
+        document.querySelectorAll(".service-dropdown-item").forEach(item => {
+          item.addEventListener("click", closeDesktopDropdown);
+        });
+      }
+
+      const mobileServiceBtn = document.getElementById("mobileServiceBtn");
+      const mobileServiceSubmenu = document.getElementById("mobileServiceSubmenu");
+      const mobileServiceChevron = document.getElementById("mobileServiceChevron");
+      if (mobileServiceBtn && mobileServiceSubmenu) {
+        mobileServiceBtn.addEventListener("click", () => {
+          const expanded = mobileServiceBtn.getAttribute("aria-expanded") === "true";
+          mobileServiceBtn.setAttribute("aria-expanded", String(!expanded));
+          mobileServiceSubmenu.classList.toggle("hidden");
+          if (mobileServiceChevron) mobileServiceChevron.classList.toggle("rotate-180");
+        });
+      }
+      document.querySelectorAll(".mobile-nav-link").forEach(link => {
+        link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
 
       document.getElementById("downloadPdfBtn").addEventListener("click", () => {
         const element = document.getElementById("websiteContent");

@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Team | Media 4 Masscomm Pvt. Ltd. — Leadership & Operations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold-light: #f6e27a;
+            --gold-mid: #d4af37;
+            --gold-dark: #996515;
+            --bg-black: #070709;
+            --bg-card: #101014;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: #f5f5f7;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Cinzel', serif;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #f6e27a 0%, #d4af37 45%, #aa771c 75%, #f6e27a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-border {
+            border-color: rgba(212, 175, 55, 0.28);
+        }
+
+        .gold-glow {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.14);
+        }
+
+        /* Subtle Hero Ambient Spotlight */
+        .hero-spotlight {
+            background: radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.18) 0%, rgba(7, 7, 9, 0) 65%);
+        }
+
+        /* Card Hover Lift */
+        .team-card {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(251, 191, 36, 0.65);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.16);
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-amber-400 selection:text-black">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-md border-b gold-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+            <!-- Left: Company Logo -->
+            <a href="index.html#home" class="flex items-center gap-3 shrink-0">
+                <div
+                    class="w-11 h-11 rounded-full border-2 border-amber-400 flex items-center justify-center bg-gradient-to-br from-amber-500/20 to-black shadow-lg">
+                    <span class="font-display font-bold text-amber-300 text-sm tracking-tighter">M4M</span>
+                </div>
+                <div class="leading-tight">
+                    <span
+                        class="font-display font-bold text-base sm:text-lg tracking-wider gold-gradient-text block">MEDIA
+                        4
+                        MASSCOMM</span>
+                    <span class="text-[10px] tracking-[0.25em] text-zinc-400 uppercase block">Pvt. Ltd.</span>
+                </div>
+            </a>
+
+            <!-- Center: Navigation Menu -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-300">
+                <a href="index.html" data-nav="index.html" data-i18n="nav_home" class="nav-link hover:text-amber-400 transition">Home</a>
+                <a href="about.html" data-nav="about.html" data-i18n="nav_about" class="nav-link hover:text-amber-400 transition">About</a>
+
+                <!-- Service Dropdown -->
+                <div class="relative group" id="serviceDropdownWrapper">
+                    <div class="inline-flex items-center gap-1 py-2">
+                        <a href="service.html" data-nav="service.html" data-i18n="nav_service" class="nav-link hover:text-amber-400 transition">Service</a>
+                        <button type="button" id="serviceDropdownBtn" aria-expanded="false" aria-haspopup="true"
+                            aria-label="Toggle Service Menu" class="hover:text-amber-400 transition focus:outline-none p-0.5">
+                            <svg id="serviceDropdownChevron"
+                                class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div id="serviceDropdownMenu"
+                        class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-60 z-50">
+                        <div
+                            class="bg-zinc-950/95 backdrop-blur-md border gold-border rounded-2xl py-2 shadow-2xl gold-glow">
+                            <a href="service.html#service-event" data-i18n="srv_menu_event"
+                                class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">
+                                Event
+                            </a>
+                            <a href="service.html#service-exhibition" data-i18n="srv_menu_exhibition"
+                                class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">
+                                Exhibition
+                            </a>
+                            <a href="service.html#service-site-branding" data-i18n="srv_menu_site"
+                                class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">
+                                Site Branding
+                            </a>
+                            <a href="service.html#service-outdoor-branding" data-i18n="srv_menu_outdoor"
+                                class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">
+                                Out Door Branding
+                            </a>
+                            <a href="service.html#service-rwa" data-i18n="srv_menu_rwa"
+                                class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">
+                                RWA Activities
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="work.html" data-nav="work.html" data-i18n="nav_work" class="nav-link hover:text-amber-400 transition">Our Work</a>
+                <a href="team.html" data-nav="team.html" data-i18n="nav_team"
+                    class="nav-link text-amber-400 border-b border-amber-400 pb-0.5 transition">Team</a>
+                <a href="contact.html" data-nav="contact.html" data-i18n="nav_contact" class="nav-link hover:text-amber-400 transition">Contact
+                    Us</a>
+                <a href="career.html" data-nav="career.html" data-i18n="nav_career" class="nav-link hover:text-amber-400 transition">Career</a>
+            </nav>
+
+            <!-- Right Corner: Language Switcher + Mobile Menu Button -->
+            <div class="flex items-center gap-3">
+                <div class="relative">
+                    <select id="langSwitcher" aria-label="Language"
+                        class="bg-zinc-900/90 text-amber-300 border gold-border rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:border-amber-400 cursor-pointer">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी (Hindi)</option>
+                        <option value="ta">தமிழ் (Tamil)</option>
+                    </select>
+                </div>
+
+                <button id="mobileMenuBtn" aria-label="Toggle Menu"
+                    class="lg:hidden p-2 rounded-lg border gold-border text-amber-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-zinc-950 border-b gold-border px-6 py-4 space-y-3 text-sm">
+            <a href="index.html" data-nav="index.html" data-i18n="nav_home"
+                class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Home</a>
+            <a href="about.html" data-nav="about.html" data-i18n="nav_about" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">About</a>
+
+            <div>
+                <div class="flex items-center justify-between py-1">
+                    <a href="service.html" data-nav="service.html" data-i18n="nav_service" class="mobile-nav-item text-zinc-200 hover:text-amber-400">Service</a>
+                    <button type="button" id="mobileServiceBtn" aria-expanded="false" aria-label="Expand Services"
+                        class="p-1 text-amber-300 focus:outline-none">
+                        <svg id="mobileServiceChevron" class="w-4 h-4 transition-transform duration-200" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                </div>
+                <div id="mobileServiceSubmenu" class="hidden pl-4 mt-1.5 space-y-2 border-l gold-border">
+                    <a href="service.html#service-event" data-i18n="srv_menu_event"
+                        class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Event</a>
+                    <a href="service.html#service-exhibition" data-i18n="srv_menu_exhibition"
+                        class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Exhibition</a>
+                    <a href="service.html#service-site-branding" data-i18n="srv_menu_site"
+                        class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Site Branding</a>
+                    <a href="service.html#service-outdoor-branding" data-i18n="srv_menu_outdoor"
+                        class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Out Door Branding</a>
+                    <a href="service.html#service-rwa" data-i18n="srv_menu_rwa"
+                        class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">RWA Activities</a>
+                </div>
+            </div>
+
+            <a href="work.html" data-nav="work.html" data-i18n="nav_work" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Our
+                Work</a>
+            <a href="team.html" data-nav="team.html" data-i18n="nav_team" class="mobile-nav-item block py-1 text-amber-400 font-semibold">Team</a>
+            <a href="contact.html" data-nav="contact.html" data-i18n="nav_contact"
+                class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Contact
+                Us</a>
+            <a href="career.html" data-nav="career.html" data-i18n="nav_career"
+                class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Career</a>
+        </div>
+    </header>
+
+    <main id="teamPageContent" class="pt-20">
+
+        <!-- ==================== 1. TEAM HERO BANNER ==================== -->
+        <section id="team-top" class="relative py-24 sm:py-28 px-4 hero-spotlight border-b gold-border text-center">
+            <div class="max-w-4xl mx-auto">
+                <div
+                    class="inline-flex items-center gap-2 text-xs text-zinc-400 mb-6 px-4 py-1.5 rounded-full bg-zinc-900/80 border gold-border">
+                    <a href="index.html#home" data-i18n="nav_home" class="hover:text-amber-300 transition">Home</a>
+                    <span class="text-amber-500">/</span>
+                    <span data-i18n="breadcrumb_team" class="text-amber-300 font-medium">Our Team</span>
+                </div>
+
+                <p data-i18n="team_hero_tag" class="text-xs sm:text-sm uppercase tracking-[0.35em] text-amber-400 mb-4">
+                    Leadership & Core Specialists • M4M
+                </p>
+
+                <h1 data-i18n="team_hero_title"
+                    class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6">
+                    The People Powering <span class="gold-gradient-text">Every Execution</span>
+                </h1>
+
+                <p data-i18n="team_hero_sub"
+                    class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+                    From strategic vision and 3D creative direction to finance governance, talent leadership, and
+                    relentless
+                    on-ground operations—meet the professionals driving Media 4 Masscomm Pvt. Ltd. across India.
+                </p>
+
+                <!-- Department Quick Filter Pills -->
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button type="button" data-filter="all" data-i18n="filter_all"
+                        class="team-filter-btn px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-xs sm:text-sm tracking-wide transition">
+                        All Members (9)
+                    </button>
+                    <button type="button" data-filter="directors" data-i18n="filter_directors"
+                        class="team-filter-btn px-6 py-2.5 rounded-full border gold-border text-amber-300 font-semibold text-xs sm:text-sm tracking-wide hover:bg-amber-400/10 transition">
+                        Board of Directors
+                    </button>
+                    <button type="button" data-filter="heads" data-i18n="filter_heads"
+                        class="team-filter-btn px-6 py-2.5 rounded-full border gold-border text-amber-300 font-semibold text-xs sm:text-sm tracking-wide hover:bg-amber-400/10 transition">
+                        Department Heads
+                    </button>
+                    <button type="button" data-filter="operations" data-i18n="filter_ops"
+                        class="team-filter-btn px-6 py-2.5 rounded-full border gold-border text-amber-300 font-semibold text-xs sm:text-sm tracking-wide hover:bg-amber-400/10 transition">
+                        Operations Managers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. BOARD OF DIRECTORS ==================== -->
+        <section id="directorsSection" data-tier="directors" class="py-20 border-b gold-border">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <p data-i18n="dir_kicker" class="text-xs uppercase tracking-[0.3em] text-amber-400 mb-3">Founding
+                        Leadership</p>
+                    <h2 data-i18n="dir_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
+                        Board of Directors
+                    </h2>
+                </div>
+
+                <div id="directorsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. EXECUTIVE & DEPARTMENT HEADS ==================== -->
+        <section id="headsSection" data-tier="heads" class="py-20 bg-zinc-950/60 border-b gold-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <p data-i18n="heads_kicker" class="text-xs uppercase tracking-[0.3em] text-amber-400 mb-3">
+                        Functional Pillars</p>
+                    <h2 data-i18n="heads_heading"
+                        class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
+                        Executive & Department Heads
+                    </h2>
+                    <p data-i18n="heads_sub" class="text-zinc-400 text-sm sm:text-base mt-3 max-w-2xl mx-auto">
+                        Leading people strategy, creative excellence, financial discipline, and pan-India operational
+                        scale.
+                    </p>
+                </div>
+
+                <div id="headsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. OPERATIONS MANAGEMENT TEAM ==================== -->
+        <section id="operationsSection" data-tier="operations" class="py-20 border-b gold-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <p data-i18n="ops_kicker" class="text-xs uppercase tracking-[0.3em] text-amber-400 mb-3">On-Ground
+                        Command</p>
+                    <h2 data-i18n="ops_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
+                        Operations Management Team
+                    </h2>
+                    <p data-i18n="ops_sub" class="text-zinc-400 text-sm sm:text-base mt-3 max-w-2xl mx-auto">
+                        Executing stages, exhibition pavilions, RWA activations, and site branding installations with
+                        zero-delay precision.
+                    </p>
+                </div>
+
+                <div id="operationsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. TEAM IMPACT & DEPARTMENT PILLARS ==================== -->
+        <section class="py-20 bg-zinc-950/70 border-b gold-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <p data-i18n="dept_kicker" class="text-xs uppercase tracking-[0.3em] text-amber-400 mb-3">
+                        Cross-Functional Synergy</p>
+                    <h2 data-i18n="dept_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
+                        How Our Teams Work Together
+                    </h2>
+                </div>
+
+                <div id="statsCounterGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+                    <div class="bg-zinc-900/60 border gold-border rounded-2xl p-7 text-center gold-glow">
+                        <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">
+                            <span class="stat-counter" data-target="12" data-suffix="+">0+</span>
+                        </div>
+                        <div data-i18n="stat_exp" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">
+                            Years Experience</div>
+                    </div>
+                    <div class="bg-zinc-900/60 border gold-border rounded-2xl p-7 text-center gold-glow">
+                        <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">
+                            <span class="stat-counter" data-target="650" data-suffix="+">0+</span>
+                        </div>
+                        <div data-i18n="stat_projects"
+                            class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Work Done</div>
+                    </div>
+                    <div class="bg-zinc-900/60 border gold-border rounded-2xl p-7 text-center gold-glow">
+                        <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">
+                            <span class="stat-counter" data-target="45" data-suffix="+">0+</span>
+                        </div>
+                        <div data-i18n="stat_clients"
+                            class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">Enterprise Brands</div>
+                    </div>
+                    <div class="bg-zinc-900/60 border gold-border rounded-2xl p-7 text-center gold-glow">
+                        <div class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-2">
+                            <span class="stat-counter" data-target="25" data-suffix="+">0+</span>
+                        </div>
+                        <div data-i18n="stat_cities" class="text-xs sm:text-sm uppercase tracking-widest text-zinc-400">
+                            Cities Across India</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6">
+                        <span class="text-amber-400 font-display text-xl font-bold">01</span>
+                        <h3 data-i18n="dept_1_t" class="font-display text-lg font-bold text-white mt-2 mb-2">People &
+                            Culture</h3>
+                        <p data-i18n="dept_1_d" class="text-zinc-400 text-sm leading-relaxed">
+                            Building high-performance teams, fostering leadership accountability, and supporting
+                            pan-India talent growth.
+                        </p>
+                    </div>
+                    <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6">
+                        <span class="text-amber-400 font-display text-xl font-bold">02</span>
+                        <h3 data-i18n="dept_2_t" class="font-display text-lg font-bold text-white mt-2 mb-2">Creative &
+                            3D Studio</h3>
+                        <p data-i18n="dept_2_d" class="text-zinc-400 text-sm leading-relaxed">
+                            Concept ideation, photorealistic 3D pavilion rendering, Anamorphic LED visuals, and
+                            experiential spatial design.
+                        </p>
+                    </div>
+                    <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6">
+                        <span class="text-amber-400 font-display text-xl font-bold">03</span>
+                        <h3 data-i18n="dept_3_t" class="font-display text-lg font-bold text-white mt-2 mb-2">Finance &
+                            Governance</h3>
+                        <p data-i18n="dept_3_d" class="text-zinc-400 text-sm leading-relaxed">
+                            Transparent project budgeting, vendor compliance, procurement efficiency, and seamless
+                            enterprise billing.
+                        </p>
+                    </div>
+                    <div class="bg-zinc-900/70 border gold-border rounded-2xl p-6">
+                        <span class="text-amber-400 font-display text-xl font-bold">04</span>
+                        <h3 data-i18n="dept_4_t" class="font-display text-lg font-bold text-white mt-2 mb-2">Pan-India
+                            Operations</h3>
+                        <p data-i18n="dept_4_d" class="text-zinc-400 text-sm leading-relaxed">
+                            End-to-end rigging, fabrication supervision, site branding rollouts, and live show-calling
+                            across 25+ cities.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. JOIN OUR TEAM CTA ==================== -->
+        <section class="py-20 border-b gold-border hero-spotlight">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <p data-i18n="cta_kicker" class="text-xs uppercase tracking-[0.3em] text-amber-400 mb-3">Grow With M4M
+                </p>
+                <h2 data-i18n="cta_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text mb-4">
+                    Want to Build Iconic Experiences With Us?
+                </h2>
+                <p data-i18n="cta_desc"
+                    class="text-zinc-400 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+                    We are always looking for passionate 3D event designers, graphic visualizers, operations executives,
+                    and
+                    client servicing leaders to join our Gurugram headquarters and pan-India teams.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="index.html#career" data-i18n="cta_btn_career"
+                        class="px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-sm tracking-wide hover:brightness-110 transition">
+                        Explore Careers
+                    </a>
+                    <a href="index.html#contact" data-i18n="cta_btn_contact"
+                        class="px-8 py-3.5 rounded-full border gold-border text-amber-300 font-semibold text-sm tracking-wide hover:bg-amber-400/10 transition">
+                        Contact Our Team
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-black py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+                <span class="font-display font-bold text-lg gold-gradient-text">MEDIA 4 MASSCOMM PVT. LTD.</span>
+                <p class="text-zinc-500 text-xs mt-1">101, 1st Floor, Vipul Business Park, Sector 48, Gurugram, Haryana,
+                    India • @media4masscom_pvtltd</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4">
+                <button id="downloadPdfBtn" data-i18n="btn_pdf"
+                    class="px-5 py-2.5 rounded-full border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">
+                    Download Team PDF
+                </button>
+                <a href="#team-top" data-i18n="btn_top" class="text-xs text-zinc-400 hover:text-amber-300">Back to Top
+                    ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const TEAM_DATA = {
+            directors: [
+                {
+                    name: "Mr. Sunil Negi",
+                    initials: "SN",
+                    roleKey: "role_dir_ops",
+                    roleDefault: "Director – Operations",
+                    expKey: "exp_dir_ops",
+                    expDefault: "12+ Years in Event Production & Logistics",
+                    bioKey: "bio_dir_ops",
+                    bioDefault: "Spearheads pan-India production, structural fabrication, vendor ecosystems, and live event logistics—ensuring every complex stage, pavilion, and site installation is delivered safely and on schedule.",
+                    photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                    name: "Mr. Shubham Varshney",
+                    initials: "SV",
+                    roleKey: "role_dir_biz",
+                    roleDefault: "Director – Business",
+                    expKey: "exp_dir_biz",
+                    expDefault: "7+ Years in Brand Strategy & Corporate Events",
+                    bioKey: "bio_dir_biz",
+                    bioDefault: "Drives enterprise client relationships, creative pitch strategy, and experiential campaign architecture—aligning brand vision with measurable on-ground engagement across India.",
+                    photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80"
+                }
+            ],
+            heads: [
+                {
+                    name: "Archana Bajpai",
+                    initials: "AB",
+                    roleKey: "role_chro",
+                    roleDefault: "CHRO",
+                    deptKey: "dept_tag_hr",
+                    deptDefault: "Human Resources & Culture",
+                    bioKey: "bio_chro",
+                    bioDefault: "Leads organizational strategy, talent acquisition, leadership development, and workplace culture across M4M’s creative and operational teams.",
+                    photo: ""
+                },
+                {
+                    name: "Anuj Vishwakarma",
+                    initials: "AV",
+                    roleKey: "role_creative_head",
+                    roleDefault: "Creative Head",
+                    deptKey: "dept_tag_creative",
+                    deptDefault: "3D Design & Brand Visuals",
+                    bioKey: "bio_creative_head",
+                    bioDefault: "Directs 3D event visualization, exhibition pavilion aesthetics, Anamorphic LED storytelling, and high-impact brand design standards.",
+                    photo: ""
+                },
+                {
+                    name: "Sachin Saini",
+                    initials: "SS",
+                    roleKey: "role_finance_head",
+                    roleDefault: "Finance Head",
+                    deptKey: "dept_tag_finance",
+                    deptDefault: "Finance & Commercial Strategy",
+                    bioKey: "bio_finance_head",
+                    bioDefault: "Oversees financial planning, commercial budgeting, vendor governance, and audit-ready fiscal operations for large-scale enterprise mandates.",
+                    photo: ""
+                },
+                {
+                    name: "Sanjay Singh",
+                    initials: "SS",
+                    roleKey: "role_op_head",
+                    roleDefault: "Operation Head",
+                    deptKey: "dept_tag_ops",
+                    deptDefault: "Pan-India Execution",
+                    bioKey: "bio_op_head",
+                    bioDefault: "Commands end-to-end production workflows, multi-city site rollouts, quality benchmarks, and on-ground team deployment across India.",
+                    photo: ""
+                }
+            ],
+            operations: [
+                {
+                    name: "Abhishek Singh Rawat",
+                    initials: "AR",
+                    roleKey: "role_sr_op_mgr",
+                    roleDefault: "Sr. Operation Manager",
+                    deptKey: "dept_tag_ops_lead",
+                    deptDefault: "Senior Operations Lead",
+                    bioKey: "bio_sr_op_mgr",
+                    bioDefault: "Manages flagship corporate events, Grand Allotment Days, and complex multi-vendor exhibition setups with tight timeline discipline.",
+                    photo: ""
+                },
+                {
+                    name: "Shikha Sharma",
+                    initials: "SS",
+                    roleKey: "role_op_mgr",
+                    roleDefault: "Operation Manager",
+                    deptKey: "dept_tag_ops_exec",
+                    deptDefault: "Events & Client Coordination",
+                    bioKey: "bio_op_mgr_1",
+                    bioDefault: "Coordinates live show logistics, client deliverables, RWA activation schedules, and hospitality execution on the ground.",
+                    photo: ""
+                },
+                {
+                    name: "Harsh Singh",
+                    initials: "HS",
+                    roleKey: "role_op_mgr",
+                    roleDefault: "Operation Manager",
+                    deptKey: "dept_tag_ops_site",
+                    deptDefault: "Site Branding & Fabrication",
+                    bioKey: "bio_op_mgr_2",
+                    bioDefault: "Supervises on-site branding installations, architectural LED signage, outdoor totems, and production quality checks.",
+                    photo: ""
+                }
+            ]
+        };
+
+        const TRANSLATIONS = {
+            en: {
+                nav_home: "Home", nav_about: "About", nav_service: "Service", nav_work: "Our Work",
+                nav_team: "Team", nav_contact: "Contact Us", nav_career: "Career",
+                srv_menu_event: "Event", srv_menu_exhibition: "Exhibition", srv_menu_site: "Site Branding",
+                srv_menu_outdoor: "Out Door Branding", srv_menu_rwa: "RWA Activities",
+                breadcrumb_team: "Our Team",
+                team_hero_tag: "Leadership & Core Specialists • M4M",
+                team_hero_title: 'The People Powering <span class="gold-gradient-text">Every Execution</span>',
+                team_hero_sub: "From strategic vision and 3D creative direction to finance governance, talent leadership, and relentless on-ground operations—meet the professionals driving Media 4 Masscomm Pvt. Ltd. across India.",
+                filter_all: "All Members (9)", filter_directors: "Board of Directors", filter_heads: "Department Heads", filter_ops: "Operations Managers",
+                dir_kicker: "Founding Leadership", dir_heading: "Board of Directors",
+                heads_kicker: "Functional Pillars", heads_heading: "Executive & Department Heads",
+                heads_sub: "Leading people strategy, creative excellence, financial discipline, and pan-India operational scale.",
+                ops_kicker: "On-Ground Command", ops_heading: "Operations Management Team",
+                ops_sub: "Executing stages, exhibition pavilions, RWA activations, and site branding installations with zero-delay precision.",
+                dept_kicker: "Cross-Functional Synergy", dept_heading: "How Our Teams Work Together",
+                stat_exp: "Years Experience", stat_projects: "Work Done", stat_clients: "Enterprise Brands", stat_cities: "Cities Across India",
+                dept_1_t: "People & Culture", dept_1_d: "Building high-performance teams, fostering leadership accountability, and supporting pan-India talent growth.",
+                dept_2_t: "Creative & 3D Studio", dept_2_d: "Concept ideation, photorealistic 3D pavilion rendering, Anamorphic LED visuals, and experiential spatial design.",
+                dept_3_t: "Finance & Governance", dept_3_d: "Transparent project budgeting, vendor compliance, procurement efficiency, and seamless enterprise billing.",
+                dept_4_t: "Pan-India Operations", dept_4_d: "End-to-end rigging, fabrication supervision, site branding rollouts, and live show-calling across 25+ cities.",
+                cta_kicker: "Grow With M4M", cta_heading: "Want to Build Iconic Experiences With Us?",
+                cta_desc: "We are always looking for passionate 3D event designers, graphic visualizers, operations executives, and client servicing leaders to join our Gurugram headquarters and pan-India teams.",
+                cta_btn_career: "Explore Careers", cta_btn_contact: "Contact Our Team",
+                btn_pdf: "Download Team PDF", btn_top: "Back to Top ↑",
+                role_dir_ops: "Director – Operations", exp_dir_ops: "12+ Years in Event Production & Logistics",
+                bio_dir_ops: "Spearheads pan-India production, structural fabrication, vendor ecosystems, and live event logistics—ensuring every complex stage, pavilion, and site installation is delivered safely and on schedule.",
+                role_dir_biz: "Director – Business", exp_dir_biz: "7+ Years in Brand Strategy & Corporate Events",
+                bio_dir_biz: "Drives enterprise client relationships, creative pitch strategy, and experiential campaign architecture—aligning brand vision with measurable on-ground engagement across India.",
+                role_chro: "CHRO", dept_tag_hr: "Human Resources & Culture",
+                bio_chro: "Leads organizational strategy, talent acquisition, leadership development, and workplace culture across M4M’s creative and operational teams.",
+                role_creative_head: "Creative Head", dept_tag_creative: "3D Design & Brand Visuals",
+                bio_creative_head: "Directs 3D event visualization, exhibition pavilion aesthetics, Anamorphic LED storytelling, and high-impact brand design standards.",
+                role_finance_head: "Finance Head", dept_tag_finance: "Finance & Commercial Strategy",
+                bio_finance_head: "Oversees financial planning, commercial budgeting, vendor governance, and audit-ready fiscal operations for large-scale enterprise mandates.",
+                role_op_head: "Operation Head", dept_tag_ops: "Pan-India Execution",
+                bio_op_head: "Commands end-to-end production workflows, multi-city site rollouts, quality benchmarks, and on-ground team deployment across India.",
+                role_sr_op_mgr: "Sr. Operation Manager", dept_tag_ops_lead: "Senior Operations Lead",
+                bio_sr_op_mgr: "Manages flagship corporate events, Grand Allotment Days, and complex multi-vendor exhibition setups with tight timeline discipline.",
+                role_op_mgr: "Operation Manager", dept_tag_ops_exec: "Events & Client Coordination",
+                bio_op_mgr_1: "Coordinates live show logistics, client deliverables, RWA activation schedules, and hospitality execution on the ground.",
+                dept_tag_ops_site: "Site Branding & Fabrication",
+                bio_op_mgr_2: "Supervises on-site branding installations, architectural LED signage, outdoor totems, and production quality checks."
+            },
+            hi: {
+                nav_home: "होम", nav_about: "हमारे बारे में", nav_service: "सेवाएं", nav_work: "हमारा काम",
+                nav_team: "टीम", nav_contact: "संपर्क करें", nav_career: "करियर",
+                srv_menu_event: "इवेंट", srv_menu_exhibition: "एग्जीबिशन", srv_menu_site: "साइट ब्रांडिंग",
+                srv_menu_outdoor: "आउटडोर ब्रांडिंग", srv_menu_rwa: "RWA एक्टिविटीज़",
+                breadcrumb_team: "हमारी टीम",
+                team_hero_tag: "नेतृत्व और मुख्य विशेषज्ञ • M4M",
+                team_hero_title: 'हर भव्य आयोजन के पीछे <span class="gold-gradient-text">हमारी सशक्त टीम</span>',
+                team_hero_sub: "रणनीतिक विज़न और 3D क्रिएटिव डिज़ाइन से लेकर वित्त प्रबंधन, मानव संसाधन और ऑन-ग्राउंड संचालन तक—मीडिया 4 मासकॉम प्रा. लि. की कोर टीम से मिलें।",
+                filter_all: "सभी सदस्य (9)", filter_directors: "निदेशक मंडल", filter_heads: "विभाग प्रमुख", filter_ops: "ऑपरेशंस मैनेजर",
+                dir_kicker: "संस्थापक नेतृत्व", dir_heading: "निदेशक मंडल",
+                heads_kicker: "प्रमुख स्तंभ", heads_heading: "एग्जीक्यूटिव और विभाग प्रमुख",
+                heads_sub: "पीपल स्ट्रैटेजी, क्रिएटिव उत्कृष्टता, वित्तीय अनुशासन और पैन-इंडिया ऑपरेशंस का नेतृत्व।",
+                ops_kicker: "ऑन-ग्राउंड कमान", ops_heading: "ऑपरेशंस मैनेजमेंट टीम",
+                ops_sub: "स्टेज, एग्जीबिशन पवेलियन, RWA एक्टिवेशन और साइट ब्रांडिंग का समयबद्ध क्रियान्वयन।",
+                dept_kicker: "विभागीय तालमेल", dept_heading: "हमारी टीमें कैसे कार्य करती हैं",
+                stat_exp: "वर्षों का अनुभव", stat_projects: "पूर्ण प्रोजेक्ट्स", stat_clients: "प्रमुख ब्रांड्स", stat_cities: "शहरों में उपस्थिति",
+                dept_1_t: "मानव संसाधन और संस्कृति", dept_1_d: "सशक्त टीमों का निर्माण, नेतृत्व विकास और पैन-इंडिया टैलेंट को बढ़ावा देना।",
+                dept_2_t: "क्रिएटिव और 3D स्टूडियो", dept_2_d: "कॉन्सेप्ट आइडिएशन, 3D पवेलियन रेंडरिंग, एनामॉर्फिक LED और विज़ुअल डिज़ाइन।",
+                dept_3_t: "वित्त और अनुपालन", dept_3_d: "पारदर्शी बजट प्रबंधन, वेंडर गवर्नेंस और सुगम वित्तीय संचालन।",
+                dept_4_t: "पैन-इंडिया ऑपरेशंस", dept_4_d: "25+ शहरों में रिगिंग, फैब्रिकेशन, साइट ब्रांडिंग और लाइव शो मैनेजमेंट।",
+                cta_kicker: "M4M से जुड़ें", cta_heading: "क्या आप हमारे साथ यादगार ब्रांड अनुभव बनाना चाहते हैं?",
+                cta_desc: "हम अपने गुरुग्राम मुख्यालय और पैन-इंडिया टीमों के लिए 3D इवेंट डिज़ाइनर्स, ग्राफिक विज़ुअलाइज़र्स और ऑपरेशंस प्रोफेशनल्स की तलाश में हैं।",
+                cta_btn_career: "करियर अवसर देखें", cta_btn_contact: "हमारी टीम से संपर्क करें",
+                btn_pdf: "Team PDF डाउनलोड करें", btn_top: "ऊपर जाएं ↑",
+                role_dir_ops: "निदेशक – ऑपरेशंस", exp_dir_ops: "इवेंट प्रोडक्शन और लॉजिस्टिक्स में 12+ वर्ष",
+                bio_dir_ops: "पैन-इंडिया प्रोडक्शन, स्ट्रक्चरल फैब्रिकेशन और लाइव इवेंट लॉजिस्टिक्स का नेतृत्व करते हैं।",
+                role_dir_biz: "निदेशक – बिज़नेस", exp_dir_biz: "ब्रांड स्ट्रैटेजी और कॉर्पोरेट इवेंट्स में 7+ वर्ष",
+                bio_dir_biz: "एंटरप्राइज़ क्लाइंट पार्टनरशिप, क्रिएटिव पिच स्ट्रैटेजी और ब्रांड ग्रोथ का संचालन करते हैं।",
+                role_chro: "CHRO", dept_tag_hr: "मानव संसाधन और संस्कृति",
+                bio_chro: "संगठनात्मक रणनीति, प्रतिभा चयन, नेतृत्व विकास और कार्यस्थल संस्कृति का नेतृत्व करती हैं।",
+                role_creative_head: "क्रिएटिव हेड", dept_tag_creative: "3D डिज़ाइन और ब्रांड विज़ुअल्स",
+                bio_creative_head: "3D इवेंट विज़ुअलाइज़ेशन, एग्जीबिशन पवेलियन डिज़ाइन और एनामॉर्फिक LED स्टोरीटेलिंग का निर्देशन करते हैं।",
+                role_finance_head: "फाइनेंस हेड", dept_tag_finance: "वित्त और वाणिज्यिक रणनीति",
+                bio_finance_head: "बड़े प्रोजेक्ट्स के लिए वित्तीय योजना, बजटिंग, वेंडर अनुपालन और ऑडिट संचालन देखते हैं।",
+                role_op_head: "ऑपरेशन हेड", dept_tag_ops: "पैन-इंडिया संचालन",
+                bio_op_head: "एंड-टू-एंड प्रोडक्शन वर्कफ़्लो, मल्टी-सिटी रोलआउट और गुणवत्ता मानकों की कमान संभालते हैं।",
+                role_sr_op_mgr: "सीनियर ऑपरेशन मैनेजर", dept_tag_ops_lead: "सीनियर ऑपरेशंस लीड",
+                bio_sr_op_mgr: "प्रमुख कॉर्पोरेट इवेंट्स, ग्रैंड अलॉटमेंट डे और जटिल एग्जीबिशन सेटअप का समयबद्ध प्रबंधन करते हैं।",
+                role_op_mgr: "ऑपरेशन मैनेजर", dept_tag_ops_exec: "इवेंट्स और क्लाइंट समन्वय",
+                bio_op_mgr_1: "लाइव शो लॉजिस्टिक्स, क्लाइंट डिलीवरी, RWA एक्टिवेशन और ऑन-ग्राउंड संचालन का समन्वय करती हैं।",
+                dept_tag_ops_site: "साइट ब्रांडिंग और फैब्रिकेशन",
+                bio_op_mgr_2: "ऑन-साइट ब्रांडिंग इंस्टॉलेशन, LED साइनेज, आउटडोर टोटेम और गुणवत्ता जांच की निगरानी करते हैं।"
+            },
+            ta: {
+                nav_home: "முகப்பு", nav_about: "எங்களைப் பற்றி", nav_service: "சேவைகள்", nav_work: "எங்கள் படைப்புகள்",
+                nav_team: "குழு", nav_contact: "தொடர்பு கொள்ள", nav_career: "வேலைவாய்ப்பு",
+                srv_menu_event: "நிகழ்வுகள்", srv_menu_exhibition: "கண்காட்சிகள்", srv_menu_site: "சைட் பிராண்டிங்",
+                srv_menu_outdoor: "வெளிப்புற பிராண்டிங்", srv_menu_rwa: "RWA செயல்பாடுகள்",
+                breadcrumb_team: "எங்கள் குழு",
+                team_hero_tag: "தலைமை மற்றும் நிபுணர்கள் • M4M",
+                team_hero_title: 'ஒவ்வொரு சாதனைக்கும் பின்னால் <span class="gold-gradient-text">எங்கள் வலிமையான குழு</span>',
+                team_hero_sub: "மூலோபாய பார்வை, 3D படைப்பாற்றல், நிதி மேலாண்மை, மனிதவளம் மற்றும் கள செயல்பாடுகளை வழிநடத்தும் மீடியா 4 மாஸ்காம் குழுவைச் சந்திக்கவும்.",
+                filter_all: "அனைவரும் (9)", filter_directors: "இயக்குநர்கள்", filter_heads: "துறைத் தலைவர்கள்", filter_ops: "செயல்பாட்டு மேலாளர்கள்",
+                dir_kicker: "நிறுவன தலைமை", dir_heading: "இயக்குநர்கள் குழு",
+                heads_kicker: "முக்கிய துறைகள்", heads_heading: "நிர்வாக மற்றும் துறைத் தலைவர்கள்",
+                heads_sub: "மனிதவள உத்தி, படைப்பாற்றல், நிதி ஒழுங்கு மற்றும் இந்தியா முழுவதுமான செயல்பாடுகளை வழிநடத்துபவர்கள்.",
+                ops_kicker: "கள செயல்பாடு", ops_heading: "செயல்பாட்டு மேலாண்மை குழு",
+                ops_sub: "மேடைகள், கண்காட்சி அரங்குகள், RWA நிகழ்வுகள் மற்றும் சைட் பிராண்டிங்கைத் துல்லியமாக நிறைவேற்றுபவர்கள்.",
+                dept_kicker: "ஒருங்கிணைந்த செயல்பாடு", dept_heading: "எங்கள் குழுக்கள் எவ்வாறு இணைந்து செயல்படுகின்றன",
+                stat_exp: "ஆண்டுகள் அனுபவம்", stat_projects: "முடிக்கப்பட்ட திட்டங்கள்", stat_clients: "முன்னணி பிராண்டுகள்", stat_cities: "நகரங்களில் சேவை",
+                dept_1_t: "மனிதவளம் & கலாச்சாரம்", dept_1_d: "சிறந்த குழுக்களை உருவாக்குதல் மற்றும் தலைமைத்துவ வளர்ச்சியை ஊக்குவித்தல்.",
+                dept_2_t: "படைப்பாற்றல் & 3D ஸ்டுடியோ", dept_2_d: "3D அரங்கு வடிவமைப்பு, அனமார்பிக் LED காட்சிகள் மற்றும் பிராண்ட் வடிவமைப்பு.",
+                dept_3_t: "நிதி & நிர்வாகம்", dept_3_d: "வெளிப்படையான திட்ட பட்ஜெட், ஒப்பந்ததாரர் மேலாண்மை மற்றும் நிதி ஒழுங்கு.",
+                dept_4_t: "இந்தியா முழுவதுமான செயல்பாடு", dept_4_d: "25+ நகரங்களில் தயாரிப்பு, சைட் பிராண்டிங் மற்றும் நேரடி நிகழ்ச்சி மேலாண்மை.",
+                cta_kicker: "M4M உடன் இணையுங்கள்", cta_heading: "எங்களுடன் இணைந்து சிறந்த பிராண்ட் அனுபவங்களை உருவாக்க விரும்புகிறீர்களா?",
+                cta_desc: "குருகிராம் தலைமையகம் மற்றும் இந்தியா முழுவதுமான குழுக்களில் 3D வடிவமைப்பாளர்கள் மற்றும் செயல்பாட்டு நிபுணர்களை வரவேற்கிறோம்.",
+                cta_btn_career: "வேலைவாய்ப்புகளைப் பார்க்க", cta_btn_contact: "குழுவைத் தொடர்பு கொள்ள",
+                btn_pdf: "Team PDF பதிவிறக்கவும்", btn_top: "மேலே செல்ல ↑",
+                role_dir_ops: "இயக்குநர் – செயல்பாடுகள்", exp_dir_ops: "நிகழ்வு தயாரிப்பில் 12+ ஆண்டுகள் அனுபவம்",
+                bio_dir_ops: "இந்தியா முழுவதும் தயாரிப்பு, கட்டமைப்பு மற்றும் நேரடி நிகழ்வு செயல்பாடுகளை வழிநடத்துகிறார்.",
+                role_dir_biz: "இயக்குநர் – வணிகம்", exp_dir_biz: "பிராண்ட் உத்தி மற்றும் கார்ப்பரேட் நிகழ்வுகளில் 7+ ஆண்டுகள்",
+                bio_dir_biz: "வாடிக்கையாளர் உறவுகள், படைப்பாற்றல் உத்தி மற்றும் பிராண்ட் வளர்ச்சியை வழிநடத்துகிறார்.",
+                role_chro: "CHRO", dept_tag_hr: "மனிதவளம் & கலாச்சாரம்",
+                bio_chro: "நிறுவன உத்தி, திறன் தேர்வு, தலைமைத்துவ மேம்பாடு மற்றும் பணிச்சூழல் கலாச்சாரத்தை வழிநடத்துகிறார்.",
+                role_creative_head: "Creative Head", dept_tag_creative: "3D வடிவமைப்பு & காட்சிப்படுத்தல்",
+                bio_creative_head: "3D நிகழ்வு காட்சிப்படுத்தல், கண்காட்சி அரங்குகள் மற்றும் அனமார்பிக் LED படைப்புகளை வழிநடத்துகிறார்.",
+                role_finance_head: "Finance Head", dept_tag_finance: "நிதி & வணிக உத்தி",
+                bio_finance_head: "பெரிய திட்டங்களுக்கான நிதி திட்டமிடல், பட்ஜெட் மற்றும் கணக்கு நிர்வாகத்தை மேற்பார்வையிடுகிறார்.",
+                role_op_head: "Operation Head", dept_tag_ops: "இந்தியா முழுவதுமான செயல்பாடு",
+                bio_op_head: "தயாரிப்பு பணிகள், பல நகர செயல்பாடுகள் மற்றும் தர நிலைகளை வழிநடத்துகிறார்.",
+                role_sr_op_mgr: "Sr. Operation Manager", dept_tag_ops_lead: "மூத்த செயல்பாட்டுத் தலைவர்",
+                bio_sr_op_mgr: "முக்கிய கார்ப்பரேட் நிகழ்வுகள், Grand Allotment Days மற்றும் கண்காட்சி அமைப்புகளைத் துல்லியமாக நிர்வகிக்கிறார்.",
+                role_op_mgr: "Operation Manager", dept_tag_ops_exec: "நிகழ்வுகள் & வாடிக்கையாளர் ஒருங்கிணைப்பு",
+                bio_op_mgr_1: "நேரடி நிகழ்ச்சி செயல்பாடுகள், வாடிக்கையாளர் தேவைகள் மற்றும் RWA நிகழ்வுகளை ஒருங்கிணைக்கிறார்.",
+                dept_tag_ops_site: "சைட் பிராண்டிங் & தயாரிப்பு",
+                bio_op_mgr_2: "சைட் பிராண்டிங் அமைப்புகள், LED சைனேஜ் மற்றும் தர சோதனைகளை மேற்பார்வையிடுகிறார்."
+            }
+        };
+
+        function renderAvatar(member, sizeClass = "w-20 h-20") {
+            if (member.photo) {
+                return `<img src="${member.photo}" alt="${member.name}" class="${sizeClass} rounded-xl object-cover border gold-border shrink-0" />`;
+            }
+            return `
+        <div class="${sizeClass} rounded-xl border-2 border-amber-400/60 bg-gradient-to-br from-amber-500/20 via-zinc-900 to-black flex items-center justify-center shrink-0 shadow-inner">
+          <span class="font-display font-bold text-xl sm:text-2xl gold-gradient-text tracking-wider">${member.initials}</span>
+        </div>
+      `;
+        }
+
+        function renderTeamSections() {
+            const directorsGrid = document.getElementById("directorsGrid");
+            const headsGrid = document.getElementById("headsGrid");
+            const operationsGrid = document.getElementById("operationsGrid");
+
+            directorsGrid.innerHTML = TEAM_DATA.directors.map(m => `
+        <div class="team-card bg-zinc-900/70 border gold-border rounded-2xl p-7 gold-glow">
+          <div class="flex items-center gap-5 mb-4">
+            ${renderAvatar(m, "w-24 h-24")}
+            <div>
+              <h3 class="font-display text-xl font-bold text-white">${m.name}</h3>
+              <p data-i18n="${m.roleKey}" class="text-amber-400 text-sm font-medium mt-1">${m.roleDefault}</p>
+              <p data-i18n="${m.expKey}" class="text-zinc-400 text-xs mt-1">${m.expDefault}</p>
+            </div>
+          </div>
+          <p data-i18n="${m.bioKey}" class="text-zinc-400 text-sm leading-relaxed">${m.bioDefault}</p>
+        </div>
+      `).join("");
+
+            headsGrid.innerHTML = TEAM_DATA.heads.map(m => `
+        <div class="team-card bg-zinc-900/75 border gold-border rounded-2xl p-6 flex flex-col justify-between gold-glow">
+          <div>
+            <div class="flex items-center gap-4 mb-5">
+              ${renderAvatar(m, "w-16 h-16")}
+              <div class="min-w-0">
+                <h3 class="font-display text-lg font-bold text-white leading-snug">${m.name}</h3>
+                <p data-i18n="${m.roleKey}" class="text-amber-400 text-sm font-semibold mt-0.5">${m.roleDefault}</p>
+              </div>
+            </div>
+            <p data-i18n="${m.bioKey}" class="text-zinc-400 text-sm leading-relaxed mb-5">${m.bioDefault}</p>
+          </div>
+          <div class="pt-4 border-t border-zinc-800/90">
+            <span data-i18n="${m.deptKey}" class="inline-block text-[11px] uppercase tracking-widest text-amber-300/90 font-medium">
+              ${m.deptDefault}
+            </span>
+          </div>
+        </div>
+      `).join("");
+
+            operationsGrid.innerHTML = TEAM_DATA.operations.map(m => `
+        <div class="team-card bg-zinc-900/70 border gold-border rounded-2xl p-7 flex flex-col justify-between gold-glow">
+          <div>
+            <div class="flex items-center gap-4 mb-4">
+              ${renderAvatar(m, "w-16 h-16")}
+              <div>
+                <h3 class="font-display text-lg sm:text-xl font-bold text-white leading-snug">${m.name}</h3>
+                <p data-i18n="${m.roleKey}" class="text-amber-400 text-sm font-semibold mt-0.5">${m.roleDefault}</p>
+              </div>
+            </div>
+            <p data-i18n="${m.bioKey}" class="text-zinc-400 text-sm leading-relaxed mb-5">${m.bioDefault}</p>
+          </div>
+          <div class="pt-4 border-t border-zinc-800/90">
+            <span data-i18n="${m.deptKey}" class="inline-block text-[11px] uppercase tracking-widest text-amber-300/90 font-medium">
+              ${m.deptDefault}
+            </span>
+          </div>
+        </div>
+      `).join("");
+        }
+
+        function initTeamFilters() {
+            const buttons = document.querySelectorAll(".team-filter-btn");
+            const sections = document.querySelectorAll("section[data-tier]");
+
+            buttons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const filter = btn.getAttribute("data-filter");
+
+                    buttons.forEach(b => {
+                        b.className = "team-filter-btn px-6 py-2.5 rounded-full border gold-border text-amber-300 font-semibold text-xs sm:text-sm tracking-wide hover:bg-amber-400/10 transition";
+                    });
+                    btn.className = "team-filter-btn px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-xs sm:text-sm tracking-wide transition";
+
+                    sections.forEach(sec => {
+                        if (filter === "all" || sec.getAttribute("data-tier") === filter) {
+                            sec.classList.remove("hidden");
+                        } else {
+                            sec.classList.add("hidden");
+                        }
+                    });
+                });
+            });
+        }
+
+        function initStatCounters() {
+            const counters = document.querySelectorAll(".stat-counter");
+            let animated = false;
+
+            const animateAll = () => {
+                if (animated) return;
+                animated = true;
+                counters.forEach(counter => {
+                    const target = parseInt(counter.getAttribute("data-target"), 10);
+                    const suffix = counter.getAttribute("data-suffix") || "";
+                    const duration = 2000;
+                    const startTime = performance.now();
+
+                    function updateCount(now) {
+                        const elapsed = now - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const current = Math.floor(eased * target);
+                        counter.textContent = current + suffix;
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCount);
+                        } else {
+                            counter.textContent = target + suffix;
+                        }
+                    }
+                    requestAnimationFrame(updateCount);
+                });
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateAll();
+                        observer.disconnect();
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            const targetSection = document.getElementById("statsCounterGrid");
+            if (targetSection) observer.observe(targetSection);
+        }
+
+        function applyLanguage(lang) {
+            const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) el.innerHTML = dict[key];
+            });
+        }
+
+        function highlightActiveNav() {
+            const page = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+            document.querySelectorAll(".nav-link").forEach(el => {
+                const target = (el.getAttribute("data-nav") || "").toLowerCase();
+                if (target === page) {
+                    el.classList.add("text-amber-400", "border-b", "border-amber-400", "pb-0.5");
+                } else {
+                    el.classList.remove("text-amber-400", "border-b", "border-amber-400", "pb-0.5");
+                }
+            });
+            document.querySelectorAll(".mobile-nav-item").forEach(el => {
+                const target = (el.getAttribute("data-nav") || "").toLowerCase();
+                if (target === page) {
+                    el.classList.add("text-amber-400", "font-semibold");
+                    el.classList.remove("text-zinc-200");
+                } else {
+                    el.classList.remove("text-amber-400", "font-semibold");
+                    el.classList.add("text-zinc-200");
+                }
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            highlightActiveNav();
+            renderTeamSections();
+            initTeamFilters();
+            initStatCounters();
+
+            document.getElementById("langSwitcher").addEventListener("change", (e) => applyLanguage(e.target.value));
+
+            const mobileBtn = document.getElementById("mobileMenuBtn");
+            const mobileMenu = document.getElementById("mobileMenu");
+            mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+
+            const serviceBtn = document.getElementById("serviceDropdownBtn");
+            const serviceMenu = document.getElementById("serviceDropdownMenu");
+            const serviceWrapper = document.getElementById("serviceDropdownWrapper");
+            const serviceChevron = document.getElementById("serviceDropdownChevron");
+
+            const closeDesktopDropdown = () => {
+                if (!serviceMenu || !serviceBtn) return;
+                serviceBtn.setAttribute("aria-expanded", "false");
+                serviceMenu.classList.add("invisible", "opacity-0", "translate-y-2");
+                serviceMenu.classList.remove("visible", "opacity-100", "translate-y-0");
+                if (serviceChevron) serviceChevron.classList.remove("rotate-180");
+            };
+
+            if (serviceBtn && serviceMenu) {
+                serviceBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const isOpen = serviceBtn.getAttribute("aria-expanded") === "true";
+                    if (isOpen) {
+                        closeDesktopDropdown();
+                    } else {
+                        serviceBtn.setAttribute("aria-expanded", "true");
+                        serviceMenu.classList.remove("invisible", "opacity-0", "translate-y-2");
+                        serviceMenu.classList.add("visible", "opacity-100", "translate-y-0");
+                        if (serviceChevron) serviceChevron.classList.add("rotate-180");
+                    }
+                });
+                document.addEventListener("click", (e) => {
+                    if (serviceWrapper && !serviceWrapper.contains(e.target)) closeDesktopDropdown();
+                });
+                document.querySelectorAll(".service-dropdown-item").forEach(item => {
+                    item.addEventListener("click", closeDesktopDropdown);
+                });
+            }
+
+            const mobileServiceBtn = document.getElementById("mobileServiceBtn");
+            const mobileServiceSubmenu = document.getElementById("mobileServiceSubmenu");
+            const mobileServiceChevron = document.getElementById("mobileServiceChevron");
+            if (mobileServiceBtn && mobileServiceSubmenu) {
+                mobileServiceBtn.addEventListener("click", () => {
+                    const expanded = mobileServiceBtn.getAttribute("aria-expanded") === "true";
+                    mobileServiceBtn.setAttribute("aria-expanded", String(!expanded));
+                    mobileServiceSubmenu.classList.toggle("hidden");
+                    if (mobileServiceChevron) mobileServiceChevron.classList.toggle("rotate-180");
+                });
+            }
+            document.querySelectorAll(".mobile-nav-link").forEach(link => {
+                link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+            });
+
+            document.getElementById("downloadPdfBtn").addEventListener("click", () => {
+                const element = document.getElementById("teamPageContent");
+                html2pdf().set({
+                    margin: 0.2,
+                    filename: "Media_4_Masscomm_Team_2026.pdf",
+                    image: { type: "jpeg", quality: 0.92 },
+                    html2canvas: { scale: 1.5, useCORS: true, backgroundColor: "#070709" },
+                    jsPDF: { unit: "in", format: "a4", orientation: "portrait" }
+                }).from(element).save();
+            });
+        });
+    </script>
+</body>
+
+</html>

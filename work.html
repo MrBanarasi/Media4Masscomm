@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Work | Media 4 Masscomm Pvt. Ltd. — Portfolio, Reels & 3D vs Actual</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gold-light: #f6e27a;
+      --gold-mid: #d4af37;
+      --gold-dark: #996515;
+      --bg-black: #070709;
+      --bg-card: #101014;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: #f5f5f7;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', serif;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f6e27a 0%, #d4af37 45%, #aa771c 75%, #f6e27a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-border {
+      border-color: rgba(212, 175, 55, 0.28);
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.14);
+    }
+
+    .hero-spotlight {
+      background: radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.18) 0%, rgba(7, 7, 9, 0) 65%);
+    }
+
+    @keyframes scrollLeftToRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+
+    @keyframes scrollRightToLeft {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-wrapper {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 1.25rem;
+    }
+
+    .marquee-ltr-slow { animation: scrollLeftToRight 42s linear infinite; }
+    .marquee-rtl-slow { animation: scrollRightToLeft 42s linear infinite; }
+    .marquee-wrapper:hover .marquee-track { animation-play-state: paused; }
+
+    .clean-img-card img {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .clean-img-card:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Continuous Auto-Playing 9:16 Reel Motion */
+    @keyframes reelKenBurns {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.12) translate3d(-2%, -2%, 0); }
+      100% { transform: scale(1.04) translate3d(2%, 1%, 0); }
+    }
+
+    .reel-slide-active {
+      opacity: 1 !important;
+      animation: reelKenBurns 7s ease-in-out infinite alternate;
+    }
+
+    .reel-slide-paused {
+      animation-play-state: paused !important;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-amber-400 selection:text-black">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-md border-b gold-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
+        <div
+          class="w-11 h-11 rounded-full border-2 border-amber-400 flex items-center justify-center bg-gradient-to-br from-amber-500/20 to-black shadow-lg">
+          <span class="font-display font-bold text-amber-300 text-sm tracking-tighter">M4M</span>
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-base sm:text-lg tracking-wider gold-gradient-text block">MEDIA 4
+            MASSCOMM</span>
+          <span class="text-[10px] tracking-[0.25em] text-zinc-400 uppercase block">Pvt. Ltd.</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-300">
+        <a href="index.html" data-nav="index.html" data-i18n="nav_home" class="nav-link hover:text-amber-400 transition">Home</a>
+        <a href="about.html" data-nav="about.html" data-i18n="nav_about" class="nav-link hover:text-amber-400 transition">About</a>
+
+        <div class="relative group" id="serviceDropdownWrapper">
+          <div class="inline-flex items-center gap-1 py-2">
+            <a href="service.html" data-nav="service.html" data-i18n="nav_service" class="nav-link hover:text-amber-400 transition">Service</a>
+            <button type="button" id="serviceDropdownBtn" aria-expanded="false" aria-haspopup="true"
+              aria-label="Toggle Service Menu" class="hover:text-amber-400 transition focus:outline-none p-0.5">
+              <svg id="serviceDropdownChevron" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+          <div id="serviceDropdownMenu"
+            class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-60 z-50">
+            <div class="bg-zinc-950/95 backdrop-blur-md border gold-border rounded-2xl py-2 shadow-2xl gold-glow">
+              <a href="service.html#service-event" data-i18n="srv_menu_event" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Event</a>
+              <a href="service.html#service-exhibition" data-i18n="srv_menu_exhibition" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Exhibition</a>
+              <a href="service.html#service-site-branding" data-i18n="srv_menu_site" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Site Branding</a>
+              <a href="service.html#service-outdoor-branding" data-i18n="srv_menu_outdoor" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Out Door Branding</a>
+              <a href="service.html#service-rwa" data-i18n="srv_menu_rwa" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">RWA Activities</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="work.html" data-nav="work.html" data-i18n="nav_work" class="nav-link text-amber-400 border-b border-amber-400 pb-0.5 transition">Our Work</a>
+        <a href="team.html" data-nav="team.html" data-i18n="nav_team" class="nav-link hover:text-amber-400 transition">Team</a>
+        <a href="contact.html" data-nav="contact.html" data-i18n="nav_contact" class="nav-link hover:text-amber-400 transition">Contact Us</a>
+        <a href="career.html" data-nav="career.html" data-i18n="nav_career" class="nav-link hover:text-amber-400 transition">Career</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <select id="langSwitcher" aria-label="Language"
+            class="bg-zinc-900/90 text-amber-300 border gold-border rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:border-amber-400 cursor-pointer">
+            <option value="en">English</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+          </select>
+        </div>
+
+        <button id="mobileMenuBtn" aria-label="Toggle Menu"
+          class="lg:hidden p-2 rounded-lg border gold-border text-amber-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden lg:hidden bg-zinc-950 border-b gold-border px-6 py-4 space-y-3 text-sm">
+      <a href="index.html" data-nav="index.html" data-i18n="nav_home" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Home</a>
+      <a href="about.html" data-nav="about.html" data-i18n="nav_about" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">About</a>
+
+      <div>
+        <div class="flex items-center justify-between py-1">
+          <a href="service.html" data-nav="service.html" data-i18n="nav_service" class="mobile-nav-item text-zinc-200 hover:text-amber-400">Service</a>
+          <button type="button" id="mobileServiceBtn" aria-expanded="false" aria-label="Expand Services"
+            class="p-1 text-amber-300 focus:outline-none">
+            <svg id="mobileServiceChevron" class="w-4 h-4 transition-transform duration-200" fill="none"
+              stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+        <div id="mobileServiceSubmenu" class="hidden pl-4 mt-1.5 space-y-2 border-l gold-border">
+          <a href="service.html#service-event" data-i18n="srv_menu_event" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Event</a>
+          <a href="service.html#service-exhibition" data-i18n="srv_menu_exhibition" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Exhibition</a>
+          <a href="service.html#service-site-branding" data-i18n="srv_menu_site" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Site Branding</a>
+          <a href="service.html#service-outdoor-branding" data-i18n="srv_menu_outdoor" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Out Door Branding</a>
+          <a href="service.html#service-rwa" data-i18n="srv_menu_rwa" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">RWA Activities</a>
+        </div>
+      </div>
+
+      <a href="work.html" data-nav="work.html" data-i18n="nav_work" class="mobile-nav-item block py-1 text-amber-400 font-semibold">Our Work</a>
+      <a href="team.html" data-nav="team.html" data-i18n="nav_team" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Team</a>
+      <a href="contact.html" data-nav="contact.html" data-i18n="nav_contact" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Contact Us</a>
+      <a href="career.html" data-nav="career.html" data-i18n="nav_career" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Career</a>
+    </div>
+  </header>
+
+  <main id="workPageContent" class="pt-20">
+
+    <!-- ==================== 1. WORK HERO ==================== -->
+    <section id="work-top" class="relative py-24 sm:py-28 px-4 hero-spotlight border-b gold-border text-center">
+      <div class="max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 text-xs text-zinc-400 mb-6 px-4 py-1.5 rounded-full bg-zinc-900/80 border gold-border">
+          <a href="index.html" data-i18n="nav_home" class="hover:text-amber-300 transition">Home</a>
+          <span class="text-amber-500">/</span>
+          <span data-i18n="breadcrumb_work" class="text-amber-300 font-medium">Our Work</span>
+        </div>
+
+        <p data-i18n="work_hero_tag" class="text-xs sm:text-sm uppercase tracking-[0.35em] text-amber-400 mb-4">
+          650+ Executed Mandates • Pan-India Portfolio
+        </p>
+
+        <h1 data-i18n="work_hero_title"
+          class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6">
+          Showcasing <span class="gold-gradient-text">Live Executions & Craft</span>
+        </h1>
+
+        <p data-i18n="work_hero_sub" class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+          Explore our continuous on-ground reels, 3D Render vs Actual Work comparisons, and multi-city portfolio across
+          luxury real estate, automotive, and enterprise sectors.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CONTINUOUS PLAYING REELS SHOWCASE ==================== -->
+    <section class="py-20 bg-zinc-950/80 border-b gold-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 data-i18n="reels_heading" class="font-display text-2xl sm:text-4xl font-bold gold-gradient-text">
+            Live Work & Continuous Reels
+          </h2>
+          <p data-i18n="reels_sub" class="text-zinc-400 text-xs sm:text-sm mt-2">
+            Auto-playing on-ground highlights directly on the website • Tap Open on Instagram for full audio
+          </p>
+        </div>
+
+        <div id="reelPreviewGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Continuous Auto-Playing 9:16 Reels injected via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. WORK SHOWCASE STREAM ==================== -->
+    <section class="py-20 border-b gold-border">
+      <div class="max-w-7xl mx-auto px-4 mb-12 text-center">
+        <h2 data-i18n="marquee_gallery_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
+          Work Showcase Stream
+        </h2>
+      </div>
+      <div id="sixRowMarqueeContainer" class="space-y-5"></div>
+    </section>
+
+    <!-- ==================== 4. 3D RENDER vs ACTUAL WORK ==================== -->
+    <section class="py-20 bg-zinc-950/70 border-b gold-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <h2 data-i18n="render_actual_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
+            3D Render vs Actual Work
+          </h2>
+          <div class="flex items-center gap-6 text-xs uppercase tracking-widest">
+            <span class="flex items-center gap-2 text-amber-300">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span data-i18n="label_3d">3D Render</span>
+            </span>
+            <span class="flex items-center gap-2 text-emerald-400">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span data-i18n="label_actual">Actual Work</span>
+            </span>
+          </div>
+        </div>
+
+        <div id="renderVsActualGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. COMPLETE IMAGE GALLERY ==================== -->
+    <section class="py-20 border-b gold-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 data-i18n="full_gallery_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
+            Complete Image Gallery
+          </h2>
+        </div>
+
+        <div id="remainingGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-black py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <span class="font-display font-bold text-lg gold-gradient-text">MEDIA 4 MASSCOMM PVT. LTD.</span>
+        <p class="text-zinc-500 text-xs mt-1">101, 1st Floor, Vipul Business Park, Sector 48, Gurugram, Haryana, India • @media4masscom_pvtltd</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <button id="downloadPdfBtn" data-i18n="btn_pdf"
+          class="px-5 py-2.5 rounded-full border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">
+          Download Portfolio PDF
+        </button>
+        <a href="#work-top" data-i18n="btn_top" class="text-xs text-zinc-400 hover:text-amber-300">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const WORK_CONFIG = {
+      workReels: [
+        {
+          title: "Grand Allotment Day – Godrej Zenith",
+          tag: "EVENT • GURUGRAM",
+          url: "https://www.instagram.com/reel/C9M1uOBSWZg/",
+          videoUrl: "",
+          frames: [
+            "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=700&q=80"
+          ]
+        },
+        {
+          title: "Channel Partner Meet – Sobha Realty",
+          tag: "CORPORATE GALA",
+          url: "https://www.instagram.com/reel/DFfkZ6yTqAr/",
+          videoUrl: "",
+          frames: [
+            "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=700&q=80"
+          ]
+        },
+        {
+          title: "Anamorphic LED – Vredestein Tyres",
+          tag: "3D EXHIBITION",
+          url: "https://www.instagram.com/reel/C9ARdocyY4i/",
+          videoUrl: "",
+          frames: [
+            "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=700&q=80"
+          ]
+        },
+        {
+          title: "Anamorphic LED – Godrej Riverine",
+          tag: "IMMERSIVE LED",
+          url: "https://www.instagram.com/reel/DGun_1pp-Wy/",
+          videoUrl: "",
+          frames: [
+            "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=700&q=80"
+          ]
+        },
+        {
+          title: "Channel Partner Meet – Godrej Aristocrat",
+          tag: "LUXURY LAUNCH",
+          url: "https://www.instagram.com/reel/DDwXJLTTLwQ/",
+          videoUrl: "",
+          frames: [
+            "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1561489396-888724a1543d?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80"
+          ]
+        },
+        {
+          title: "Grand Allotment Day – Godrej Vrikshya",
+          tag: "SITE & EVENT",
+          url: "https://www.instagram.com/reel/C-j22jKJ6NN/",
+          videoUrl: "",
+          frames: [
+            "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=700&q=80"
+          ]
+        }
+      ],
+      sixRowImages: [
+        [
+          "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=700&q=80"
+        ],
+        [
+          "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1561489396-888724a1543d?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80"
+        ],
+        [
+          "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=700&q=80"
+        ],
+        [
+          "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=80"
+        ]
+      ],
+      renderVsActual: [
+        {
+          renderImg: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80",
+          actualImg: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          renderImg: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+          actualImg: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          renderImg: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
+          actualImg: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          renderImg: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80",
+          actualImg: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80"
+        }
+      ],
+      remainingImages: [
+        "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1561489396-888724a1543d?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80"
+      ]
+    };
+
+    function renderReelPlayers() {
+      const grid = document.getElementById("reelPreviewGrid");
+      grid.innerHTML = WORK_CONFIG.workReels.map((item, idx) => {
+        const mediaContent = item.videoUrl
+          ? `<video class="reel-video w-full h-full object-cover" src="${item.videoUrl}" autoplay muted loop playsinline></video>`
+          : item.frames.map((src, fIdx) => `
+              <img src="${src}" alt="${item.title}"
+                class="reel-frame-${idx} ${fIdx === 0 ? "reel-slide-active" : "opacity-0"} absolute inset-0 w-full h-full object-cover transition-opacity duration-1000" />
+            `).join("");
+
+        return `
+          <div class="bg-zinc-900/85 border gold-border rounded-2xl p-3.5 flex flex-col justify-between gold-glow">
+            <div class="relative aspect-[9/16] rounded-xl overflow-hidden bg-black border border-zinc-800 group">
+              ${mediaContent}
+
+              <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/85 via-black/40 to-transparent pointer-events-none"></div>
+              <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/95 via-black/55 to-transparent pointer-events-none"></div>
+
+              <!-- Reel Top Progress Bars -->
+              <div class="absolute top-2.5 left-3 right-3 flex gap-1.5 z-10">
+                ${item.frames.map((_, barIdx) => `
+                  <div class="flex-1 h-0.5 rounded-full bg-white/25 overflow-hidden">
+                    <div class="reel-bar-${idx} h-full bg-amber-400 transition-all duration-300" style="width:${barIdx === 0 ? "100%" : "0%"}"></div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <!-- Reel Account Overlay -->
+              <div class="absolute top-5 left-3 right-3 flex items-center justify-between z-10">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-full border border-amber-400 bg-black/80 flex items-center justify-center text-[10px] font-display font-bold text-amber-300">M4M</div>
+                  <div>
+                    <div class="text-xs font-semibold text-white leading-none">@media4masscom_pvtltd</div>
+                    <div class="text-[10px] text-amber-300 mt-0.5">${item.tag}</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/70 border border-amber-400/50 text-[10px] text-amber-300 font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  LIVE
+                </span>
+              </div>
+
+              <!-- Reel Bottom Caption & Play Toggle -->
+              <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2 z-10">
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-semibold text-white truncate">${item.title}</p>
+                  <p class="text-[11px] text-zinc-300 mt-0.5">Media 4 Masscomm Pvt. Ltd.</p>
+                </div>
+                <button type="button" data-reel-toggle="${idx}" aria-label="Pause or Play Reel"
+                  class="shrink-0 w-9 h-9 rounded-full bg-black/75 border gold-border text-amber-300 flex items-center justify-center hover:bg-amber-400 hover:text-black transition">
+                  ❚❚
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-3 px-1 flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-medium text-zinc-200 truncate">${item.title}</span>
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+                class="text-xs text-amber-400 hover:underline shrink-0 font-semibold">
+                Instagram ↗
+              </a>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const reelStates = WORK_CONFIG.workReels.map(() => ({ index: 0, paused: false }));
+
+      document.querySelectorAll("[data-reel-toggle]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-reel-toggle"), 10);
+          const state = reelStates[idx];
+          state.paused = !state.paused;
+          btn.textContent = state.paused ? "▶" : "❚❚";
+
+          const card = btn.closest(".relative");
+          const vid = card ? card.querySelector("video") : null;
+          if (vid) {
+            state.paused ? vid.pause() : vid.play();
+          } else {
+            document.querySelectorAll(`.reel-frame-${idx}`).forEach(img => {
+              img.classList.toggle("reel-slide-paused", state.paused);
+            });
+          }
+        });
+      });
+
+      setInterval(() => {
+        WORK_CONFIG.workReels.forEach((item, idx) => {
+          if (item.videoUrl || reelStates[idx].paused) return;
+          const frames = document.querySelectorAll(`.reel-frame-${idx}`);
+          const bars = document.querySelectorAll(`.reel-bar-${idx}`);
+          if (!frames.length) return;
+          reelStates[idx].index = (reelStates[idx].index + 1) % frames.length;
+          const activeIdx = reelStates[idx].index;
+
+          frames.forEach((img, fIdx) => {
+            if (fIdx === activeIdx) {
+              img.classList.remove("opacity-0");
+              img.classList.add("reel-slide-active");
+            } else {
+              img.classList.remove("reel-slide-active");
+              img.classList.add("opacity-0");
+            }
+          });
+          bars.forEach((bar, bIdx) => {
+            bar.style.width = bIdx <= activeIdx ? "100%" : "0%";
+          });
+        });
+      }, 3200);
+    }
+
+    function renderSixRowGallery() {
+      const container = document.getElementById("sixRowMarqueeContainer");
+      container.innerHTML = WORK_CONFIG.sixRowImages.map((rowImgs, rowIndex) => {
+        const directionClass = rowIndex % 2 === 0 ? "marquee-ltr-slow" : "marquee-rtl-slow";
+        const doubled = [...rowImgs, ...rowImgs];
+        const cards = doubled.map(src => `
+          <div class="clean-img-card w-64 sm:w-72 h-44 sm:h-48 rounded-xl overflow-hidden border gold-border bg-zinc-900 shrink-0">
+            <img src="${src}" alt="" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+        `).join("");
+        return `<div class="marquee-wrapper"><div class="marquee-track ${directionClass}">${cards}</div></div>`;
+      }).join("");
+    }
+
+    function render3DVsActual() {
+      const grid = document.getElementById("renderVsActualGrid");
+      grid.innerHTML = WORK_CONFIG.renderVsActual.map(pair => `
+        <div class="bg-zinc-900/60 border gold-border rounded-2xl p-3 grid grid-cols-2 gap-3 gold-glow">
+          <div class="clean-img-card aspect-[4/3] rounded-xl overflow-hidden bg-black">
+            <img src="${pair.renderImg}" alt="3D Render" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <div class="clean-img-card aspect-[4/3] rounded-xl overflow-hidden bg-black">
+            <img src="${pair.actualImg}" alt="Actual Execution" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderRemainingGallery() {
+      const grid = document.getElementById("remainingGalleryGrid");
+      grid.innerHTML = WORK_CONFIG.remainingImages.map(src => `
+        <div class="clean-img-card aspect-[4/3] rounded-xl overflow-hidden border gold-border bg-zinc-900">
+          <img src="${src}" alt="Project Gallery" loading="lazy" class="w-full h-full object-cover" />
+        </div>
+      `).join("");
+    }
+
+    const TRANSLATIONS = {
+      en: {
+        nav_home: "Home", nav_about: "About", nav_service: "Service", nav_work: "Our Work",
+        nav_team: "Team", nav_contact: "Contact Us", nav_career: "Career",
+        srv_menu_event: "Event", srv_menu_exhibition: "Exhibition", srv_menu_site: "Site Branding",
+        srv_menu_outdoor: "Out Door Branding", srv_menu_rwa: "RWA Activities",
+        breadcrumb_work: "Our Work",
+        work_hero_tag: "650+ Executed Mandates • Pan-India Portfolio",
+        work_hero_title: 'Showcasing <span class="gold-gradient-text">Live Executions & Craft</span>',
+        work_hero_sub: "Explore our continuous on-ground reels, 3D Render vs Actual Work comparisons, and multi-city portfolio across luxury real estate, automotive, and enterprise sectors.",
+        reels_heading: "Live Work & Continuous Reels",
+        reels_sub: "Auto-playing on-ground highlights directly on the website • Tap Instagram for original post",
+        marquee_gallery_heading: "Work Showcase Stream",
+        render_actual_heading: "3D Render vs Actual Work",
+        label_3d: "3D Render", label_actual: "Actual Work",
+        full_gallery_heading: "Complete Image Gallery",
+        btn_pdf: "Download Portfolio PDF", btn_top: "Back to Top ↑"
+      },
+      hi: {
+        nav_home: "होम", nav_about: "हमारे बारे में", nav_service: "सेवाएं", nav_work: "हमारा काम",
+        nav_team: "टीम", nav_contact: "संपर्क करें", nav_career: "करियर",
+        srv_menu_event: "इवेंट", srv_menu_exhibition: "एग्जीबिशन", srv_menu_site: "साइट ब्रांडिंग",
+        srv_menu_outdoor: "आउटडोर ब्रांडिंग", srv_menu_rwa: "RWA एक्टिविटीज़",
+        breadcrumb_work: "हमारा काम",
+        work_hero_tag: "650+ सफल प्रोजेक्ट्स • पैन-इंडिया पोर्टफोलियो",
+        work_hero_title: 'लाइव इवेंट्स और <span class="gold-gradient-text">शानदार निर्माण की झलक</span>',
+        work_hero_sub: "हमारी लगातार चलने वाली रील्स, 3D रेंडर बनाम वास्तविक कार्य और संपूर्ण प्रोजेक्ट गैलरी देखें।",
+        reels_heading: "लाइव वर्क और नॉन-स्टॉप रील्स",
+        reels_sub: "वेबसाइट पर लगातार चलने वाली रील्स • इंस्टाग्राम पर देखने के लिए Instagram पर क्लिक करें",
+        marquee_gallery_heading: "वर्क शोकेस स्ट्रीम",
+        render_actual_heading: "3D रेंडर बनाम वास्तविक कार्य",
+        label_3d: "3D रेंडर", label_actual: "वास्तविक कार्य",
+        full_gallery_heading: "संपूर्ण इमेज गैलरी",
+        btn_pdf: "Portfolio PDF डाउनलोड करें", btn_top: "ऊपर जाएं ↑"
+      },
+      ta: {
+        nav_home: "முகப்பு", nav_about: "எங்களைப் பற்றி", nav_service: "சேவைகள்", nav_work: "எங்கள் படைப்புகள்",
+        nav_team: "குழு", nav_contact: "தொடர்பு கொள்ள", nav_career: "வேலைவாய்ப்பு",
+        srv_menu_event: "நிகழ்வுகள்", srv_menu_exhibition: "கண்காட்சிகள்", srv_menu_site: "சைட் பிராண்டிங்",
+        srv_menu_outdoor: "வெளிப்புற பிராண்டிங்", srv_menu_rwa: "RWA செயல்பாடுகள்",
+        breadcrumb_work: "எங்கள் படைப்புகள்",
+        work_hero_tag: "650+ திட்டங்கள் • இந்தியா முழுவதும்",
+        work_hero_title: 'நேரடி செயல்பாடு மற்றும் <span class="gold-gradient-text">படைப்புகளின் தொகுப்பு</span>',
+        work_hero_sub: "தொடர்ந்து இயங்கும் ரீல்கள், 3D வடிவமைப்பு மற்றும் நேரடி செயல்பாடு ஒப்பீடுகளைப் பாருங்கள்.",
+        reels_heading: "நேரடி படைப்புகள் & தொடர் ரீல்கள்",
+        reels_sub: "இணையதளத்தில் தானாக இயங்கும் ரீல்கள்",
+        marquee_gallery_heading: "படைப்புகள் தொகுப்பு",
+        render_actual_heading: "3D வடிவமைப்பு மற்றும் நேரடி செயல்பாடு",
+        label_3d: "3D வடிவமைப்பு", label_actual: "நேரடி செயல்பாடு",
+        full_gallery_heading: "முழு புகைப்பட தொகுப்பு",
+        btn_pdf: "Portfolio PDF பதிவிறக்கவும்", btn_top: "மேலே செல்ல ↑"
+      }
+    };
+
+    function highlightActiveNav() {
+      const page = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+      document.querySelectorAll(".nav-link").forEach(el => {
+        const target = (el.getAttribute("data-nav") || "").toLowerCase();
+        if (target === page) {
+          el.classList.add("text-amber-400", "border-b", "border-amber-400", "pb-0.5");
+        } else {
+          el.classList.remove("text-amber-400", "border-b", "border-amber-400", "pb-0.5");
+        }
+      });
+      document.querySelectorAll(".mobile-nav-item").forEach(el => {
+        const target = (el.getAttribute("data-nav") || "").toLowerCase();
+        if (target === page) {
+          el.classList.add("text-amber-400", "font-semibold");
+          el.classList.remove("text-zinc-200");
+        } else {
+          el.classList.remove("text-amber-400", "font-semibold");
+          el.classList.add("text-zinc-200");
+        }
+      });
+    }
+
+    function initNavigationMenus() {
+      const mobileBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+      }
+
+      const serviceBtn = document.getElementById("serviceDropdownBtn");
+      const serviceMenu = document.getElementById("serviceDropdownMenu");
+      const serviceWrapper = document.getElementById("serviceDropdownWrapper");
+      const serviceChevron = document.getElementById("serviceDropdownChevron");
+
+      const closeDesktopDropdown = () => {
+        if (!serviceMenu || !serviceBtn) return;
+        serviceBtn.setAttribute("aria-expanded", "false");
+        serviceMenu.classList.add("invisible", "opacity-0", "translate-y-2");
+        serviceMenu.classList.remove("visible", "opacity-100", "translate-y-0");
+        if (serviceChevron) serviceChevron.classList.remove("rotate-180");
+      };
+
+      if (serviceBtn && serviceMenu) {
+        serviceBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isOpen = serviceBtn.getAttribute("aria-expanded") === "true";
+          if (isOpen) closeDesktopDropdown();
+          else {
+            serviceBtn.setAttribute("aria-expanded", "true");
+            serviceMenu.classList.remove("invisible", "opacity-0", "translate-y-2");
+            serviceMenu.classList.add("visible", "opacity-100", "translate-y-0");
+            if (serviceChevron) serviceChevron.classList.add("rotate-180");
+          }
+        });
+        document.addEventListener("click", (e) => {
+          if (serviceWrapper && !serviceWrapper.contains(e.target)) closeDesktopDropdown();
+        });
+        document.querySelectorAll(".service-dropdown-item").forEach(item => {
+          item.addEventListener("click", closeDesktopDropdown);
+        });
+      }
+
+      const mobileServiceBtn = document.getElementById("mobileServiceBtn");
+      const mobileServiceSubmenu = document.getElementById("mobileServiceSubmenu");
+      const mobileServiceChevron = document.getElementById("mobileServiceChevron");
+      if (mobileServiceBtn && mobileServiceSubmenu) {
+        mobileServiceBtn.addEventListener("click", () => {
+          const expanded = mobileServiceBtn.getAttribute("aria-expanded") === "true";
+          mobileServiceBtn.setAttribute("aria-expanded", String(!expanded));
+          mobileServiceSubmenu.classList.toggle("hidden");
+          if (mobileServiceChevron) mobileServiceChevron.classList.toggle("rotate-180");
+        });
+      }
+      document.querySelectorAll(".mobile-nav-link").forEach(link => {
+        link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+    }
+
+    function applyLanguage(lang) {
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      highlightActiveNav();
+      initNavigationMenus();
+      renderReelPlayers();
+      renderSixRowGallery();
+      render3DVsActual();
+      renderRemainingGallery();
+
+      document.getElementById("langSwitcher").addEventListener("change", (e) => applyLanguage(e.target.value));
+
+      document.getElementById("downloadPdfBtn").addEventListener("click", () => {
+        const element = document.getElementById("workPageContent");
+        html2pdf().set({
+          margin: 0.2,
+          filename: "Media_4_Masscomm_Work_2026.pdf",
+          image: { type: "jpeg", quality: 0.92 },
+          html2canvas: { scale: 1.5, useCORS: true, backgroundColor: "#070709" },
+          jsPDF: { unit: "in", format: "a4", orientation: "portrait" }
+        }).from(element).save();
+      });
+    });
+  </script>
+</body>
+
+</html>
+
