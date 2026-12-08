@@ -117,9 +117,17 @@
 
     /* Continuous Auto-Playing 9:16 Reel Motion */
     @keyframes reelKenBurns {
-      0% { transform: scale(1) translate3d(0, 0, 0); }
-      50% { transform: scale(1.12) translate3d(-2%, -2%, 0); }
-      100% { transform: scale(1.04) translate3d(2%, 1%, 0); }
+      0% {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+
+      50% {
+        transform: scale(1.12) translate3d(-2%, -2%, 0);
+      }
+
+      100% {
+        transform: scale(1.04) translate3d(2%, 1%, 0);
+      }
     }
 
     .reel-slide-active {
@@ -156,16 +164,19 @@
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-300">
         <a href="index.html" data-nav="index.html" data-i18n="nav_home"
           class="nav-link text-amber-400 border-b border-amber-400 pb-0.5 transition">Home</a>
-        <a href="about.html" data-nav="about.html" data-i18n="nav_about" class="nav-link hover:text-amber-400 transition">About</a>
+        <a href="about.html" data-nav="about.html" data-i18n="nav_about"
+          class="nav-link hover:text-amber-400 transition">About</a>
 
         <!-- Service Dropdown -->
         <div class="relative group" id="serviceDropdownWrapper">
           <div class="inline-flex items-center gap-1 py-2">
-            <a href="service.html" data-nav="service.html" data-i18n="nav_service" class="nav-link hover:text-amber-400 transition">Service</a>
+            <a href="service.html" data-nav="service.html" data-i18n="nav_service"
+              class="nav-link hover:text-amber-400 transition">Service</a>
             <button type="button" id="serviceDropdownBtn" aria-expanded="false" aria-haspopup="true"
               aria-label="Toggle Service Menu" class="hover:text-amber-400 transition focus:outline-none p-0.5">
-              <svg id="serviceDropdownChevron" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180"
-                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg id="serviceDropdownChevron"
+                class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
@@ -198,10 +209,14 @@
           </div>
         </div>
 
-        <a href="work.html" data-nav="work.html" data-i18n="nav_work" class="nav-link hover:text-amber-400 transition">Our Work</a>
-        <a href="team.html" data-nav="team.html" data-i18n="nav_team" class="nav-link hover:text-amber-400 transition">Team</a>
-        <a href="contact.html" data-nav="contact.html" data-i18n="nav_contact" class="nav-link hover:text-amber-400 transition">Contact Us</a>
-        <a href="career.html" data-nav="career.html" data-i18n="nav_career" class="nav-link hover:text-amber-400 transition">Career</a>
+        <a href="work.html" data-nav="work.html" data-i18n="nav_work"
+          class="nav-link hover:text-amber-400 transition">Our Work</a>
+        <a href="team.html" data-nav="team.html" data-i18n="nav_team"
+          class="nav-link hover:text-amber-400 transition">Team</a>
+        <a href="contact.html" data-nav="contact.html" data-i18n="nav_contact"
+          class="nav-link hover:text-amber-400 transition">Contact Us</a>
+        <a href="career.html" data-nav="career.html" data-i18n="nav_career"
+          class="nav-link hover:text-amber-400 transition">Career</a>
       </nav>
 
       <!-- Right Corner: Language Switcher + Mobile Menu Button -->
@@ -225,12 +240,15 @@
 
     <!-- Mobile Dropdown Menu -->
     <div id="mobileMenu" class="hidden lg:hidden bg-zinc-950 border-b gold-border px-6 py-4 space-y-3 text-sm">
-      <a href="index.html" data-nav="index.html" data-i18n="nav_home" class="mobile-nav-item block py-1 text-amber-400 font-semibold">Home</a>
-      <a href="about.html" data-nav="about.html" data-i18n="nav_about" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">About</a>
+      <a href="index.html" data-nav="index.html" data-i18n="nav_home"
+        class="mobile-nav-item block py-1 text-amber-400 font-semibold">Home</a>
+      <a href="about.html" data-nav="about.html" data-i18n="nav_about"
+        class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">About</a>
 
       <div>
         <div class="flex items-center justify-between py-1">
-          <a href="service.html" data-nav="service.html" data-i18n="nav_service" class="mobile-nav-item text-zinc-200 hover:text-amber-400">Service</a>
+          <a href="service.html" data-nav="service.html" data-i18n="nav_service"
+            class="mobile-nav-item text-zinc-200 hover:text-amber-400">Service</a>
           <button type="button" id="mobileServiceBtn" aria-expanded="false" aria-label="Expand Services"
             class="p-1 text-amber-300 focus:outline-none">
             <svg id="mobileServiceChevron" class="w-4 h-4 transition-transform duration-200" fill="none"
@@ -253,10 +271,14 @@
         </div>
       </div>
 
-      <a href="work.html" data-nav="work.html" data-i18n="nav_work" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Our Work</a>
-      <a href="team.html" data-nav="team.html" data-i18n="nav_team" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Team</a>
-      <a href="contact.html" data-nav="contact.html" data-i18n="nav_contact" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Contact Us</a>
-      <a href="career.html" data-nav="career.html" data-i18n="nav_career" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Career</a>
+      <a href="work.html" data-nav="work.html" data-i18n="nav_work"
+        class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Our Work</a>
+      <a href="team.html" data-nav="team.html" data-i18n="nav_team"
+        class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Team</a>
+      <a href="contact.html" data-nav="contact.html" data-i18n="nav_contact"
+        class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Contact Us</a>
+      <a href="career.html" data-nav="career.html" data-i18n="nav_career"
+        class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Career</a>
     </div>
   </header>
 
@@ -386,7 +408,8 @@
             class="scroll-mt-24 bg-zinc-900/70 border gold-border rounded-2xl p-6 hover:border-amber-400 transition">
             <span class="text-amber-400 font-display text-xl font-bold">03</span>
             <h3 data-i18n="srv_4" class="font-display text-xl font-bold text-white mt-2 mb-2">Site Branding</h3>
-            <p data-i18n="srv_4_desc" class="text-zinc-400 text-sm">Architectural facades, backlit LED signage, directional
+            <p data-i18n="srv_4_desc" class="text-zinc-400 text-sm">Architectural facades, backlit LED signage,
+              directional
               totems & experience centers.</p>
           </div>
           <div id="service-outdoor-branding"
@@ -571,27 +594,55 @@
           <p class="text-zinc-400 text-sm mb-6">
             101, 1st Floor, Vipul Business Park, Central Park II Road, Vipul World, Sector 48, Gurugram, Haryana, India
           </p>
-          <form onsubmit="event.preventDefault(); alert('Thank you! Media 4 Masscomm team will contact you shortly.');"
-            class="space-y-4">
-            <input type="text" required placeholder="Your Name"
+          <form id="contactForm" class="space-y-4">
+            <input type="text" name="Name" required placeholder="Your Name"
               class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-            <input type="email" required placeholder="Work Email"
+
+            <input type="email" name="Email" required placeholder="Work Email"
               class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-            <select
+
+            <select name="Service"
               class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-amber-400">
-              <option>Event / Corporate Launch</option>
-              <option>Exhibition / Anamorphic LED</option>
-              <option>Site Branding</option>
-              <option>Out Door Branding</option>
-              <option>RWA Activities</option>
+              <option value="Event / Corporate Launch">Event / Corporate Launch</option>
+              <option value="Exhibition / Anamorphic LED">Exhibition / Anamorphic LED</option>
+              <option value="Site Branding">Site Branding</option>
+              <option value="Out Door Branding">Out Door Branding</option>
+              <option value="RWA Activities">RWA Activities</option>
             </select>
-            <textarea rows="3" placeholder="Project Details"
+
+            <textarea name="Details" rows="3" placeholder="Project Details"
               class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
-            <button type="submit" data-i18n="btn_send"
+
+            <button type="submit" id="submitBtn" data-i18n="btn_send"
               class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-sm hover:brightness-110 transition">
               Send Inquiry
             </button>
           </form>
+
+          <script>
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbxef_sQbjmAGjpUcZfWDtZ_knxOy3G8k6fC-tbHzhABOdEiERQqnYMPYPRx_tVKAEo8GA/exec';
+            const form = document.getElementById('contactForm');
+            const btn = document.getElementById('submitBtn');
+
+            form.addEventListener('submit', e => {
+              e.preventDefault();
+              btn.disabled = true;
+              btn.innerText = 'Sending...';
+
+              fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+                .then(response => {
+                  alert('Thank you! Media 4 Masscomm team will contact you shortly.');
+                  form.reset();
+                  btn.disabled = false;
+                  btn.innerText = 'Send Inquiry';
+                })
+                .catch(error => {
+                  alert('Error! Please try again.');
+                  btn.disabled = false;
+                  btn.innerText = 'Send Inquiry';
+                });
+            });
+          </script>
         </div>
 
         <!-- Career -->
@@ -602,27 +653,58 @@
           <p class="text-zinc-400 text-sm mb-6">
             Join our creative, 3D visualization, production, and client servicing team.
           </p>
-          <form
-            onsubmit="event.preventDefault(); alert('Application submitted! Our HR team will review your profile.');"
-            class="space-y-4">
-            <input type="text" required placeholder="Full Name"
+          <form id="careerForm" class="space-y-4">
+            <!-- Yeh hidden field batayega ki data 'Career' tab mein bhejna hai -->
+            <input type="hidden" name="sheetName" value="Career" />
+
+            <input type="text" name="Full Name" required placeholder="Full Name"
               class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-            <input type="tel" required placeholder="Phone Number"
+
+            <input type="tel" name="Phone Number" required placeholder="Phone Number"
               class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-            <select
+
+            <select name="Position"
               class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-amber-400">
-              <option>3D Event & Exhibition Designer</option>
-              <option>Graphic Designer</option>
-              <option>Event Operations Executive</option>
-              <option>Client Servicing / Business Development</option>
+              <option value="3D Event & Exhibition Designer">3D Event & Exhibition Designer</option>
+              <option value="Graphic Designer">Graphic Designer</option>
+              <option value="Event Operations Executive">Event Operations Executive</option>
+              <option value="Client Servicing / Business Development">Client Servicing / Business Development</option>
             </select>
-            <input type="url" placeholder="Portfolio / Resume Link (Google Drive / Behance)"
+
+            <input type="url" name="Portfolio Link" placeholder="Portfolio / Resume Link (Google Drive / Behance)"
               class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-            <button type="submit" data-i18n="btn_apply"
+
+            <button type="submit" id="careerSubmitBtn" data-i18n="btn_apply"
               class="w-full py-3.5 rounded-xl border border-amber-400 text-amber-300 font-semibold text-sm hover:bg-amber-400 hover:text-black transition">
               Apply Now
             </button>
           </form>
+
+          <script>
+            // Agar Contact Form aur Career Form ek hi page par hain, toh scriptURL ko dobara 'const' se declare na karein
+            const careerScriptURL = 'https://script.google.com/macros/s/AKfycbxef_sQbjmAGjpUcZfWDtZ_knxOy3G8k6fC-tbHzhABOdEiERQqnYMPYPRx_tVKAEo8GA/exec';
+            const careerForm = document.getElementById('careerForm');
+            const careerBtn = document.getElementById('careerSubmitBtn');
+
+            careerForm.addEventListener('submit', e => {
+              e.preventDefault();
+              careerBtn.disabled = true;
+              careerBtn.innerText = 'Submitting...';
+
+              fetch(careerScriptURL, { method: 'POST', body: new FormData(careerForm) })
+                .then(response => {
+                  alert('Application submitted! Our HR team will review your profile.');
+                  careerForm.reset();
+                  careerBtn.disabled = false;
+                  careerBtn.innerText = 'Apply Now';
+                })
+                .catch(error => {
+                  alert('Error! Please try again.');
+                  careerBtn.disabled = false;
+                  careerBtn.innerText = 'Apply Now';
+                });
+            });
+          </script>
         </div>
 
       </div>
