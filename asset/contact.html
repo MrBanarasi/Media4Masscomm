@@ -5,161 +5,54 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact Us | Media 4 Masscomm Pvt. Ltd. — Gurugram HQ</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="202x202" href="img/favicon.png" />
+  <link rel="shortcut icon" type="image/x-icon" href="img/favicon.ico" />
+  <link rel="apple-touch-icon" href="img/favicon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            amber: {
+              200: '#f0dfc0',
+              300: '#e2cca0',
+              400: '#cfb27a',
+              500: '#bfa065',
+              600: '#9e814b'
+            }
+          }
+        }
+      }
+    };
+  </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
-  <style>
-    :root {
-      --gold-light: #f6e27a;
-      --gold-mid: #d4af37;
-      --gold-dark: #996515;
-      --bg-black: #070709;
-      --bg-card: #101014;
-    }
-
-    body {
-      background-color: var(--bg-black);
-      color: #f5f5f7;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
-    }
-
-    .font-display {
-      font-family: 'Cinzel', serif;
-    }
-
-    .gold-gradient-text {
-      background: linear-gradient(135deg, #f6e27a 0%, #d4af37 45%, #aa771c 75%, #f6e27a 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .gold-border {
-      border-color: rgba(212, 175, 55, 0.28);
-    }
-
-    .gold-glow {
-      box-shadow: 0 0 30px rgba(212, 175, 55, 0.14);
-    }
-
-    .hero-spotlight {
-      background: radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.18) 0%, rgba(7, 7, 9, 0) 65%);
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 
 <body class="antialiased selection:bg-amber-400 selection:text-black">
 
-  <!-- ==================== HEADER ==================== -->
-  <header class="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-md border-b gold-border">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-
-      <a href="index.html" class="flex items-center gap-3 shrink-0">
-        <div
-          class="w-11 h-11 rounded-full border-2 border-amber-400 flex items-center justify-center bg-gradient-to-br from-amber-500/20 to-black shadow-lg">
-          <span class="font-display font-bold text-amber-300 text-sm tracking-tighter">M4M</span>
-        </div>
-        <div class="leading-tight">
-          <span class="font-display font-bold text-base sm:text-lg tracking-wider gold-gradient-text block">MEDIA 4
-            MASSCOMM</span>
-          <span class="text-[10px] tracking-[0.25em] text-zinc-400 uppercase block">Pvt. Ltd.</span>
-        </div>
-      </a>
-
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-300">
-        <a href="index.html" data-nav="index.html" data-i18n="nav_home" class="nav-link hover:text-amber-400 transition">Home</a>
-        <a href="about.html" data-nav="about.html" data-i18n="nav_about" class="nav-link hover:text-amber-400 transition">About</a>
-
-        <div class="relative group" id="serviceDropdownWrapper">
-          <div class="inline-flex items-center gap-1 py-2">
-            <a href="service.html" data-nav="service.html" data-i18n="nav_service" class="nav-link hover:text-amber-400 transition">Service</a>
-            <button type="button" id="serviceDropdownBtn" aria-expanded="false" aria-haspopup="true"
-              aria-label="Toggle Service Menu" class="hover:text-amber-400 transition focus:outline-none p-0.5">
-              <svg id="serviceDropdownChevron" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180"
-                fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-          </div>
-          <div id="serviceDropdownMenu"
-            class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-60 z-50">
-            <div class="bg-zinc-950/95 backdrop-blur-md border gold-border rounded-2xl py-2 shadow-2xl gold-glow">
-              <a href="service.html#service-event" data-i18n="srv_menu_event" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Event</a>
-              <a href="service.html#service-exhibition" data-i18n="srv_menu_exhibition" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Exhibition</a>
-              <a href="service.html#service-site-branding" data-i18n="srv_menu_site" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Site Branding</a>
-              <a href="service.html#service-outdoor-branding" data-i18n="srv_menu_outdoor" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Out Door Branding</a>
-              <a href="service.html#service-rwa" data-i18n="srv_menu_rwa" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">RWA Activities</a>
-            </div>
-          </div>
-        </div>
-
-        <a href="work.html" data-nav="work.html" data-i18n="nav_work" class="nav-link hover:text-amber-400 transition">Our Work</a>
-        <a href="team.html" data-nav="team.html" data-i18n="nav_team" class="nav-link hover:text-amber-400 transition">Team</a>
-        <a href="contact.html" data-nav="contact.html" data-i18n="nav_contact" class="nav-link text-amber-400 border-b border-amber-400 pb-0.5 transition">Contact Us</a>
-        <a href="career.html" data-nav="career.html" data-i18n="nav_career" class="nav-link hover:text-amber-400 transition">Career</a>
-      </nav>
-
-      <div class="flex items-center gap-3">
-        <div class="relative">
-          <select id="langSwitcher" aria-label="Language"
-            class="bg-zinc-900/90 text-amber-300 border gold-border rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:border-amber-400 cursor-pointer">
-            <option value="en">English</option>
-            <option value="hi">हिंदी (Hindi)</option>
-            <option value="ta">தமிழ் (Tamil)</option>
-          </select>
-        </div>
-
-        <button id="mobileMenuBtn" aria-label="Toggle Menu"
-          class="lg:hidden p-2 rounded-lg border gold-border text-amber-300">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobileMenu" class="hidden lg:hidden bg-zinc-950 border-b gold-border px-6 py-4 space-y-3 text-sm">
-      <a href="index.html" data-nav="index.html" data-i18n="nav_home" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Home</a>
-      <a href="about.html" data-nav="about.html" data-i18n="nav_about" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">About</a>
-
-      <div>
-        <div class="flex items-center justify-between py-1">
-          <a href="service.html" data-nav="service.html" data-i18n="nav_service" class="mobile-nav-item text-zinc-200 hover:text-amber-400">Service</a>
-          <button type="button" id="mobileServiceBtn" aria-expanded="false" aria-label="Expand Services"
-            class="p-1 text-amber-300 focus:outline-none">
-            <svg id="mobileServiceChevron" class="w-4 h-4 transition-transform duration-200" fill="none"
-              stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-        </div>
-        <div id="mobileServiceSubmenu" class="hidden pl-4 mt-1.5 space-y-2 border-l gold-border">
-          <a href="service.html#service-event" data-i18n="srv_menu_event" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Event</a>
-          <a href="service.html#service-exhibition" data-i18n="srv_menu_exhibition" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Exhibition</a>
-          <a href="service.html#service-site-branding" data-i18n="srv_menu_site" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Site Branding</a>
-          <a href="service.html#service-outdoor-branding" data-i18n="srv_menu_outdoor" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Out Door Branding</a>
-          <a href="service.html#service-rwa" data-i18n="srv_menu_rwa" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">RWA Activities</a>
-        </div>
-      </div>
-
-      <a href="work.html" data-nav="work.html" data-i18n="nav_work" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Our Work</a>
-      <a href="team.html" data-nav="team.html" data-i18n="nav_team" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Team</a>
-      <a href="contact.html" data-nav="contact.html" data-i18n="nav_contact" class="mobile-nav-item block py-1 text-amber-400 font-semibold">Contact Us</a>
-      <a href="career.html" data-nav="career.html" data-i18n="nav_career" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Career</a>
-    </div>
-  </header>
+  <div id="siteHeader"></div>
 
   <main id="contactPageContent" class="pt-20">
 
     <!-- ==================== 1. CONTACT HERO ==================== -->
-    <section id="contact-top" class="relative py-24 sm:py-28 px-4 hero-spotlight border-b gold-border text-center">
-      <div class="max-w-4xl mx-auto">
-        <div class="inline-flex items-center gap-2 text-xs text-zinc-400 mb-6 px-4 py-1.5 rounded-full bg-zinc-900/80 border gold-border">
-          <a href="index.html" data-i18n="nav_home" class="hover:text-amber-300 transition">Home</a>
+    <section id="contact-top" class="relative py-24 sm:py-28 px-4 border-b gold-border text-center overflow-hidden">
+      <img src="img/background.webp" alt="" aria-hidden="true"
+        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none" />
+      <div class="absolute inset-0 bg-black/75 pointer-events-none"></div>
+      <div class="absolute inset-0 hero-spotlight pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto">
+        <div
+          class="inline-flex items-center gap-2 text-xs text-zinc-400 mb-6 px-4 py-1.5 rounded-full bg-zinc-900/80 border gold-border">
+          <a href="../index.html" data-i18n="nav_home" class="hover:text-amber-300 transition">Home</a>
           <span class="text-amber-500">/</span>
           <span data-i18n="breadcrumb_contact" class="text-amber-300 font-medium">Contact Us</span>
         </div>
@@ -184,80 +77,88 @@
     <section class="py-20 border-b gold-border">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
 
-        <!-- Left: Office Details -->
         <div class="lg:col-span-5 space-y-6">
           <div class="bg-zinc-900/70 border gold-border rounded-2xl p-7 gold-glow">
-            <p class="text-xs uppercase tracking-[0.25em] text-amber-400 mb-2" data-i18n="hq_label">Corporate Headquarters</p>
+            <p class="text-xs uppercase tracking-[0.25em] text-amber-400 mb-2" data-i18n="hq_label">Corporate
+              Headquarters</p>
             <h2 class="font-display text-2xl font-bold text-white mb-3">Media 4 Masscomm Pvt. Ltd.</h2>
             <p class="text-zinc-300 text-sm leading-relaxed">
-              101, 1st Floor, Vipul Business Park, Central Park II Road, Vipul World, Sector 48, Gurugram, Haryana, India
+              101, 1st Floor, Vipul Business Park, Central Park II Road, Vipul World, Sector 48, Gurugram, Haryana,
+              India
             </p>
+            <a href="https://maps.app.goo.gl/fnmJSdQf45tYvAuh7" target="_blank" rel="noopener noreferrer"
+              class="inline-block mt-3 text-xs font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-4">
+              Open in Google Maps ↗
+            </a>
           </div>
 
           <div class="bg-zinc-900/70 border gold-border rounded-2xl p-7 space-y-4">
             <div>
-              <h3 class="font-display text-base font-bold text-amber-300 mb-1" data-i18n="hours_title">Working Hours</h3>
+              <h3 class="font-display text-base font-bold text-amber-300 mb-1" data-i18n="hours_title">Working Hours
+              </h3>
               <p class="text-zinc-400 text-sm">Monday – Saturday: 10:00 AM – 7:00 PM IST</p>
             </div>
             <div>
-              <h3 class="font-display text-base font-bold text-amber-300 mb-1" data-i18n="coverage_title">Operational Footprint</h3>
-              <p class="text-zinc-400 text-sm">Gurugram • Delhi NCR • Bengaluru • Mumbai • Pune • Lucknow • 25+ Cities</p>
+              <h3 class="font-display text-base font-bold text-amber-300 mb-1" data-i18n="coverage_title">Operational
+                Footprint</h3>
+              <p class="text-zinc-400 text-sm">Gurugram • Delhi NCR • Bengaluru • Mumbai • Pune • Lucknow • 25+ Cities
+              </p>
             </div>
             <div>
               <h3 class="font-display text-base font-bold text-amber-300 mb-1">Instagram</h3>
-              <a href="https://www.instagram.com/media4masscom_pvtltd/" target="_blank" rel="noopener noreferrer"
+              <a href="https://www.instagram.com/media4masscomm_private_limited" target="_blank" rel="noopener noreferrer"
                 class="text-zinc-300 text-sm hover:text-amber-300 underline underline-offset-4">
-                @media4masscom_pvtltd ↗
+                @media4masscomm_private_limited ↗
               </a>
             </div>
           </div>
         </div>
 
-        <!-- Right: Inquiry Form -->
         <div class="lg:col-span-7 bg-zinc-900/60 border gold-border rounded-2xl p-8 gold-glow">
           <h2 data-i18n="contact_heading" class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text mb-2">
-            Send a Project Inquiry
+            Contact Us
           </h2>
           <p data-i18n="contact_form_sub" class="text-zinc-400 text-sm mb-6">
             Fill in your requirement below and our business team will connect with you shortly.
           </p>
 
-          <div id="contactSuccessBanner" class="hidden mb-5 p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 text-sm">
+          <div id="contactSuccessBanner"
+            class="hidden mb-5 p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 text-sm">
             Thank you! Your inquiry has been received. Our Media 4 Masscomm team will contact you shortly.
           </div>
 
           <form id="contactForm" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <input type="text" required placeholder="Your Name"
+              <input type="text" name="Name" required placeholder="Your Name"
                 class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-              <input type="text" placeholder="Company / Brand Name"
-                class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <input type="email" required placeholder="Work Email"
-                class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-              <input type="tel" required placeholder="Phone / WhatsApp Number"
+              <input type="text" name="Company" placeholder="Company / Brand Name"
                 class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <select
+              <input type="email" name="Email" required placeholder="Work Email"
+                class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+              <input type="tel" name="Phone" required placeholder="Phone / WhatsApp Number"
+                class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <select name="Service"
                 class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-amber-400">
-                <option>Event</option>
-                <option>Exhibition</option>
-                <option>Site Branding</option>
-                <option>Out Door Branding</option>
-                <option>RWA Activities</option>
+                <option value="Event">Event</option>
+                <option value="Exhibition">Exhibition</option>
+                <option value="Site Branding">Site Branding</option>
+                <option value="Out Door Branding">Out Door Branding</option>
+                <option value="RWA Activities">RWA Activities</option>
               </select>
-              <input type="text" placeholder="Target City / Venue"
+              <input type="text" name="City" placeholder="Target City / Venue"
                 class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
             </div>
 
-            <textarea rows="4" required placeholder="Project Details, Expected Dates & Approximate Scale"
+            <textarea name="Details" rows="4" required placeholder="Project Details, Expected Dates & Approximate Scale"
               class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
 
-            <button type="submit" data-i18n="btn_send"
+            <button type="submit" id="submitBtn" data-i18n="btn_send"
               class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-sm hover:brightness-110 transition">
               Send Inquiry
             </button>
@@ -274,14 +175,15 @@
           <h2 data-i18n="map_heading" class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text">
             Visit Our Gurugram Office
           </h2>
+          <a href="https://maps.app.goo.gl/fnmJSdQf45tYvAuh7" target="_blank" rel="noopener noreferrer"
+            class="inline-block mt-3 px-5 py-2 rounded-full border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">
+            Get Directions on Google Maps ↗
+          </a>
         </div>
         <div class="rounded-2xl overflow-hidden border gold-border gold-glow bg-zinc-900">
-          <iframe
-            title="Media 4 Masscomm Office Location"
+          <iframe title="Media 4 Masscomm Office Location"
             src="https://www.google.com/maps?q=Vipul+Business+Park+Sector+48+Gurugram+Haryana&output=embed"
-            class="w-full h-80 sm:h-96 border-0"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
+            class="w-full h-80 sm:h-96 border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
           </iframe>
         </div>
       </div>
@@ -289,179 +191,9 @@
 
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-black py-12 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-      <div>
-        <span class="font-display font-bold text-lg gold-gradient-text">MEDIA 4 MASSCOMM PVT. LTD.</span>
-        <p class="text-zinc-500 text-xs mt-1">101, 1st Floor, Vipul Business Park, Sector 48, Gurugram, Haryana, India • @media4masscom_pvtltd</p>
-      </div>
+  <div id="siteFooter"></div>
 
-      <div class="flex flex-wrap items-center gap-4">
-        <button id="downloadPdfBtn" data-i18n="btn_pdf"
-          class="px-5 py-2.5 rounded-full border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">
-          Download Contact PDF
-        </button>
-        <a href="#contact-top" data-i18n="btn_top" class="text-xs text-zinc-400 hover:text-amber-300">Back to Top ↑</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const TRANSLATIONS = {
-      en: {
-        nav_home: "Home", nav_about: "About", nav_service: "Service", nav_work: "Our Work",
-        nav_team: "Team", nav_contact: "Contact Us", nav_career: "Career",
-        srv_menu_event: "Event", srv_menu_exhibition: "Exhibition", srv_menu_site: "Site Branding",
-        srv_menu_outdoor: "Out Door Branding", srv_menu_rwa: "RWA Activities",
-        breadcrumb_contact: "Contact Us",
-        contact_hero_tag: "Let’s Collaborate • Gurugram HQ & Pan-India",
-        contact_hero_title: 'Start Your Next <span class="gold-gradient-text">Brand Mandate</span>',
-        contact_hero_sub: "Reach out to Media 4 Masscomm Pvt. Ltd. for custom 3D concepts, event production budgets, exhibition stalls, RWA activations, and site or outdoor branding across India.",
-        hq_label: "Corporate Headquarters", hours_title: "Working Hours", coverage_title: "Operational Footprint",
-        contact_heading: "Send a Project Inquiry",
-        contact_form_sub: "Fill in your requirement below and our business team will connect with you shortly.",
-        btn_send: "Send Inquiry", map_heading: "Visit Our Gurugram Office",
-        btn_pdf: "Download Contact PDF", btn_top: "Back to Top ↑"
-      },
-      hi: {
-        nav_home: "होम", nav_about: "हमारे बारे में", nav_service: "सेवाएं", nav_work: "हमारा काम",
-        nav_team: "टीम", nav_contact: "संपर्क करें", nav_career: "करियर",
-        srv_menu_event: "इवेंट", srv_menu_exhibition: "एग्जीबिशन", srv_menu_site: "साइट ब्रांडिंग",
-        srv_menu_outdoor: "आउटडोर ब्रांडिंग", srv_menu_rwa: "RWA एक्टिविटीज़",
-        breadcrumb_contact: "संपर्क करें",
-        contact_hero_tag: "आइए साथ काम करें • गुरुग्राम मुख्यालय",
-        contact_hero_title: 'अपना अगला <span class="gold-gradient-text">ब्रांड प्रोजेक्ट शुरू करें</span>',
-        contact_hero_sub: "कस्टम 3D कॉन्सेप्ट, इवेंट प्रोडक्शन, एग्जीबिशन स्टॉल, RWA एक्टिवेशन और साइट या आउटडोर ब्रांडिंग के लिए संपर्क करें।",
-        hq_label: "कॉर्पोरेट मुख्यालय", hours_title: "कार्य समय", coverage_title: "सेवा क्षेत्र",
-        contact_heading: "प्रोजेक्ट पूछताछ भेजें",
-        contact_form_sub: "अपनी आवश्यकता भरें और हमारी टीम आपसे शीघ्र संपर्क करेगी।",
-        btn_send: "संदेश भेजें", map_heading: "हमारे गुरुग्राम कार्यालय आएं",
-        btn_pdf: "Contact PDF डाउनलोड करें", btn_top: "ऊपर जाएं ↑"
-      },
-      ta: {
-        nav_home: "முகப்பு", nav_about: "எங்களைப் பற்றி", nav_service: "சேவைகள்", nav_work: "எங்கள் படைப்புகள்",
-        nav_team: "குழு", nav_contact: "தொடர்பு கொள்ள", nav_career: "வேலைவாய்ப்பு",
-        srv_menu_event: "நிகழ்வுகள்", srv_menu_exhibition: "கண்காட்சிகள்", srv_menu_site: "சைட் பிராண்டிங்",
-        srv_menu_outdoor: "வெளிப்புற பிராண்டிங்", srv_menu_rwa: "RWA செயல்பாடுகள்",
-        breadcrumb_contact: "தொடர்பு கொள்ள",
-        contact_hero_tag: "இணைந்து பணியாற்றுவோம் • குருகிராம்",
-        contact_hero_title: 'உங்கள் அடுத்த <span class="gold-gradient-text">பிராண்ட் திட்டத்தைத் தொடங்குங்கள்</span>',
-        contact_hero_sub: "3D வடிவமைப்பு, நிகழ்வு தயாரிப்பு, கண்காட்சி மற்றும் பிராண்டிங் தேவைகளுக்கு தொடர்பு கொள்ளுங்கள்.",
-        hq_label: "தலைமையகம்", hours_title: "அலுவலக நேரம்", coverage_title: "சேவை நகரங்கள்",
-        contact_heading: "திட்ட விவரங்களை அனுப்பவும்",
-        contact_form_sub: "கீழே உள்ள படிவத்தை நிரப்பவும்; எங்கள் குழு உங்களைத் தொடர்பு கொள்ளும்.",
-        btn_send: "அனுப்புக", map_heading: "எங்கள் குருகிராம் அலுவலகம்",
-        btn_pdf: "Contact PDF பதிவிறக்கவும்", btn_top: "மேலே செல்ல ↑"
-      }
-    };
-
-    function highlightActiveNav() {
-      const page = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
-      document.querySelectorAll(".nav-link").forEach(el => {
-        const target = (el.getAttribute("data-nav") || "").toLowerCase();
-        if (target === page) {
-          el.classList.add("text-amber-400", "border-b", "border-amber-400", "pb-0.5");
-        } else {
-          el.classList.remove("text-amber-400", "border-b", "border-amber-400", "pb-0.5");
-        }
-      });
-      document.querySelectorAll(".mobile-nav-item").forEach(el => {
-        const target = (el.getAttribute("data-nav") || "").toLowerCase();
-        if (target === page) {
-          el.classList.add("text-amber-400", "font-semibold");
-          el.classList.remove("text-zinc-200");
-        } else {
-          el.classList.remove("text-amber-400", "font-semibold");
-          el.classList.add("text-zinc-200");
-        }
-      });
-    }
-
-    function initNavigationMenus() {
-      const mobileBtn = document.getElementById("mobileMenuBtn");
-      const mobileMenu = document.getElementById("mobileMenu");
-      if (mobileBtn && mobileMenu) mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
-
-      const serviceBtn = document.getElementById("serviceDropdownBtn");
-      const serviceMenu = document.getElementById("serviceDropdownMenu");
-      const serviceWrapper = document.getElementById("serviceDropdownWrapper");
-      const serviceChevron = document.getElementById("serviceDropdownChevron");
-
-      const closeDesktopDropdown = () => {
-        if (!serviceMenu || !serviceBtn) return;
-        serviceBtn.setAttribute("aria-expanded", "false");
-        serviceMenu.classList.add("invisible", "opacity-0", "translate-y-2");
-        serviceMenu.classList.remove("visible", "opacity-100", "translate-y-0");
-        if (serviceChevron) serviceChevron.classList.remove("rotate-180");
-      };
-
-      if (serviceBtn && serviceMenu) {
-        serviceBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const isOpen = serviceBtn.getAttribute("aria-expanded") === "true";
-          if (isOpen) closeDesktopDropdown();
-          else {
-            serviceBtn.setAttribute("aria-expanded", "true");
-            serviceMenu.classList.remove("invisible", "opacity-0", "translate-y-2");
-            serviceMenu.classList.add("visible", "opacity-100", "translate-y-0");
-            if (serviceChevron) serviceChevron.classList.add("rotate-180");
-          }
-        });
-        document.addEventListener("click", (e) => {
-          if (serviceWrapper && !serviceWrapper.contains(e.target)) closeDesktopDropdown();
-        });
-        document.querySelectorAll(".service-dropdown-item").forEach(item => item.addEventListener("click", closeDesktopDropdown));
-      }
-
-      const mobileServiceBtn = document.getElementById("mobileServiceBtn");
-      const mobileServiceSubmenu = document.getElementById("mobileServiceSubmenu");
-      const mobileServiceChevron = document.getElementById("mobileServiceChevron");
-      if (mobileServiceBtn && mobileServiceSubmenu) {
-        mobileServiceBtn.addEventListener("click", () => {
-          const expanded = mobileServiceBtn.getAttribute("aria-expanded") === "true";
-          mobileServiceBtn.setAttribute("aria-expanded", String(!expanded));
-          mobileServiceSubmenu.classList.toggle("hidden");
-          if (mobileServiceChevron) mobileServiceChevron.classList.toggle("rotate-180");
-        });
-      }
-      document.querySelectorAll(".mobile-nav-link").forEach(link => link.addEventListener("click", () => mobileMenu.classList.add("hidden")));
-    }
-
-    function applyLanguage(lang) {
-      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.innerHTML = dict[key];
-      });
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      highlightActiveNav();
-      initNavigationMenus();
-      document.getElementById("langSwitcher").addEventListener("change", (e) => applyLanguage(e.target.value));
-
-      const form = document.getElementById("contactForm");
-      const banner = document.getElementById("contactSuccessBanner");
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        banner.classList.remove("hidden");
-        form.reset();
-      });
-
-      document.getElementById("downloadPdfBtn").addEventListener("click", () => {
-        const element = document.getElementById("contactPageContent");
-        html2pdf().set({
-          margin: 0.2,
-          filename: "Media_4_Masscomm_Contact_2026.pdf",
-          image: { type: "jpeg", quality: 0.92 },
-          html2canvas: { scale: 1.5, useCORS: true, backgroundColor: "#070709" },
-          jsPDF: { unit: "in", format: "a4", orientation: "portrait" }
-        }).from(element).save();
-      });
-    });
-  </script>
+  <script src="js/script.js"></script>
 </body>
 
 </html>
-

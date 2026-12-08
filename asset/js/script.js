@@ -1,0 +1,1407 @@
+const M4M_CONFIG = {
+    googleScriptUrl: "https://script.google.com/macros/s/AKfycbxef_sQbjmAGjpUcZfWDtZ_knxOy3G8k6fC-tbHzhABOdEiERQqnYMPYPRx_tVKAEo8GA/exec",
+
+    clients: [
+        "GODREJ PROPERTIES", "EMAAR INDIA", "SOBHA REALTY", "BPTP",
+        "BRIGADE GROUP", "ELDECO", "ALPHACORP", "SILVERGLADES",
+        "SMART WORLD", "VREDESTEIN TYRES", "ROOTS DEVELOPERS", "KALPATARU"
+    ],
+
+    sixRowImages: [
+        [
+            "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=700&q=80"
+        ],
+        [
+            "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1561489396-888724a1543d?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80"
+        ],
+        [
+            "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=700&q=80"
+        ],
+        [
+            "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=80"
+        ],
+        [
+            "https://images.unsplash.com/photo-1551818255-e6e10975bc17?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1560439514-4e9645039924?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1591115765373-5207764f72e7?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=700&q=80"
+        ],
+        [
+            "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=700&q=80",
+            "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=700&q=80"
+        ]
+    ],
+
+    // Paste your official Instagram <blockquote>...</blockquote> embed codes below
+    workReels: [
+        {
+            embedCode: `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Anuj Vishwakarma (@mr_banarasi)</a></p></div></blockquote>`
+        },
+        {
+            embedCode: `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Anuj Vishwakarma (@mr_banarasi)</a></p></div></blockquote>`
+        },
+        {
+            embedCode: `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Anuj Vishwakarma (@mr_banarasi)</a></p></div></blockquote>`
+        },
+        {
+            embedCode: `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Anuj Vishwakarma (@mr_banarasi)</a></p></div></blockquote>`
+        },
+        {
+            embedCode: `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Anuj Vishwakarma (@mr_banarasi)</a></p></div></blockquote>`
+        },
+        {
+            embedCode: `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/Db3fig1S4X4/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Anuj Vishwakarma (@mr_banarasi)</a></p></div></blockquote>`
+        }
+    ],
+
+    renderVsActual: [
+        {
+            renderImg: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80",
+            actualImg: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+            renderImg: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+            actualImg: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+            renderImg: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
+            actualImg: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+            renderImg: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80",
+            actualImg: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80"
+        }
+    ],
+
+    remainingImages: [
+        "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1561489396-888724a1543d?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1551818255-e6e10975bc17?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=700&q=80"
+    ],
+
+    teamImages: {
+        director1: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+        director2: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80"
+    },
+
+    teamData: {
+        directors: [
+            {
+                name: "Mr. Sunil Negi",
+                initials: "SN",
+                roleKey: "role_dir_ops",
+                roleDefault: "Director – Operations",
+                expKey: "exp_dir_ops",
+                expDefault: "12+ Years in Event Production & Logistics",
+                bioKey: "bio_dir_ops",
+                bioDefault: "Spearheads pan-India production, structural fabrication, vendor ecosystems, and live event logistics—ensuring every complex stage, pavilion, and site installation is delivered safely and on schedule.",
+                photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
+            },
+            {
+                name: "Mr. Shubham Varshney",
+                initials: "SV",
+                roleKey: "role_dir_biz",
+                roleDefault: "Director – Business",
+                expKey: "exp_dir_biz",
+                expDefault: "7+ Years in Brand Strategy & Corporate Events",
+                bioKey: "bio_dir_biz",
+                bioDefault: "Drives enterprise client relationships, creative pitch strategy, and experiential campaign architecture—aligning brand vision with measurable on-ground engagement across India.",
+                photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80"
+            }
+        ],
+        heads: [
+            {
+                name: "Archana Bajpai",
+                initials: "AB",
+                roleKey: "role_chro",
+                roleDefault: "CHRO",
+                deptKey: "dept_tag_hr",
+                deptDefault: "Human Resources & Culture",
+                bioKey: "bio_chro",
+                bioDefault: "Leads organizational strategy, talent acquisition, leadership development, and workplace culture across M4M’s creative and operational teams.",
+                photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"
+            },
+            {
+                name: "Anuj Vishwakarma",
+                initials: "AV",
+                roleKey: "role_creative_head",
+                roleDefault: "Creative Head",
+                deptKey: "dept_tag_creative",
+                deptDefault: "3D Design & Brand Visuals",
+                bioKey: "bio_creative_head",
+                bioDefault: "Directs 3D event visualization, exhibition pavilion aesthetics, Anamorphic LED storytelling, and high-impact brand design standards.",
+                photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
+            },
+            {
+                name: "Sachin Saini",
+                initials: "SS",
+                roleKey: "role_finance_head",
+                roleDefault: "Finance Head",
+                deptKey: "dept_tag_finance",
+                deptDefault: "Finance & Commercial Strategy",
+                bioKey: "bio_finance_head",
+                bioDefault: "Oversees financial planning, commercial budgeting, vendor governance, and audit-ready fiscal operations for large-scale enterprise mandates.",
+                photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80"
+            },
+            {
+                name: "Sanjay Singh",
+                initials: "SS",
+                roleKey: "role_op_head",
+                roleDefault: "Operation Head",
+                deptKey: "dept_tag_ops",
+                deptDefault: "Pan-India Execution",
+                bioKey: "bio_op_head",
+                bioDefault: "Commands end-to-end production workflows, multi-city site rollouts, quality benchmarks, and on-ground team deployment across India.",
+                photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80"
+            }
+        ],
+        operations: [
+            {
+                name: "Abhishek Singh Rawat",
+                initials: "AR",
+                roleKey: "role_sr_op_mgr",
+                roleDefault: "Sr. Operation Manager",
+                deptKey: "dept_tag_ops_lead",
+                deptDefault: "Senior Operations Lead",
+                bioKey: "bio_sr_op_mgr",
+                bioDefault: "Manages flagship corporate events, Grand Allotment Days, and complex multi-vendor exhibition setups with tight timeline discipline.",
+                photo: "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=400&q=80"
+            },
+            {
+                name: "Shikha Sharma",
+                initials: "SS",
+                roleKey: "role_op_mgr",
+                roleDefault: "Operation Manager",
+                deptKey: "dept_tag_ops_exec",
+                deptDefault: "Events & Client Coordination",
+                bioKey: "bio_op_mgr_1",
+                bioDefault: "Coordinates live show logistics, client deliverables, RWA activation schedules, and hospitality execution on the ground.",
+                photo: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80"
+            },
+            {
+                name: "Harsh Singh",
+                initials: "HS",
+                roleKey: "role_op_mgr",
+                roleDefault: "Operation Manager",
+                deptKey: "dept_tag_ops_site",
+                deptDefault: "Site Branding & Fabrication",
+                bioKey: "bio_op_mgr_2",
+                bioDefault: "Supervises on-site branding installations, architectural LED signage, outdoor totems, and production quality checks.",
+                photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80"
+            }
+        ]
+    },
+
+    testimonials: [
+        {
+            name: "Rajesh Malhotra",
+            designation: "VP – Marketing",
+            company: "Godrej Properties",
+            photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80",
+            quote: "Media 4 Masscomm executed our Grand Allotment Day and Channel Partner Meet with zero flaws. Their 3D visualization matched the final stage 100%."
+        },
+        {
+            name: "Ananya Deshmukh",
+            designation: "Head – Brand Experience",
+            company: "Sobha Realty",
+            photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80",
+            quote: "From perimeter site branding to backlit architectural signage across Gurugram and Bengaluru, their fabrication finish and speed are unmatched."
+        },
+        {
+            name: "Vikramaditya Nair",
+            designation: "National Events Manager",
+            company: "Vredestein Tyres",
+            photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80",
+            quote: "Their Anamorphic LED installation and exhibition booth drew the highest footfall at our national launch showcase."
+        },
+        {
+            name: "Priya Kapoor",
+            designation: "Associate Director – Marcom",
+            company: "Emaar India",
+            photo: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80",
+            quote: "Every luxury launch setup felt bespoke and disciplined. M4M’s production team handled tight hotel timelines effortlessly."
+        },
+        {
+            name: "Sandeep Kulkarni",
+            designation: "GM – Regional Marketing",
+            company: "Brigade Group",
+            photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80",
+            quote: "Their multi-city coordination for our South and NCR roadshows gave us consistent branding standards at every venue."
+        },
+        {
+            name: "Meera Krishnan",
+            designation: "Lead – Experiential & BTL",
+            company: "BPTP",
+            photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
+            quote: "Our residential RWA carnivals and site activations achieved record family engagement and qualified walk-ins."
+        },
+        {
+            name: "Arjun Khanna",
+            designation: "DGM – Brand & OOH",
+            company: "Smart World Developers",
+            photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+            quote: "From highway unipoles to glowing monolith totems, Media 4 Masscomm elevated our Golf Course Extension Road visibility."
+        },
+        {
+            name: "Neha Verma",
+            designation: "Senior Manager – Corporate Events",
+            company: "Eldeco Group",
+            photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+            quote: "Transparent budgeting, punctual rigging, and zero last-minute surprises—truly a dependable turnkey agency."
+        },
+        {
+            name: "Karanveer Bedi",
+            designation: "Head – Channel Relations",
+            company: "Alphacorp",
+            photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+            quote: "Our annual Channel Partner Gala looked extraordinary. Audio clarity, stage lighting, and hospitality were top-tier."
+        },
+        {
+            name: "Ritu Chauhan",
+            designation: "Brand Lead",
+            company: "Silverglades",
+            photo: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=200&q=80",
+            quote: "Their sales gallery branding and backlit 3D signage brought refined luxury to our flagship project experience center."
+        },
+        {
+            name: "Siddharth Mehta",
+            designation: "Marketing Head – North",
+            company: "Kalpataru Limited",
+            photo: "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=200&q=80",
+            quote: "Precision carpentry and crisp UV print quality made our exhibition pavilion stand out across the entire expo floor."
+        },
+        {
+            name: "Devansh Aggarwal",
+            designation: "Director – Growth & Brand",
+            company: "Roots Developers",
+            photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
+            quote: "Media 4 Masscomm handles site branding, outdoor hoardings, and launch events under one roof with unmatched ownership."
+        }
+    ]
+};
+
+const TRANSLATIONS = {
+    en: {
+        nav_home: "Home", nav_about: "About", nav_service: "Service", nav_work: "Our Work",
+        nav_team: "Team", nav_contact: "Contact Us", nav_career: "Career",
+        srv_menu_event: "Event", srv_menu_exhibition: "Exhibition", srv_menu_site: "Site Branding",
+        srv_menu_outdoor: "Out Door Branding", srv_menu_rwa: "RWA Activities",
+        btn_pdf: "Download Page PDF", btn_top: "Back to Top ↑",
+
+        hero_tag: "Events • Exhibitions • Site Branding",
+        hero_title: 'Welcome to <span class="gold-gradient-text">Media 4 Masscomm</span>',
+        hero_sub: "Empowering brands across India with unforgettable corporate events, bespoke exhibitions, RWA activations, and architectural site branding.",
+        hero_cta_work: "Explore Our Work", hero_cta_contact: "Get In Touch",
+        clients_heading: "Our Esteemed Clients",
+        about_heading: "Experience & Work Done",
+        about_text: "Media 4 Masscomm Pvt. Ltd. is a full-service experiential marketing, event production, exhibition fabrication, and site branding agency delivering end-to-end execution across India.",
+        stat_exp: "Years Experience", stat_projects: "Work Done", stat_clients: "Enterprise Brands", stat_cities: "Cities Across India",
+        services_heading: "Our Core Services",
+        srv_1: "Event", srv_1_desc: "Corporate launches, channel partner meets, award galas, sound & stage lighting.",
+        srv_2: "Exhibition", srv_2_desc: "Custom 3D pavilions, expo stalls, and anamorphic LED installations.",
+        srv_3: "RWA Activities", srv_3_desc: "Residential society carnivals, marathons, sports tournaments & live engagement.",
+        srv_4: "Site Branding", srv_4_desc: "Architectural facades, backlit LED signage, directional totems & experience centers.",
+        srv_5: "Out Door Branding", srv_5_desc: "High-impact OOH hoardings, unipoles, transit media, and city-wide perimeter displays.",
+        marquee_gallery_heading: "Work Showcase Stream",
+        reels_heading: "Live Work & Instagram Reels",
+        reels_sub: "Watch our live on-ground event executions directly below",
+        render_actual_heading: "3D Render vs Actual Work",
+        label_3d: "3D Render", label_actual: "Actual Work",
+        full_gallery_heading: "Complete Image Gallery",
+        team_heading: "Leadership Team",
+        testimonial_heading: "Client Testimonials",
+        contact_heading: "Contact Us", career_heading: "Career at M4M",
+        btn_send: "Send Inquiry", btn_apply: "Apply Now",
+
+        breadcrumb_about: "About Us",
+        about_hero_tag: "Who We Are • Media 4 Masscomm Pvt. Ltd.",
+        about_hero_title: 'Turning Bold Concepts Into <span class="gold-gradient-text">Iconic Brand Experiences</span>',
+        about_hero_sub: "Headquartered in Gurugram, Media 4 Masscomm Pvt. Ltd. is a turnkey experiential marketing, corporate event production, exhibition fabrication, RWA activation, and architectural site branding agency trusted across India.",
+        cta_story: "Discover Our Journey", cta_partner: "Partner With Us",
+        story_kicker: "Our Story & Heritage",
+        story_heading: "Precision Fabrication Meets Experiential Storytelling",
+        story_p1: "Built on over 12 years of hands-on industry mastery, Media 4 Masscomm Pvt. Ltd. bridges the gap between high-concept creative visualization and flawless on-ground execution. Whether orchestrating high-stakes real estate Allotment Days, engineering custom 3D exhibition pavilions, or illuminating towering corporate facades, we bring discipline, speed, and luxury craftsmanship to every square foot.",
+        story_p2: "Our multidisciplinary team of 3D visualizers, structural fabricators, AV specialists, and client servicing strategists operates as a single cohesive unit—ensuring every 3D render we present translates into an exact, high-impact physical reality on event day.",
+        highlight_1_title: "100% Render Fidelity", highlight_1_desc: "Seamless alignment from 3D stage concepts to live setups.",
+        highlight_2_title: "Turnkey Pan-India", highlight_2_desc: "End-to-end logistics & fabrication across 25+ Indian cities.",
+        impact_heading: "Our Footprint in Numbers",
+        impact_sub: "Measured by scale, client trust, and consistent delivery across corporate India.",
+        purpose_kicker: "Guiding Principles", purpose_heading: "Vision, Mission & Craftsmanship",
+        vision_title: "Our Vision", vision_desc: "To be India’s most trusted experiential partner—redefining how brands connect with audiences through architectural site branding, immersive events, and next-generation Anamorphic LED storytelling.",
+        mission_title: "Our Mission", mission_desc: "To deliver zero-compromise production quality, rapid turnaround, and cost-efficient turnkey execution backed by in-house 3D design, rigorous quality checks, and passionate on-site teams.",
+        promise_title: "Our Promise", promise_desc: "What you approve in 3D is what stands on the ground. Every pavilion, gala stage, RWA carnival, and illuminated totem is engineered for visual prestige and structural reliability.",
+        cap_kicker: "Core Capabilities", cap_heading: "Four Pillars of Excellence", cap_link: "Explore Live Work Showcase →",
+        process_kicker: "How We Deliver", process_heading: "Concept to Ground Execution",
+        step_1_title: "Brief & Ideation", step_1_desc: "Site recce, brand objective alignment, spatial planning, and experiential strategy tailored to your audience.",
+        step_2_title: "3D Visualization", step_2_desc: "Photorealistic 3D renders, lighting simulations, Anamorphic content mapping, and engineering blueprints.",
+        step_3_title: "Fabrication & Print", step_3_desc: "Precision carpentry, metal trussing, acrylic & LED fabrication, and high-resolution UV branding finishes.",
+        step_4_title: "Live Orchestration", step_4_desc: "On-time rigging, AV & lighting show-calling, hospitality management, and post-event handover.",
+        why_kicker: "The M4M Advantage", why_heading: "Why Leading Brands Trust Us",
+        why_1_t: "Real Estate & Enterprise Specialists", why_1_d: "Deep domain experience executing Grand Allotment Days, Channel Partner Meets, and experience-center branding for India’s top developers.",
+        why_2_t: "Anamorphic & Digital Innovation", why_2_d: "Showstopping 3D Anamorphic LED walls and immersive visual domes engineered to command maximum social and physical footfall.",
+        why_3_t: "Rapid Multi-City Deployment", why_3_d: "Synchronized execution capabilities across Gurugram, Delhi NCR, Bengaluru, Mumbai, Pune, Lucknow, and 25+ key markets.",
+        why_4_t: "Single-Window Accountability", why_4_d: "One dedicated project lead from initial 3D concept through electrical safety, structural stability, and live show management.",
+        why_5_t: "Architectural Finish Standards", why_5_d: "Weather-resistant outdoor totems, seamless backlit signage, and premium-grade materials built for long-term site presence.",
+        why_6_t: "650+ Proven Deliveries", why_6_d: "Over a decade of zero-miss deadlines, transparent budgeting, and repeat partnerships with 45+ enterprise organizations.",
+        team_kicker: "Board of Directors",
+        dir1_role: "Director – Operations", dir1_exp: "12+ Years in Event Production & Logistics",
+        dir1_bio: "Spearheads pan-India production, structural fabrication, vendor ecosystems, and live event logistics—ensuring every complex stage, pavilion, and site installation is delivered safely and on schedule.",
+        dir2_role: "Director – Business", dir2_exp: "7+ Years in Brand Strategy & Corporate Events",
+        dir2_bio: "Drives enterprise client relationships, creative pitch strategy, and experiential campaign architecture—aligning brand vision with measurable on-ground engagement across India.",
+        clients_kicker: "Trusted Partnerships",
+        cta_kicker: "Let’s Build Together", cta_heading: "Ready to Elevate Your Next Brand Experience?",
+        cta_desc: "Visit us at 101, 1st Floor, Vipul Business Park, Central Park II Road, Vipul World, Sector 48, Gurugram, Haryana, or reach out to discuss your upcoming event, exhibition, RWA activation, or site branding mandate.",
+        cta_btn_contact: "Start a Project", cta_btn_work: "View Our Work", cta_btn_career: "Join Our Team",
+
+        breadcrumb_service: "Services",
+        srv_hero_tag: "End-to-End Turnkey Solutions • Pan-India",
+        srv_hero_title: 'Five Pillars of <span class="gold-gradient-text">Experiential Mastery</span>',
+        srv_hero_sub: "From bespoke 3D exhibition pavilions and grand corporate events to architectural site branding, outdoor OOH displays, and community RWA activations—we deliver 100% concept-to-ground execution.",
+        srv_1_long: "We orchestrate high-stakes corporate launches, Grand Allotment Days for premier real estate developers, Channel Partner Meets, and black-tie award galas with zero-error live production.",
+        srv_2_long: "Architectural 3D exhibition pavilions, custom multi-tier trade show stalls, and showstopping Anamorphic LED installations engineered to command maximum visitor footfall.",
+        srv_4_long: "Elevate real estate project sites, sales lounges, and corporate campuses with weather-proof architectural facades, backlit acrylic LED signage, directional totems, and luxury experience-center interiors.",
+        srv_5_long: "Dominate arterial highways and urban corridors with large-format OOH hoardings, unipoles, gantry displays, perimeter site walls, and high-visibility transit media across 25+ cities.",
+        srv_3_long: "Connect directly with premium residential communities through vibrant society carnivals, festive melas, morning wellness marathons, sports tournaments, and hyper-local product demos.",
+        btn_quote: "Request Quote", btn_see_work: "View Projects",
+        srv_cta_kicker: "Pan-India Execution", srv_cta_title: "Need a Custom Turnkey Proposal?",
+        srv_cta_sub: "Share your event date, exhibition booth size, or site branding locations and our Gurugram team will prepare a tailored 3D concept and commercial plan.",
+        btn_contact_now: "Get a Custom Proposal",
+
+        breadcrumb_work: "Our Work",
+        work_hero_tag: "650+ Executed Mandates • Pan-India Portfolio",
+        work_hero_title: 'Showcasing <span class="gold-gradient-text">Live Executions & Craft</span>',
+        work_hero_sub: "Explore our continuous on-ground reels, 3D Render vs Actual Work comparisons, and multi-city portfolio across luxury real estate, automotive, and enterprise sectors.",
+
+        breadcrumb_team: "Our Team",
+        team_hero_tag: "Leadership & Core Specialists • M4M",
+        team_hero_title: 'The People Powering <span class="gold-gradient-text">Every Execution</span>',
+        team_hero_sub: "From strategic vision and 3D creative direction to finance governance, talent leadership, and relentless on-ground operations—meet the professionals driving Media 4 Masscomm Pvt. Ltd. across India.",
+        filter_all: "All Members (9)", filter_directors: "Board of Directors", filter_heads: "Department Heads", filter_ops: "Operations Managers",
+        dir_kicker: "Founding Leadership", dir_heading: "Board of Directors",
+        heads_kicker: "Functional Pillars", heads_heading: "Executive & Department Heads",
+        heads_sub: "Leading people strategy, creative excellence, financial discipline, and pan-India operational scale.",
+        ops_kicker: "On-Ground Command", ops_heading: "Operations Management Team",
+        ops_sub: "Executing stages, exhibition pavilions, RWA activations, and site branding installations with zero-delay precision.",
+        dept_kicker: "Cross-Functional Synergy", dept_heading: "How Our Teams Work Together",
+        dept_1_t: "People & Culture", dept_1_d: "Building high-performance teams, fostering leadership accountability, and supporting pan-India talent growth.",
+        dept_2_t: "Creative & 3D Studio", dept_2_d: "Concept ideation, photorealistic 3D pavilion rendering, Anamorphic LED visuals, and experiential spatial design.",
+        dept_3_t: "Finance & Governance", dept_3_d: "Transparent project budgeting, vendor compliance, procurement efficiency, and seamless enterprise billing.",
+        dept_4_t: "Pan-India Operations", dept_4_d: "End-to-end rigging, fabrication supervision, site branding rollouts, and live show-calling across 25+ cities.",
+        role_dir_ops: "Director – Operations", exp_dir_ops: "12+ Years in Event Production & Logistics",
+        bio_dir_ops: "Spearheads pan-India production, structural fabrication, vendor ecosystems, and live event logistics—ensuring every complex stage, pavilion, and site installation is delivered safely and on schedule.",
+        role_dir_biz: "Director – Business", exp_dir_biz: "7+ Years in Brand Strategy & Corporate Events",
+        bio_dir_biz: "Drives enterprise client relationships, creative pitch strategy, and experiential campaign architecture—aligning brand vision with measurable on-ground engagement across India.",
+        role_chro: "CHRO", dept_tag_hr: "Human Resources & Culture",
+        bio_chro: "Leads organizational strategy, talent acquisition, leadership development, and workplace culture across M4M’s creative and operational teams.",
+        role_creative_head: "Creative Head", dept_tag_creative: "3D Design & Brand Visuals",
+        bio_creative_head: "Directs 3D event visualization, exhibition pavilion aesthetics, Anamorphic LED storytelling, and high-impact brand design standards.",
+        role_finance_head: "Finance Head", dept_tag_finance: "Finance & Commercial Strategy",
+        bio_finance_head: "Oversees financial planning, commercial budgeting, vendor governance, and audit-ready fiscal operations for large-scale enterprise mandates.",
+        role_op_head: "Operation Head", dept_tag_ops: "Pan-India Execution",
+        bio_op_head: "Commands end-to-end production workflows, multi-city site rollouts, quality benchmarks, and on-ground team deployment across India.",
+        role_sr_op_mgr: "Sr. Operation Manager", dept_tag_ops_lead: "Senior Operations Lead",
+        bio_sr_op_mgr: "Manages flagship corporate events, Grand Allotment Days, and complex multi-vendor exhibition setups with tight timeline discipline.",
+        role_op_mgr: "Operation Manager", dept_tag_ops_exec: "Events & Client Coordination",
+        bio_op_mgr_1: "Coordinates live show logistics, client deliverables, RWA activation schedules, and hospitality execution on the ground.",
+        dept_tag_ops_site: "Site Branding & Fabrication",
+        bio_op_mgr_2: "Supervises on-site branding installations, architectural LED signage, outdoor totems, and production quality checks.",
+
+        breadcrumb_contact: "Contact Us",
+        contact_hero_tag: "Let’s Collaborate • Gurugram HQ & Pan-India",
+        contact_hero_title: 'Start Your Next <span class="gold-gradient-text">Brand Mandate</span>',
+        contact_hero_sub: "Reach out to Media 4 Masscomm Pvt. Ltd. for custom 3D concepts, event production budgets, exhibition stalls, RWA activations, and site or outdoor branding across India.",
+        hq_label: "Corporate Headquarters", hours_title: "Working Hours", coverage_title: "Operational Footprint",
+        contact_form_sub: "Fill in your requirement below and our business team will connect with you shortly.",
+        map_heading: "Visit Our Gurugram Office",
+
+        breadcrumb_career: "Career",
+        career_hero_tag: "Build Your Future • Gurugram HQ",
+        career_hero_title: 'Create Iconic Experiences <span class="gold-gradient-text">With Team M4M</span>',
+        career_hero_sub: "Join our fast-growing creative studio, 3D visualization unit, operations command, and client servicing team delivering landmark events and branding across 25+ Indian cities.",
+        btn_apply_scroll: "Apply Now", openings_kicker: "Current Openings", openings_heading: "Open Positions at M4M",
+        career_form_sub: "Submit your details and portfolio link. Our HR team will review your profile and reach out."
+    },
+    hi: {
+        nav_home: "होम", nav_about: "हमारे बारे में", nav_service: "सेवाएं", nav_work: "हमारा काम",
+        nav_team: "टीम", nav_contact: "संपर्क करें", nav_career: "करियर",
+        srv_menu_event: "इवेंट", srv_menu_exhibition: "एग्जीबिशन", srv_menu_site: "साइट ब्रांडिंग",
+        srv_menu_outdoor: "आउटडोर ब्रांडिंग", srv_menu_rwa: "RWA एक्टिविटीज़",
+        btn_pdf: "पेज PDF डाउनलोड करें", btn_top: "ऊपर जाएं ↑",
+
+        hero_tag: "इवेंट्स • एग्जीबिशन • साइट ब्रांडिंग",
+        hero_title: '<span class="gold-gradient-text">मीडिया 4 मासकॉम</span> में आपका स्वागत है',
+        hero_sub: "पूरे भारत में कॉर्पोरेट इवेंट्स, भव्य एग्जीबिशन, आरडब्ल्यूए एक्टिविटी और प्रीमियम साइट ब्रांडिंग के साथ आपके ब्रांड को नई ऊंचाई देते हैं।",
+        hero_cta_work: "हमारा काम देखें", hero_cta_contact: "संपर्क करें",
+        clients_heading: "हमारे सम्मानित क्लाइंट्स",
+        about_heading: "अनुभव और किया गया कार्य",
+        about_text: "मीडिया 4 मासकॉम प्रा. लि. एक संपूर्ण इवेंट प्रोडक्शन, एग्जीबिशन फैब्रिकेशन और साइट ब्रांडिंग एजेंसी है जो पूरे भारत में सेवाएं प्रदान करती है।",
+        stat_exp: "वर्षों का अनुभव", stat_projects: "पूर्ण प्रोजेक्ट्स", stat_clients: "प्रमुख ब्रांड्स", stat_cities: "शहरों में उपस्थिति",
+        services_heading: "हमारी प्रमुख सेवाएं",
+        srv_1: "इवेंट", srv_1_desc: "कॉर्पोरेट लॉन्च, चैनल पार्टनर मीट, अवार्ड शो, साउंड और स्टेज लाइटिंग।",
+        srv_2: "एग्जीबिशन", srv_2_desc: "कस्टम 3D पवेलियन, एक्सपो स्टॉल और एनामॉर्फिक LED इंस्टॉलेशन।",
+        srv_3: "RWA एक्टिविटीज़", srv_3_desc: "रेजिडेंशियल सोसाइटी कार्निवल, मैराथन और लाइव एंगेजमेंट।",
+        srv_4: "साइट ब्रांडिंग", srv_4_desc: "आर्किटेक्चरल फसाड, बैकलिट LED साइनेज, टोटेम और एक्सपीरियंस सेंटर।",
+        srv_5: "आउटडोर ब्रांडिंग", srv_5_desc: "हाई-इम्पैक्ट OOH होर्डिंग्स, यूनिपोल, ट्रांजिट मीडिया और सिटी-वाइड डिस्प्ले।",
+        marquee_gallery_heading: "वर्क गैलरी",
+        reels_heading: "लाइव वर्क और इंस्टाग्राम रील्स",
+        reels_sub: "हमारे लाइव ऑन-ग्राउंड इवेंट्स की झलक नीचे देखें",
+        render_actual_heading: "3D रेंडर बनाम वास्तविक कार्य",
+        label_3d: "3D रेंडर", label_actual: "वास्तविक कार्य",
+        full_gallery_heading: "संपूर्ण इमेज गैलरी",
+        team_heading: "नेतृत्व टीम",
+        testimonial_heading: "क्लाइंट अनुभव",
+        contact_heading: "संपर्क करें", career_heading: "करियर",
+        btn_send: "संदेश भेजें", btn_apply: "आवेदन करें",
+
+        breadcrumb_about: "हमारे बारे में",
+        about_hero_tag: "हम कौन हैं • मीडिया 4 मासकॉम प्रा. लि.",
+        about_hero_title: 'अभिनव विचारों को <span class="gold-gradient-text">यादगार ब्रांड अनुभव</span> में बदलना',
+        about_hero_sub: "गुरुग्राम में स्थित मीडिया 4 मासकॉम प्रा. लि. कॉर्पोरेट इवेंट्स, एग्जीबिशन फैब्रिकेशन, आरडब्ल्यूए एक्टिवेशन और आर्किटेक्चरल साइट ब्रांडिंग में भारत की अग्रणी टर्नकी एजेंसी है।",
+        cta_story: "हमारी यात्रा जानें", cta_partner: "हमारे साथ जुड़ें",
+        story_kicker: "हमारी कहानी और विरासत", story_heading: "सटीक फैब्रिकेशन और रचनात्मक स्टोरीटेलिंग का संगम",
+        story_p1: "12+ वर्षों के अनुभव के साथ, मीडिया 4 मासकॉम प्रा. लि. क्रिएटिव 3D विज़ुअलाइज़ेशन और ज़मीनी स्तर पर बेदाग़ क्रियान्वयन के बीच की दूरी को पाटती है।",
+        story_p2: "हमारी 3D डिज़ाइनर्स, फैब्रिकेशन विशेषज्ञों, AV इंजीनियर्स और क्लाइंट सर्विसिंग टीम की एकजुट कार्यप्रणाली यह सुनिश्चित करती है कि आपका स्वीकृत 3D रेंडर 100% वास्तविकता में बदले।",
+        highlight_1_title: "100% रेंडर सटीकता", highlight_1_desc: "3D स्टेज कॉन्सेप्ट से लाइव सेटअप तक पूर्ण तालमेल।",
+        highlight_2_title: "संपूर्ण भारत में सेवा", highlight_2_desc: "25+ भारतीय शहरों में एंड-टू-एंड लॉजिस्टिक्स और फैब्रिकेशन।",
+        impact_heading: "आंकड़ों में हमारी पहचान", impact_sub: "बड़े पैमाने पर कार्य, क्लाइंट का भरोसा और लगातार उत्कृष्ट डिलीवरी।",
+        purpose_kicker: "मार्गदर्शक सिद्धांत", purpose_heading: "दृष्टिकोण, मिशन और कार्यशैली",
+        vision_title: "हमारा विज़न", vision_desc: "आर्किटेक्चरल साइट ब्रांडिंग, भव्य इवेंट्स और आधुनिक एनामॉर्फिक LED स्टोरीटेलिंग के ज़रिए भारत का सबसे भरोसेमंद एक्सपीरिएंशल पार्टनर बनना।",
+        mission_title: "हमारा मिशन", mission_desc: "इन-हाउस 3D डिज़ाइन, सख्त गुणवत्ता जांच और समर्पित ऑन-साइट टीमों के साथ समय पर टर्नकी समाधान प्रदान करना।",
+        promise_title: "हमारा वादा", promise_desc: "आप जो 3D डिज़ाइन में देखते हैं, वही ज़मीन पर खड़ा होता है—हर पवेलियन और स्टेज उच्चतम फिनिश के साथ बनता है।",
+        cap_kicker: "मुख्य क्षमताएं", cap_heading: "उत्कृष्टता के चार स्तंभ", cap_link: "हमारा काम देखें →",
+        process_kicker: "कार्य प्रक्रिया", process_heading: "कॉन्सेप्ट से ग्राउंड एग्जीक्यूशन तक",
+        step_1_title: "ब्रीफ और आइडिएशन", step_1_desc: "साइट सर्वे, ब्रांड लक्ष्य और दर्शकों के अनुरूप अनुभव की रणनीति।",
+        step_2_title: "3D विज़ुअलाइज़ेशन", step_2_desc: "रियलिस्टिक 3D रेंडर, लाइटिंग सिमुलेशन और एनामॉर्फिक कंटेंट मैपिंग।",
+        step_3_title: "फैब्रिकेशन और प्रिंट", step_3_desc: "सटीक कारपेंट्री, मेटल ट्रसिंग, एक्रेलिक-LED निर्माण और हाई-रेज़ोल्यूशन ब्रांडिंग।",
+        step_4_title: "लाइव संचालन", step_4_desc: "समय पर रिगिंग, AV और लाइटिंग शो मैनेजमेंट एवं सुरक्षित हैंडओवर।",
+        why_kicker: "M4M की विशेषता", why_heading: "प्रमुख ब्रांड्स हम पर भरोसा क्यों करते हैं",
+        why_1_t: "रियल एस्टेट और कॉर्पोरेट विशेषज्ञ", why_1_d: "भारत के प्रमुख डेवलपर्स के लिए ग्रैंड अलॉटमेंट डे और चैनल पार्टनर मीट्स का व्यापक अनुभव।",
+        why_2_t: "एनामॉर्फिक और डिजिटल नवाचार", why_2_d: "दर्शकों का ध्यान खींचने वाली 3D एनामॉर्फिक LED स्क्रीन और इमर्सिव सेटअप।",
+        why_3_t: "तेज़ मल्टी-सिटी डिप्लॉयमेंट", why_3_d: "गुरुग्राम, दिल्ली NCR, बेंगलुरु, मुंबई, पुणे और 25+ शहरों में समकालिक कार्य।",
+        why_4_t: "सिंगल-विंडो जिम्मेदारी", why_4_d: "3D डिज़ाइन से लेकर सुरक्षा मानकों और लाइव शो तक एक समर्पित प्रोजेक्ट लीड।",
+        why_5_t: "आर्किटेक्चरल फिनिश मानक", why_5_d: "मौसम-प्रतिरोधी आउटडोर टोटेम और प्रीमियम बैकलिट साइनेज।",
+        why_6_t: "650+ सफल प्रोजेक्ट्स", why_6_d: "एक दशक से अधिक की समयबद्ध डिलीवरी और 45+ एंटरप्राइज़ ब्रांड्स का विश्वास।",
+        team_kicker: "निदेशक मंडल",
+        dir1_role: "निदेशक – ऑपरेशंस", dir1_exp: "इवेंट प्रोडक्शन और लॉजिस्टिक्स में 12+ वर्ष",
+        dir1_bio: "पैन-इंडिया प्रोडक्शन, स्ट्रक्चरल फैब्रिकेशन और लाइव इवेंट लॉजिस्टिक्स का नेतृत्व करते हैं।",
+        dir2_role: "निदेशक – बिज़नेस", dir2_exp: "ब्रांड स्ट्रैटेजी और कॉर्पोरेट इवेंट्स में 7+ वर्ष",
+        dir2_bio: "एंटरप्राइज़ क्लाइंट पार्टनरशिप, क्रिएटिव पिच स्ट्रैटेजी और ब्रांड ग्रोथ का संचालन करते हैं।",
+        clients_kicker: "विश्वसनीय साझेदारी",
+        cta_kicker: "आइए साथ मिलकर निर्माण करें", cta_heading: "अपने अगले ब्रांड अनुभव को भव्य बनाने के लिए तैयार हैं?",
+        cta_desc: "101, पहली मंजिल, विपुल बिज़नेस पार्क, सेक्टर 48, गुरुग्राम में मिलें या अपने आगामी प्रोजेक्ट के लिए संपर्क करें।",
+        cta_btn_contact: "प्रोजेक्ट शुरू करें", cta_btn_work: "हमारा काम देखें", cta_btn_career: "टीम से जुड़ें",
+
+        breadcrumb_service: "सेवाएं",
+        srv_hero_tag: "संपूर्ण टर्नकी समाधान • पैन-इंडिया",
+        srv_hero_title: 'ब्रांड अनुभव के <span class="gold-gradient-text">पांच प्रमुख स्तंभ</span>',
+        srv_hero_sub: "कस्टम 3D एग्जीबिशन पवेलियन और कॉर्पोरेट इवेंट्स से लेकर आर्किटेक्चरल साइट ब्रांडिंग, आउटडोर OOH डिस्प्ले और RWA एक्टिवेशन तक।",
+        srv_1_long: "हम कॉर्पोरेट लॉन्च, ग्रैंड अलॉटमेंट डे, चैनल पार्टनर मीट और अवार्ड शो का बेदाग़ लाइव प्रोडक्शन करते हैं।",
+        srv_2_long: "अधिकतम विज़िटर फुटफॉल के लिए कस्टम 3D पवेलियन, एक्सपो स्टॉल और भव्य एनामॉर्फिक LED इंस्टॉलेशन।",
+        srv_4_long: "आर्किटेक्चरल फसाड, बैकलिट एक्रेलिक LED साइनेज, टोटेम और लग्ज़री एक्सपीरियंस सेंटर ब्रांडिंग।",
+        srv_5_long: "25+ शहरों में हाई-इम्पैक्ट OOH होर्डिंग्स, यूनिपोल, पेरीमीटर वॉल और ट्रांजिट मीडिया।",
+        srv_3_long: "रेजिडेंशियल सोसाइटी कार्निवल, फेस्टिव मेले, मैराथन और स्पोर्ट्स टूर्नामेंट के ज़रिए सीधा जुड़ाव।",
+        btn_quote: "कोटेशन मांगें", btn_see_work: "प्रोजेक्ट्स देखें",
+        srv_cta_kicker: "पैन-इंडिया सेवा", srv_cta_title: "क्या आपको कस्टम टर्नकी प्रस्ताव चाहिए?",
+        srv_cta_sub: "अपने इवेंट की तारीख, बूथ साइज या साइट लोकेशन साझा करें—हमारी गुरुग्राम टीम 3D कॉन्सेप्ट और बजट प्लान तैयार करेगी।",
+        btn_contact_now: "प्रस्ताव प्राप्त करें",
+
+        breadcrumb_work: "हमारा काम",
+        work_hero_tag: "650+ सफल प्रोजेक्ट्स • पैन-इंडिया पोर्टफोलियो",
+        work_hero_title: 'लाइव इवेंट्स और <span class="gold-gradient-text">शानदार निर्माण की झलक</span>',
+        work_hero_sub: "हमारी लगातार चलने वाली रील्स, 3D रेंडर बनाम वास्तविक कार्य और संपूर्ण प्रोजेक्ट गैलरी देखें।",
+
+        breadcrumb_team: "हमारी टीम",
+        team_hero_tag: "नेतृत्व और मुख्य विशेषज्ञ • M4M",
+        team_hero_title: 'हर भव्य आयोजन के पीछे <span class="gold-gradient-text">हमारी सशक्त टीम</span>',
+        team_hero_sub: "रणनीतिक विज़न और 3D क्रिएटिव डिज़ाइन से लेकर वित्त प्रबंधन, मानव संसाधन और ऑन-ग्राउंड संचालन तक—हमारी कोर टीम से मिलें।",
+        filter_all: "सभी सदस्य (9)", filter_directors: "निदेशक मंडल", filter_heads: "विभाग प्रमुख", filter_ops: "ऑपरेशंस मैनेजर",
+        dir_kicker: "संस्थापक नेतृत्व", dir_heading: "निदेशक मंडल",
+        heads_kicker: "प्रमुख स्तंभ", heads_heading: "एग्जीक्यूटिव और विभाग प्रमुख",
+        heads_sub: "पीपल स्ट्रैटेजी, क्रिएटिव उत्कृष्टता, वित्तीय अनुशासन और पैन-इंडिया ऑपरेशंस का नेतृत्व।",
+        ops_kicker: "ऑन-ग्राउंड कमान", ops_heading: "ऑपरेशंस मैनेजमेंट टीम",
+        ops_sub: "स्टेज, एग्जीबिशन पवेलियन, RWA एक्टिवेशन और साइट ब्रांडिंग का समयबद्ध क्रियान्वयन।",
+        dept_kicker: "विभागीय तालमेल", dept_heading: "हमारी टीमें कैसे कार्य करती हैं",
+        dept_1_t: "मानव संसाधन और संस्कृति", dept_1_d: "सशक्त टीमों का निर्माण, नेतृत्व विकास और पैन-इंडिया टैलेंट को बढ़ावा देना।",
+        dept_2_t: "क्रिएटिव और 3D स्टूडियो", dept_2_d: "कॉन्सेप्ट आइडिएशन, 3D पवेलियन रेंडरिंग, एनामॉर्फिक LED और विज़ुअल डिज़ाइन।",
+        dept_3_t: "वित्त और अनुपालन", dept_3_d: "पारदर्शी बजट प्रबंधन, वेंडर गवर्नेंस और सुगम वित्तीय संचालन।",
+        dept_4_t: "पैन-इंडिया ऑपरेशंस", dept_4_d: "25+ शहरों में रिगिंग, फैब्रिकेशन, साइट ब्रांडिंग और लाइव शो मैनेजमेंट।",
+        role_dir_ops: "निदेशक – ऑपरेशंस", exp_dir_ops: "इवेंट प्रोडक्शन और लॉजिस्टिक्स में 12+ वर्ष",
+        bio_dir_ops: "पैन-इंडिया प्रोडक्शन, स्ट्रक्चरल फैब्रिकेशन और लाइव इवेंट लॉजिस्टिक्स का नेतृत्व करते हैं।",
+        role_dir_biz: "निदेशक – बिज़नेस", exp_dir_biz: "ब्रांड स्ट्रैटेजी और कॉर्पोरेट इवेंट्स में 7+ वर्ष",
+        bio_dir_biz: "एंटरप्राइज़ क्लाइंट पार्टनरशिप, क्रिएटिव पिच स्ट्रैटेजी और ब्रांड ग्रोथ का संचालन करते हैं।",
+        role_chro: "CHRO", dept_tag_hr: "मानव संसाधन और संस्कृति",
+        bio_chro: "संगठनात्मक रणनीति, प्रतिभा चयन, नेतृत्व विकास और कार्यस्थल संस्कृति का नेतृत्व करती हैं।",
+        role_creative_head: "क्रिएटिव हेड", dept_tag_creative: "3D डिज़ाइन और ब्रांड विज़ुअल्स",
+        bio_creative_head: "3D इवेंट विज़ुअलाइज़ेशन, एग्जीबिशन पवेलियन डिज़ाइन और एनामॉर्फिक LED स्टोरीटेलिंग का निर्देशन करते हैं।",
+        role_finance_head: "फाइनेंस हेड", dept_tag_finance: "वित्त और वाणिज्यिक रणनीति",
+        bio_finance_head: "बड़े प्रोजेक्ट्स के लिए वित्तीय योजना, बजटिंग, वेंडर अनुपालन और ऑडिट संचालन देखते हैं।",
+        role_op_head: "ऑपरेशन हेड", dept_tag_ops: "पैन-इंडिया संचालन",
+        bio_op_head: "एंड-टू-एंड प्रोडक्शन वर्कफ़्लो, मल्टी-सिटी रोलआउट और गुणवत्ता मानकों की कमान संभालते हैं।",
+        role_sr_op_mgr: "सीनियर ऑपरेशन मैनेजर", dept_tag_ops_lead: "सीनियर ऑपरेशंस लीड",
+        bio_sr_op_mgr: "प्रमुख कॉर्पोरेट इवेंट्स, ग्रैंड अलॉटमेंट डे और जटिल एग्जीबिशन सेटअप का समयबद्ध प्रबंधन करते हैं।",
+        role_op_mgr: "ऑपरेशन मैनेजर", dept_tag_ops_exec: "इवेंट्स और क्लाइंट समन्वय",
+        bio_op_mgr_1: "लाइव शो लॉजिस्टिक्स, क्लाइंट डिलीवरी, RWA एक्टिवेशन और ऑन-ग्राउंड संचालन का समन्वय करती हैं।",
+        dept_tag_ops_site: "साइट ब्रांडिंग और फैब्रिकेशन",
+        bio_op_mgr_2: "ऑन-साइट ब्रांडिंग इंस्टॉलेशन, LED साइनेज, आउटडोर टोटेम और गुणवत्ता जांच की निगरानी करते हैं।",
+
+        breadcrumb_contact: "संपर्क करें",
+        contact_hero_tag: "आइए साथ काम करें • गुरुग्राम मुख्यालय",
+        contact_hero_title: 'अपना अगला <span class="gold-gradient-text">ब्रांड प्रोजेक्ट शुरू करें</span>',
+        contact_hero_sub: "कस्टम 3D कॉन्सेप्ट, इवेंट प्रोडक्शन, एग्जीबिशन स्टॉल, RWA एक्टिवेशन और साइट या आउटडोर ब्रांडिंग के लिए संपर्क करें।",
+        hq_label: "कॉर्पोरेट मुख्यालय", hours_title: "कार्य समय", coverage_title: "सेवा क्षेत्र",
+        contact_form_sub: "अपनी आवश्यकता भरें और हमारी टीम आपसे शीघ्र संपर्क करेगी।",
+        map_heading: "हमारे गुरुग्राम कार्यालय आएं",
+
+        breadcrumb_career: "करियर",
+        career_hero_tag: "अपना भविष्य बनाएं • गुरुग्राम मुख्यालय",
+        career_hero_title: 'टीम M4M के साथ <span class="gold-gradient-text">यादगार अनुभव गढ़ें</span>',
+        career_hero_sub: "हमारे क्रिएटिव स्टूडियो, 3D विज़ुअलाइज़ेशन, ऑपरेशंस और क्लाइंट सर्विसिंग टीम से जुड़ें।",
+        btn_apply_scroll: "अभी आवेदन करें", openings_kicker: "वर्तमान अवसर", openings_heading: "M4M में रिक्त पद",
+        career_form_sub: "अपना विवरण और पोर्टफोलियो लिंक जमा करें। हमारी HR टीम आपसे संपर्क करेगी।"
+    },
+    ta: {
+        nav_home: "முகப்பு", nav_about: "எங்களைப் பற்றி", nav_service: "சேவைகள்", nav_work: "எங்கள் படைப்புகள்",
+        nav_team: "குழு", nav_contact: "தொடர்பு கொள்ள", nav_career: "வேலைவாய்ப்பு",
+        srv_menu_event: "நிகழ்வுகள்", srv_menu_exhibition: "கண்காட்சிகள்", srv_menu_site: "சைட் பிராண்டிங்",
+        srv_menu_outdoor: "வெளிப்புற பிராண்டிங்", srv_menu_rwa: "RWA செயல்பாடுகள்",
+        btn_pdf: "PDF பதிவிறக்கவும்", btn_top: "மேலே செல்ல ↑",
+
+        hero_tag: "நிகழ்வுகள் • கண்காட்சிகள் • சைட் பிராண்டிங்",
+        hero_title: '<span class="gold-gradient-text">மீடியா 4 மாஸ்காம்</span> உங்களை வரவேற்கிறது',
+        hero_sub: "இந்தியா முழுவதும் கார்ப்பரேட் நிகழ்வுகள், கண்காட்சிகள், RWA செயல்பாடுகள் மற்றும் சைட் பிராண்டிங் மூலம் உங்கள் பிராண்டை மேம்படுத்துகிறோம்.",
+        hero_cta_work: "படைப்புகளைப் பார்க்க", hero_cta_contact: "தொடர்பு கொள்ள",
+        clients_heading: "எங்கள் மதிப்புமிக்க வாடிக்கையாளர்கள்",
+        about_heading: "அனுபவம் மற்றும் சாதனைகள்",
+        about_text: "மீடியா 4 மாஸ்காம் பிரைவேட் லிமிடெட் இந்தியா முழுவதும் நிகழ்வு மேலாண்மை, கண்காட்சி வடிவமைப்பு மற்றும் சைட் பிராண்டிங் சேவைகளை வழங்குகிறது.",
+        stat_exp: "ஆண்டுகள் அனுபவம்", stat_projects: "முடிக்கப்பட்ட திட்டங்கள்", stat_clients: "முன்னணி பிராண்டுகள்", stat_cities: "நகரங்களில் சேவை",
+        services_heading: "எங்கள் முக்கிய சேவைகள்",
+        srv_1: "நிகழ்வுகள்", srv_1_desc: "கார்ப்பரேட் வெளியீடுகள், விருது விழாக்கள், ஒலி மற்றும் மேடை விளக்குகள்.",
+        srv_2: "கண்காட்சிகள்", srv_2_desc: "3D அரங்குகள், எக்ஸ்போ ஸ்டால்கள் மற்றும் அனமார்பிக் LED காட்சிகள்.",
+        srv_3: "RWA செயல்பாடுகள்", srv_3_desc: "குடியிருப்பு சங்க விழாக்கள், மாரத்தான் மற்றும் நேரடி நிகழ்ச்சிகள்.",
+        srv_4: "சைட் பிராண்டிங்", srv_4_desc: "LED சைனேஜ், டோட்டம்கள் மற்றும் அனுபவ மையங்கள்.",
+        srv_5: "வெளிப்புற பிராண்டிங்", srv_5_desc: "OOH விளம்பர பலகைகள், யூனிபோல்கள் மற்றும் நகர அளவிலான விளம்பரங்கள்.",
+        marquee_gallery_heading: "படைப்புகள் தொகுப்பு",
+        reels_heading: "நேரடி படைப்புகள் & இன்ஸ்டாகிராம் ரீல்கள்",
+        reels_sub: "எங்கள் நேரடி நிகழ்வுகளின் காட்சிகளை கீழே காண்க",
+        render_actual_heading: "3D வடிவமைப்பு மற்றும் நேரடி செயல்பாடு",
+        label_3d: "3D வடிவமைப்பு", label_actual: "நேரடி செயல்பாடு",
+        full_gallery_heading: "முழு புகைப்பட தொகுப்பு",
+        team_heading: "தலைமைக் குழு",
+        testimonial_heading: "வாடிக்கையாளர் கருத்துக்கள்",
+        contact_heading: "தொடர்பு கொள்ள", career_heading: "வேலைவாய்ப்பு",
+        btn_send: "அனுப்புக", btn_apply: "விண்ணப்பிக்கவும்",
+
+        breadcrumb_about: "எங்களைப் பற்றி",
+        about_hero_tag: "நாங்கள் யார் • மீடியா 4 மாஸ்காம் பிரைவேட் லிமிடெட்",
+        about_hero_title: 'புதிய சிந்தனைகளை <span class="gold-gradient-text">சிறந்த பிராண்ட் அனுபவங்களாக</span> மாற்றுகிறோம்',
+        about_hero_sub: "குருகிராமை தலைமையிடமாகக் கொண்டு, இந்தியா முழுவதும் கார்ப்பரேட் நிகழ்வுகள், கண்காட்சி வடிவமைப்பு மற்றும் சைட் பிராண்டிங் சேவைகளை வழங்கி வருகிறோம்.",
+        cta_story: "எங்கள் பயணம்", cta_partner: "இணைந்து பணியாற்ற",
+        story_kicker: "எங்கள் கதை மற்றும் பாரம்பரியம்", story_heading: "துல்லியமான தயாரிப்பும் அனுபவப்பூர்வ கதைசொல்லலும்",
+        story_p1: "12+ ஆண்டுகால அனுபவத்துடன், மீடியா 4 மாஸ்காம் 3D வடிவமைப்புக்கும் நேரடி கள செயல்பாட்டுக்கும் இடையிலான இடைவெளியை நிரப்புகிறது.",
+        story_p2: "எங்கள் குழுவினர் ஒன்றிணைந்து நீங்கள் அங்கீகரிக்கும் 3D வடிவமைப்பை 100% நேரடி யதார்த்தமாக மாற்றுகிறார்கள்.",
+        highlight_1_title: "100% 3D துல்லியம்", highlight_1_desc: "3D வடிவமைப்பிலிருந்து நேரடி மேடை அமைப்பு வரை முழுமையான ஒத்திசைவு.",
+        highlight_2_title: "இந்தியா முழுவதும் சேவை", highlight_2_desc: "25+ இந்திய நகரங்களில் முழுமையான செயல்பாடு மற்றும் தயாரிப்பு.",
+        impact_heading: "எண்களில் எங்கள் சாதனை", impact_sub: "அளவு, வாடிக்கையாளர் நம்பிக்கை மற்றும் நிலையான செயல்திறன்.",
+        purpose_kicker: "வழிகட்டும் கொள்கைகள்", purpose_heading: "தொலைநோக்கு, நோக்கம் மற்றும் தரம்",
+        vision_title: "எங்கள் தொலைநோக்கு", vision_desc: "சைட் பிராண்டிங், பிரமாண்ட நிகழ்வுகள் மற்றும் அனமார்பிக் LED தொழில்நுட்பம் மூலம் இந்தியாவின் நம்பகமான பிராண்ட் கூட்டாளராக திகழ்வது.",
+        mission_title: "எங்கள் நோக்கம்", mission_desc: "உள்-நிறுவன 3D வடிவமைப்பு மற்றும் அர்ப்பணிப்புள்ள களக் குழுக்களுடன் விரைவான சேவைகளை வழங்குவது.",
+        promise_title: "எங்கள் வாக்குறுதி", promise_desc: "3D-யில் நீங்கள் காண்பதே களத்திலும் அமையும்—ஒவ்வொரு அரங்கும் நீடித்த தரத்துடன் உருவாக்கப்படுகிறது.",
+        cap_kicker: "முக்கிய திறன்கள்", cap_heading: "சிறப்பின் நான்கு தூண்கள்", cap_link: "எங்கள் படைப்புகளைப் பார்க்க →",
+        process_kicker: "செயல்முறை", process_heading: "கருத்திலிருந்து கள செயல்பாடு வரை",
+        step_1_title: "திட்டமிடல்", step_1_desc: "கள ஆய்வு, பிராண்ட் இலக்குகள் மற்றும் பார்வையாளர் அனுபவ உத்தி.",
+        step_2_title: "3D வடிவமைப்பு", step_2_desc: "துல்லியமான 3D மாதிரிகள், ஒளி அமைப்பு மற்றும் அனமார்பிக் LED திட்டம்.",
+        step_3_title: "தயாரிப்பு & அச்சிடுதல்", step_3_desc: "உயர்தர மரவேலை, உலோக அமைப்பு, LED சைனேஜ் மற்றும் UV பிரிண்டிங்.",
+        step_4_title: "நேரடி இயக்கம்", step_4_desc: "சரியான நேரத்தில் அமைப்பு, AV கட்டுப்பாடு மற்றும் பாதுகாப்பான நிறைவு.",
+        why_kicker: "M4M சிறப்புகள்", why_heading: "முன்னணி பிராண்டுகள் எங்களைத் தேர்ந்தெடுப்பது ஏன்",
+        why_1_t: "ரியல் எஸ்டேட் & கார்ப்பரேட் நிபுணர்கள்", why_1_d: "இந்தியாவின் முன்னணி நிறுவனங்களுக்கு Grand Allotment Day மற்றும் Channel Partner Meet நடத்திய அனுபவம்.",
+        why_2_t: "அனமார்பிக் & டிஜிட்டல் புதுமை", why_2_d: "அதிக பார்வையாளர்களை ஈர்க்கும் 3D அனமார்பிக் LED திரைகள்.",
+        why_3_t: "விரைவான பல-நகர செயல்பாடு", why_3_d: "குருகிராம், டெல்லி NCR, பெங்களூரு, மும்பை உட்பட 25+ நகரங்களில் சேவை.",
+        why_4_t: "ஒற்றை சாளர பொறுப்பு", why_4_d: "3D வடிவமைப்பிலிருந்து நேரடி நிகழ்ச்சி வரை ஒருங்கிணைந்த திட்ட மேலாண்மை.",
+        why_5_t: "உயர்தர கட்டிடக்கலை தரம்", why_5_d: "வானிலை தாங்கும் டோட்டம்கள் மற்றும் நீடித்த LED சைனேஜ்.",
+        why_6_t: "650+ வெற்றிகரமான திட்டங்கள்", why_6_d: "12+ ஆண்டுகால நம்பிக்கை மற்றும் 45+ முன்னணி நிறுவனங்களின் கூட்டாண்மை.",
+        team_kicker: "இயக்குநர்கள்",
+        dir1_role: "இயக்குநர் – செயல்பாடுகள்", dir1_exp: "நிகழ்வு தயாரிப்பில் 12+ ஆண்டுகள் அனுபவம்",
+        dir1_bio: "இந்தியா முழுவதும் தயாரிப்பு, கட்டமைப்பு மற்றும் நேரடி நிகழ்வு செயல்பாடுகளை வழிநடத்துகிறார்.",
+        dir2_role: "இயக்குநர் – வணிகம்", dir2_exp: "பிராண்ட் உத்தி மற்றும் கார்ப்பரேட் நிகழ்வுகளில் 7+ ஆண்டுகள்",
+        dir2_bio: "வாடிக்கையாளர் உறவுகள், படைப்பாற்றல் உத்தி மற்றும் பிராண்ட் வளர்ச்சியை வழிநடத்துகிறார்.",
+        clients_kicker: "நம்பகமான கூட்டாண்மை",
+        cta_kicker: "இணைந்து உருவாக்குவோம்", cta_heading: "உங்கள் அடுத்த பிராண்ட் அனுபவத்தை உயர்த்த தயாரா?",
+        cta_desc: "குருகிராம் செக்டர் 48, விபுல் பிசினஸ் பார்க் அலுவலகத்தில் எங்களைச் சந்திக்கவும்.",
+        cta_btn_contact: "திட்டத்தைத் தொடங்குங்கள்", cta_btn_work: "படைப்புகளைப் பார்க்க", cta_btn_career: "குழுவில் இணைய",
+
+        breadcrumb_service: "சேவைகள்",
+        srv_hero_tag: "முழுமையான டர்ன்கீ தீர்வுகள் • இந்தியா முழுவதும்",
+        srv_hero_title: 'சிறந்த பிராண்ட் அனுபவத்தின் <span class="gold-gradient-text">ஐந்து தூண்கள்</span>',
+        srv_hero_sub: "3D கண்காட்சி அரங்குகள், கார்ப்பரேட் நிகழ்வுகள், சைட் பிராண்டிங், வெளிப்புற OOH மற்றும் RWA செயல்பாடுகள் வரை முழுமையான சேவைகள்.",
+        srv_1_long: "கார்ப்பரேட் வெளியீடுகள், Grand Allotment Days, விருது விழாக்கள் மற்றும் நேரடி மேடை நிகழ்ச்சிகள்.",
+        srv_2_long: "3D கண்காட்சி அரங்குகள், எக்ஸ்போ ஸ்டால்கள் மற்றும் அனமார்பிக் LED காட்சிகள்.",
+        srv_4_long: "LED சைனேஜ், டோட்டம்கள், கட்டிடக்கலை முகப்புகள் மற்றும் அனுபவ மையங்கள்.",
+        srv_5_long: "25+ நகரங்களில் OOH விளம்பர பலகைகள், யூனிபோல்கள் மற்றும் போக்குவரத்து விளம்பரங்கள்.",
+        srv_3_long: "குடியிருப்பு சங்க விழாக்கள், மாரத்தான் மற்றும் விளையாட்டுப் போட்டிகள்.",
+        btn_quote: "விலைப்பட்டியல் கோரவும்", btn_see_work: "திட்டங்களைப் பார்க்க",
+        srv_cta_kicker: "இந்தியா முழுவதும்", srv_cta_title: "பிரத்யேக திட்ட அறிக்கை தேவையா?",
+        srv_cta_sub: "உங்கள் நிகழ்வு விவரங்களைப் பகிருங்கள்; எங்கள் குருகிராம் குழு 3D வடிவமைப்பு மற்றும் திட்ட அறிக்கையை வழங்கும்.",
+        btn_contact_now: "திட்ட அறிக்கை பெற",
+
+        breadcrumb_work: "எங்கள் படைப்புகள்",
+        work_hero_tag: "650+ திட்டங்கள் • இந்தியா முழுவதும்",
+        work_hero_title: 'நேரடி செயல்பாடு மற்றும் <span class="gold-gradient-text">படைப்புகளின் தொகுப்பு</span>',
+        work_hero_sub: "தொடர்ந்து இயங்கும் ரீல்கள், 3D வடிவமைப்பு மற்றும் நேரடி செயல்பாடு ஒப்பீடுகளைப் பாருங்கள்.",
+
+        breadcrumb_team: "எங்கள் குழு",
+        team_hero_tag: "தலைமை மற்றும் நிபுணர்கள் • M4M",
+        team_hero_title: 'ஒவ்வொரு சாதனைக்கும் பின்னால் <span class="gold-gradient-text">எங்கள் வலிமையான குழு</span>',
+        team_hero_sub: "மூலோபாய பார்வை, 3D படைப்பாற்றல், நிதி மேலாண்மை, மனிதவளம் மற்றும் கள செயல்பாடுகளை வழிநடத்தும் மீடியா 4 மாஸ்காம் குழுவைச் சந்திக்கவும்.",
+        filter_all: "அனைவரும் (9)", filter_directors: "இயக்குநர்கள்", filter_heads: "துறைத் தலைவர்கள்", filter_ops: "செயல்பாட்டு மேலாளர்கள்",
+        dir_kicker: "நிறுவன தலைமை", dir_heading: "இயக்குநர்கள் குழு",
+        heads_kicker: "முக்கிய துறைகள்", heads_heading: "நிர்வாக மற்றும் துறைத் தலைவர்கள்",
+        heads_sub: "மனிதவள உத்தி, படைப்பாற்றல், நிதி ஒழுங்கு மற்றும் இந்தியா முழுவதுமான செயல்பாடுகளை வழிநடத்துபவர்கள்.",
+        ops_kicker: "கள செயல்பாடு", ops_heading: "செயல்பாட்டு மேலாண்மை குழு",
+        ops_sub: "மேடைகள், கண்காட்சி அரங்குகள், RWA நிகழ்வுகள் மற்றும் சைட் பிராண்டிங்கைத் துல்லியமாக நிறைவேற்றுபவர்கள்.",
+        dept_kicker: "ஒருங்கிணைந்த செயல்பாடு", dept_heading: "எங்கள் குழுக்கள் எவ்வாறு இணைந்து செயல்படுகின்றன",
+        dept_1_t: "மனிதவளம் & கலாச்சாரம்", dept_1_d: "சிறந்த குழுக்களை உருவாக்குதல் மற்றும் தலைமைத்துவ வளர்ச்சியை ஊக்குவித்தல்.",
+        dept_2_t: "படைப்பாற்றல் & 3D ஸ்டுடியோ", dept_2_d: "3D அரங்கு வடிவமைப்பு, அனமார்பிக் LED காட்சிகள் மற்றும் பிராண்ட் வடிவமைப்பு.",
+        dept_3_t: "நிதி & நிர்வாகம்", dept_3_d: "வெளிப்படையான திட்ட பட்ஜெட், ஒப்பந்ததாரர் மேலாண்மை மற்றும் நிதி ஒழுங்கு.",
+        dept_4_t: "இந்தியா முழுவதுமான செயல்பாடு", dept_4_d: "25+ நகரங்களில் தயாரிப்பு, சைட் பிராண்டிங் மற்றும் நேரடி நிகழ்ச்சி மேலாண்மை.",
+        role_dir_ops: "இயக்குநர் – செயல்பாடுகள்", exp_dir_ops: "நிகழ்வு தயாரிப்பில் 12+ ஆண்டுகள் அனுபவம்",
+        bio_dir_ops: "இந்தியா முழுவதும் தயாரிப்பு, கட்டமைப்பு மற்றும் நேரடி நிகழ்வு செயல்பாடுகளை வழிநடத்துகிறார்.",
+        role_dir_biz: "இயக்குநர் – வணிகம்", exp_dir_biz: "பிராண்ட் உத்தி மற்றும் கார்ப்பரேட் நிகழ்வுகளில் 7+ ஆண்டுகள்",
+        bio_dir_biz: "வாடிக்கையாளர் உறவுகள், படைப்பாற்றல் உத்தி மற்றும் பிராண்ட் வளர்ச்சியை வழிநடத்துகிறார்.",
+        role_chro: "CHRO", dept_tag_hr: "மனிதவளம் & கலாச்சாரம்",
+        bio_chro: "நிறுவன உத்தி, திறன் தேர்வு, தலைமைத்துவ மேம்பாடு மற்றும் பணிச்சூழல் கலாச்சாரத்தை வழிநடத்துகிறார்.",
+        role_creative_head: "Creative Head", dept_tag_creative: "3D வடிவமைப்பு & காட்சிப்படுத்தல்",
+        bio_creative_head: "3D நிகழ்வு காட்சிப்படுத்தல், கண்காட்சி அரங்குகள் மற்றும் அனமார்பிக் LED படைப்புகளை வழிநடத்துகிறார்.",
+        role_finance_head: "Finance Head", dept_tag_finance: "நிதி & வணிக உத்தி",
+        bio_finance_head: "பெரிய திட்டங்களுக்கான நிதி திட்டமிடல், பட்ஜெட் மற்றும் கணக்கு நிர்வாகத்தை மேற்பார்வையிடுகிறார்.",
+        role_op_head: "Operation Head", dept_tag_ops: "இந்தியா முழுவதுமான செயல்பாடு",
+        bio_op_head: "தயாரிப்பு பணிகள், பல நகர செயல்பாடுகள் மற்றும் தர நிலைகளை வழிநடத்துகிறார்.",
+        role_sr_op_mgr: "Sr. Operation Manager", dept_tag_ops_lead: "மூத்த செயல்பாட்டுத் தலைவர்",
+        bio_sr_op_mgr: "முக்கிய கார்ப்பரேட் நிகழ்வுகள், Grand Allotment Days மற்றும் கண்காட்சி அமைப்புகளைத் துல்லியமாக நிர்வகிக்கிறார்.",
+        role_op_mgr: "Operation Manager", dept_tag_ops_exec: "நிகழ்வுகள் & வாடிக்கையாளர் ஒருங்கிணைப்பு",
+        bio_op_mgr_1: "நேரடி நிகழ்ச்சி செயல்பாடுகள், வாடிக்கையாளர் தேவைகள் மற்றும் RWA நிகழ்வுகளை ஒருங்கிணைக்கிறார்.",
+        dept_tag_ops_site: "சைட் பிராண்டிங் & தயாரிப்பு",
+        bio_op_mgr_2: "சைட் பிராண்டிங் அமைப்புகள், LED சைனேஜ் மற்றும் தர சோதனைகளை மேற்பார்வையிடுகிறார்.",
+
+        breadcrumb_contact: "தொடர்பு கொள்ள",
+        contact_hero_tag: "இணைந்து பணியாற்றுவோம் • குருகிராம்",
+        contact_hero_title: 'உங்கள் அடுத்த <span class="gold-gradient-text">பிராண்ட் திட்டத்தைத் தொடங்குங்கள்</span>',
+        contact_hero_sub: "3D வடிவமைப்பு, நிகழ்வு தயாரிப்பு, கண்காட்சி மற்றும் பிராண்டிங் தேவைகளுக்கு தொடர்பு கொள்ளுங்கள்.",
+        hq_label: "தலைமையகம்", hours_title: "அலுவலக நேரம்", coverage_title: "சேவை நகரங்கள்",
+        contact_form_sub: "கீழே உள்ள படிவத்தை நிரப்பவும்; எங்கள் குழு உங்களைத் தொடர்பு கொள்ளும்.",
+        map_heading: "எங்கள் குருகிராம் அலுவலகம்",
+
+        breadcrumb_career: "வேலைவாய்ப்பு",
+        career_hero_tag: "எதிர்காலத்தை உருவாக்குங்கள் • குருகிராம்",
+        career_hero_title: 'M4M குழுவுடன் <span class="gold-gradient-text">சிறந்த அனுபவங்களை உருவாக்குங்கள்</span>',
+        career_hero_sub: "எங்கள் 3D வடிவமைப்பு, செயல்பாட்டு மற்றும் வாடிக்கையாளர் சேவைக் குழுவில் இணையுங்கள்.",
+        btn_apply_scroll: "இப்போது விண்ணப்பிக்கவும்", openings_kicker: "தற்போதைய வாய்ப்புகள்", openings_heading: "M4M வேலைவாய்ப்புகள்",
+        career_form_sub: "உங்கள் விவரங்களைச் சமர்ப்பிக்கவும்; எங்கள் HR குழு உங்களைத் தொடர்பு கொள்ளும்."
+    }
+};
+
+function isInsideAssetFolder() {
+    return /\/asset\/[^/]*$/i.test(window.location.pathname);
+}
+
+function getAssetPrefix() {
+    return isInsideAssetFolder() ? "" : "asset/";
+}
+
+function getFallbackHeaderHtml() {
+    return `
+<header class="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-md border-b gold-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <a href="../index.html" data-page-link="index.html" class="flex items-center shrink-0">
+      <img data-img-link="img/logo.webp" alt="Media 4 Masscomm Logo"
+        class="h-14 sm:h-16 w-auto max-w-[240px] object-contain" />
+    </a>
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-300">
+      <a href="../index.html" data-page-link="index.html" data-nav="index.html" data-i18n="nav_home" class="nav-link hover:text-amber-400 transition">Home</a>
+      <a href="about.html" data-page-link="about.html" data-nav="about.html" data-i18n="nav_about" class="nav-link hover:text-amber-400 transition">About</a>
+      <div class="relative group" id="serviceDropdownWrapper">
+        <div class="inline-flex items-center gap-1 py-2">
+          <a href="service.html" data-page-link="service.html" data-nav="service.html" data-i18n="nav_service" class="nav-link hover:text-amber-400 transition">Service</a>
+          <button type="button" id="serviceDropdownBtn" aria-expanded="false" aria-haspopup="true" aria-label="Toggle Service Menu" class="hover:text-amber-400 transition focus:outline-none p-0.5">
+            <svg id="serviceDropdownChevron" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+        <div id="serviceDropdownMenu" class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-60 z-50">
+          <div class="bg-zinc-950/95 backdrop-blur-md border gold-border rounded-2xl py-2 shadow-2xl gold-glow">
+            <a href="service.html#service-event" data-page-link="service.html#service-event" data-i18n="srv_menu_event" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Event</a>
+            <a href="service.html#service-exhibition" data-page-link="service.html#service-exhibition" data-i18n="srv_menu_exhibition" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Exhibition</a>
+            <a href="service.html#service-site-branding" data-page-link="service.html#service-site-branding" data-i18n="srv_menu_site" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Site Branding</a>
+            <a href="service.html#service-outdoor-branding" data-page-link="service.html#service-outdoor-branding" data-i18n="srv_menu_outdoor" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">Out Door Branding</a>
+            <a href="service.html#service-rwa" data-page-link="service.html#service-rwa" data-i18n="srv_menu_rwa" class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">RWA Activities</a>
+          </div>
+        </div>
+      </div>
+      <a href="work.html" data-page-link="work.html" data-nav="work.html" data-i18n="nav_work" class="nav-link hover:text-amber-400 transition">Our Work</a>
+      <a href="team.html" data-page-link="team.html" data-nav="team.html" data-i18n="nav_team" class="nav-link hover:text-amber-400 transition">Team</a>
+      <a href="contact.html" data-page-link="contact.html" data-nav="contact.html" data-i18n="nav_contact" class="nav-link hover:text-amber-400 transition">Contact Us</a>
+      <a href="career.html" data-page-link="career.html" data-nav="career.html" data-i18n="nav_career" class="nav-link hover:text-amber-400 transition">Career</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <select id="langSwitcher" aria-label="Language" class="bg-zinc-900/90 text-amber-300 border gold-border rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:border-amber-400 cursor-pointer">
+        <option value="en">English</option>
+        <option value="hi">हिंदी (Hindi)</option>
+        <option value="ta">தமிழ் (Tamil)</option>
+      </select>
+      <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg border gold-border text-amber-300">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden bg-zinc-950 border-b gold-border px-6 py-4 space-y-3 text-sm">
+    <a href="../index.html" data-page-link="index.html" data-nav="index.html" data-i18n="nav_home" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Home</a>
+    <a href="about.html" data-page-link="about.html" data-nav="about.html" data-i18n="nav_about" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">About</a>
+    <div>
+      <div class="flex items-center justify-between py-1">
+        <a href="service.html" data-page-link="service.html" data-nav="service.html" data-i18n="nav_service" class="mobile-nav-item text-zinc-200 hover:text-amber-400">Service</a>
+        <button type="button" id="mobileServiceBtn" aria-expanded="false" aria-label="Expand Services" class="p-1 text-amber-300 focus:outline-none">
+          <svg id="mobileServiceChevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </div>
+      <div id="mobileServiceSubmenu" class="hidden pl-4 mt-1.5 space-y-2 border-l gold-border">
+        <a href="service.html#service-event" data-page-link="service.html#service-event" data-i18n="srv_menu_event" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Event</a>
+        <a href="service.html#service-exhibition" data-page-link="service.html#service-exhibition" data-i18n="srv_menu_exhibition" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Exhibition</a>
+        <a href="service.html#service-site-branding" data-page-link="service.html#service-site-branding" data-i18n="srv_menu_site" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Site Branding</a>
+        <a href="service.html#service-outdoor-branding" data-page-link="service.html#service-outdoor-branding" data-i18n="srv_menu_outdoor" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Out Door Branding</a>
+        <a href="service.html#service-rwa" data-page-link="service.html#service-rwa" data-i18n="srv_menu_rwa" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">RWA Activities</a>
+      </div>
+    </div>
+    <a href="work.html" data-page-link="work.html" data-nav="work.html" data-i18n="nav_work" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Our Work</a>
+    <a href="team.html" data-page-link="team.html" data-nav="team.html" data-i18n="nav_team" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Team</a>
+    <a href="contact.html" data-page-link="contact.html" data-nav="contact.html" data-i18n="nav_contact" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Contact Us</a>
+    <a href="career.html" data-page-link="career.html" data-nav="career.html" data-i18n="nav_career" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Career</a>
+  </div>
+</header>`;
+}
+
+function getFallbackFooterHtml() {
+    return `
+<footer class="bg-black py-12 px-4 sm:px-6 lg:px-8 border-t gold-border">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <div>
+      <span class="font-display font-bold text-lg gold-gradient-text">MEDIA 4 MASSCOMM PVT. LTD.</span>
+      <p class="text-zinc-500 text-xs mt-1"><a href="https://maps.app.goo.gl/fnmJSdQf45tYvAuh7" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition">101, 1st Floor, Vipul Business Park, Sector 48, Gurugram, Haryana, India ↗</a> • <a href="https://www.instagram.com/media4masscomm_private_limited" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition">@media4masscomm_private_limited ↗</a></p>
+    </div>
+    <div class="flex flex-wrap items-center gap-4">
+      <button id="downloadPdfBtn" type="button" data-i18n="btn_pdf" class="px-5 py-2.5 rounded-full border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">Download Page PDF</button>
+      <a href="#top" id="backToTopBtn" data-i18n="btn_top" class="text-xs text-zinc-400 hover:text-amber-300">Back to Top ↑</a>
+    </div>
+  </div>
+</footer>`;
+}
+
+async function loadPartials() {
+    const prefix = getAssetPrefix();
+    const headerSlot = document.getElementById("siteHeader");
+    const footerSlot = document.getElementById("siteFooter");
+
+    if (headerSlot) {
+        try {
+            const res = await fetch(`${prefix}header.html`);
+            if (!res.ok) throw new Error("Header fetch failed");
+            headerSlot.innerHTML = await res.text();
+        } catch (_) {
+            headerSlot.innerHTML = getFallbackHeaderHtml();
+        }
+    }
+
+    if (footerSlot) {
+        try {
+            const res = await fetch(`${prefix}footer.html`);
+            if (!res.ok) throw new Error("Footer fetch failed");
+            footerSlot.innerHTML = await res.text();
+        } catch (_) {
+            footerSlot.innerHTML = getFallbackFooterHtml();
+        }
+    }
+
+    resolveRelativePageLinks();
+}
+
+function resolveRelativePageLinks() {
+    const inAsset = isInsideAssetFolder();
+    document.querySelectorAll("[data-page-link]").forEach(el => {
+        const target = el.getAttribute("data-page-link");
+        if (!target) return;
+        if (inAsset) {
+            el.setAttribute("href", target === "index.html" ? "../index.html" : target);
+        } else {
+            el.setAttribute("href", target === "index.html" ? "index.html" : `asset/${target}`);
+        }
+    });
+
+    document.querySelectorAll("[data-img-link]").forEach(el => {
+        const target = el.getAttribute("data-img-link");
+        if (!target) return;
+        const resolved = inAsset ? target : `asset/${target}`;
+        if (el.getAttribute("src") !== resolved) {
+            el.classList.remove("hidden");
+            if (el.nextElementSibling) el.nextElementSibling.classList.add("hidden");
+            el.setAttribute("src", resolved);
+        }
+    });
+}
+
+function highlightActiveNav() {
+    let page = window.location.pathname.replace(/\/+$/, "").split("/").pop().toLowerCase();
+    if (!page) page = "index.html";
+    else if (!page.includes(".")) page += ".html";
+
+    document.querySelectorAll(".nav-link").forEach(el => {
+        const target = (el.getAttribute("data-nav") || "").toLowerCase();
+        if (target === page) {
+            el.classList.add("text-amber-400", "border-b", "border-amber-400", "pb-0.5");
+        } else {
+            el.classList.remove("text-amber-400", "border-b", "border-amber-400", "pb-0.5");
+        }
+    });
+
+    document.querySelectorAll(".mobile-nav-item").forEach(el => {
+        const target = (el.getAttribute("data-nav") || "").toLowerCase();
+        if (target === page) {
+            el.classList.add("text-amber-400", "font-semibold");
+            el.classList.remove("text-zinc-200");
+        } else {
+            el.classList.remove("text-amber-400", "font-semibold");
+            el.classList.add("text-zinc-200");
+        }
+    });
+}
+
+function initNavigationMenus() {
+    const mobileBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    }
+
+    const serviceBtn = document.getElementById("serviceDropdownBtn");
+    const serviceMenu = document.getElementById("serviceDropdownMenu");
+    const serviceWrapper = document.getElementById("serviceDropdownWrapper");
+    const serviceChevron = document.getElementById("serviceDropdownChevron");
+
+    const closeDesktopDropdown = () => {
+        if (!serviceMenu || !serviceBtn) return;
+        serviceBtn.setAttribute("aria-expanded", "false");
+        serviceMenu.classList.add("invisible", "opacity-0", "translate-y-2");
+        serviceMenu.classList.remove("visible", "opacity-100", "translate-y-0");
+        if (serviceChevron) serviceChevron.classList.remove("rotate-180");
+    };
+
+    if (serviceBtn && serviceMenu) {
+        serviceBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isOpen = serviceBtn.getAttribute("aria-expanded") === "true";
+            if (isOpen) {
+                closeDesktopDropdown();
+            } else {
+                serviceBtn.setAttribute("aria-expanded", "true");
+                serviceMenu.classList.remove("invisible", "opacity-0", "translate-y-2");
+                serviceMenu.classList.add("visible", "opacity-100", "translate-y-0");
+                if (serviceChevron) serviceChevron.classList.add("rotate-180");
+            }
+        });
+        document.addEventListener("click", (e) => {
+            if (serviceWrapper && !serviceWrapper.contains(e.target)) closeDesktopDropdown();
+        });
+        document.querySelectorAll(".service-dropdown-item").forEach(item => {
+            item.addEventListener("click", closeDesktopDropdown);
+        });
+    }
+
+    const mobileServiceBtn = document.getElementById("mobileServiceBtn");
+    const mobileServiceSubmenu = document.getElementById("mobileServiceSubmenu");
+    const mobileServiceChevron = document.getElementById("mobileServiceChevron");
+    if (mobileServiceBtn && mobileServiceSubmenu) {
+        mobileServiceBtn.addEventListener("click", () => {
+            const expanded = mobileServiceBtn.getAttribute("aria-expanded") === "true";
+            mobileServiceBtn.setAttribute("aria-expanded", String(!expanded));
+            mobileServiceSubmenu.classList.toggle("hidden");
+            if (mobileServiceChevron) mobileServiceChevron.classList.toggle("rotate-180");
+        });
+    }
+
+    document.querySelectorAll(".mobile-nav-link").forEach(link => {
+        link.addEventListener("click", () => {
+            if (mobileMenu) mobileMenu.classList.add("hidden");
+        });
+    });
+
+    const backToTopBtn = document.getElementById("backToTopBtn");
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    }
+}
+
+function applyLanguage(lang) {
+    const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.innerHTML = dict[key];
+    });
+}
+
+function initLanguageSwitcher() {
+    const switcher = document.getElementById("langSwitcher");
+    if (!switcher) return;
+    const saved = localStorage.getItem("m4m_lang");
+    if (saved && TRANSLATIONS[saved]) {
+        switcher.value = saved;
+        applyLanguage(saved);
+    }
+    switcher.addEventListener("change", (e) => {
+        localStorage.setItem("m4m_lang", e.target.value);
+        applyLanguage(e.target.value);
+    });
+}
+
+function renderClientRows() {
+    const rowIds = ["clientRow1", "clientRow2", "clientRow3"];
+    rowIds.forEach((id, idx) => {
+        const rowEl = document.getElementById(id);
+        if (!rowEl) return;
+        const shifted = [...M4M_CONFIG.clients.slice(idx * 3), ...M4M_CONFIG.clients.slice(0, idx * 3)];
+        const doubled = [...shifted, ...shifted];
+        rowEl.innerHTML = doubled.map(name => `
+      <div class="px-8 py-4 rounded-xl bg-zinc-900/90 border gold-border flex items-center justify-center min-w-[210px]">
+        <span class="font-display text-sm sm:text-base font-bold tracking-widest text-amber-300">${name}</span>
+      </div>
+    `).join("");
+    });
+}
+
+function initStatCounters() {
+    const targetSection = document.getElementById("statsCounterGrid");
+    if (!targetSection) return;
+    const counters = document.querySelectorAll(".stat-counter");
+    let animated = false;
+
+    const animateAll = () => {
+        if (animated) return;
+        animated = true;
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute("data-target"), 10);
+            const suffix = counter.getAttribute("data-suffix") || "";
+            const duration = 2000;
+            const startTime = performance.now();
+
+            function updateCount(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                counter.textContent = Math.floor(eased * target) + suffix;
+                if (progress < 1) requestAnimationFrame(updateCount);
+                else counter.textContent = target + suffix;
+            }
+            requestAnimationFrame(updateCount);
+        });
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateAll();
+                observer.disconnect();
+            }
+        });
+    }, { threshold: 0.3 });
+
+    observer.observe(targetSection);
+}
+
+function renderSixRowGallery() {
+    const container = document.getElementById("sixRowMarqueeContainer");
+    if (!container) return;
+    container.innerHTML = M4M_CONFIG.sixRowImages.map((rowImgs, rowIndex) => {
+        const directionClass = rowIndex % 2 === 0 ? "marquee-ltr-slow" : "marquee-rtl-slow";
+        const doubled = [...rowImgs, ...rowImgs];
+        const cards = doubled.map(src => `
+      <div class="clean-img-card w-64 sm:w-72 h-44 sm:h-48 rounded-xl overflow-hidden border gold-border bg-zinc-900 shrink-0">
+        <img src="${src}" alt="" loading="lazy" class="w-full h-full object-cover" />
+      </div>
+    `).join("");
+        return `<div class="marquee-wrapper"><div class="marquee-track ${directionClass}">${cards}</div></div>`;
+    }).join("");
+}
+
+function ensureInstagramEmbedScript() {
+    if (window.instgrm && window.instgrm.Embeds) {
+        window.instgrm.Embeds.process();
+        return;
+    }
+    if (!document.getElementById("ig-embed-sdk")) {
+        const s = document.createElement("script");
+        s.id = "ig-embed-sdk";
+        s.async = true;
+        s.src = "https://www.instagram.com/embed.js";
+        s.onload = () => {
+            if (window.instgrm && window.instgrm.Embeds) {
+                window.instgrm.Embeds.process();
+            }
+        };
+        document.body.appendChild(s);
+    }
+}
+
+function renderReelPreviews() {
+    const grid = document.getElementById("reelPreviewGrid");
+    if (!grid) return;
+
+    grid.innerHTML = M4M_CONFIG.workReels.map(item => `
+      <div class="bg-zinc-900/85 border gold-border rounded-2xl p-3 flex flex-col justify-between gold-glow">
+        <div class="instagram-embed-wrap bg-black border border-zinc-800">
+          ${item.embedCode}
+        </div>
+      </div>
+    `).join("");
+
+    ensureInstagramEmbedScript();
+}
+
+function render3DVsActual() {
+    const grid = document.getElementById("renderVsActualGrid");
+    if (!grid) return;
+    grid.innerHTML = M4M_CONFIG.renderVsActual.map(pair => `
+    <div class="bg-zinc-900/60 border gold-border rounded-2xl p-3 grid grid-cols-2 gap-3 gold-glow">
+      <div class="clean-img-card aspect-[4/3] rounded-xl overflow-hidden bg-black">
+        <img src="${pair.renderImg}" alt="3D Render" loading="lazy" class="w-full h-full object-cover" />
+      </div>
+      <div class="clean-img-card aspect-[4/3] rounded-xl overflow-hidden bg-black">
+        <img src="${pair.actualImg}" alt="Actual Execution" loading="lazy" class="w-full h-full object-cover" />
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderRemainingGallery() {
+    const grid = document.getElementById("remainingGalleryGrid");
+    if (!grid) return;
+    grid.innerHTML = M4M_CONFIG.remainingImages.map(src => `
+    <div class="clean-img-card aspect-[4/3] rounded-xl overflow-hidden border gold-border bg-zinc-900">
+      <img src="${src}" alt="Project Gallery" loading="lazy" class="w-full h-full object-cover" />
+    </div>
+  `).join("");
+}
+
+function renderAvatar(member, sizeClass = "w-20 h-20") {
+    if (member.photo) {
+        return `<img src="${member.photo}" alt="${member.name}" class="${sizeClass} rounded-xl object-cover border gold-border shrink-0" />`;
+    }
+    return `
+    <div class="${sizeClass} rounded-xl border-2 border-amber-400/60 bg-gradient-to-br from-amber-500/20 via-zinc-900 to-black flex items-center justify-center shrink-0 shadow-inner">
+      <span class="font-display font-bold text-xl sm:text-2xl gold-gradient-text tracking-wider">${member.initials}</span>
+    </div>
+  `;
+}
+
+function renderTeamSections() {
+    const img1 = document.getElementById("teamImg1");
+    const img2 = document.getElementById("teamImg2");
+    if (img1) img1.src = M4M_CONFIG.teamImages.director1;
+    if (img2) img2.src = M4M_CONFIG.teamImages.director2;
+
+    const directorsGrid = document.getElementById("directorsGrid");
+    const headsGrid = document.getElementById("headsGrid");
+    const operationsGrid = document.getElementById("operationsGrid");
+
+    if (directorsGrid) {
+        directorsGrid.innerHTML = M4M_CONFIG.teamData.directors.map(m => `
+      <div class="team-card bg-zinc-900/70 border gold-border rounded-2xl p-7 gold-glow">
+        <div class="flex items-center gap-5 mb-4">
+          ${renderAvatar(m, "w-24 h-24")}
+          <div>
+            <h3 class="font-display text-xl font-bold text-white">${m.name}</h3>
+            <p data-i18n="${m.roleKey}" class="text-amber-400 text-sm font-medium mt-1">${m.roleDefault}</p>
+            <p data-i18n="${m.expKey}" class="text-zinc-400 text-xs mt-1">${m.expDefault}</p>
+          </div>
+        </div>
+        <p data-i18n="${m.bioKey}" class="text-zinc-400 text-sm leading-relaxed">${m.bioDefault}</p>
+      </div>
+    `).join("");
+    }
+
+    if (headsGrid) {
+        headsGrid.innerHTML = M4M_CONFIG.teamData.heads.map(m => `
+      <div class="team-card bg-zinc-900/75 border gold-border rounded-2xl p-6 flex flex-col justify-between gold-glow">
+        <div>
+          <div class="flex items-center gap-4 mb-5">
+            ${renderAvatar(m, "w-16 h-16")}
+            <div class="min-w-0">
+              <h3 class="font-display text-lg font-bold text-white leading-snug">${m.name}</h3>
+              <p data-i18n="${m.roleKey}" class="text-amber-400 text-sm font-semibold mt-0.5">${m.roleDefault}</p>
+            </div>
+          </div>
+          <p data-i18n="${m.bioKey}" class="text-zinc-400 text-sm leading-relaxed mb-5">${m.bioDefault}</p>
+        </div>
+        <div class="pt-4 border-t border-zinc-800/90">
+          <span data-i18n="${m.deptKey}" class="inline-block text-[11px] uppercase tracking-widest text-amber-300/90 font-medium">${m.deptDefault}</span>
+        </div>
+      </div>
+    `).join("");
+    }
+
+    if (operationsGrid) {
+        operationsGrid.innerHTML = M4M_CONFIG.teamData.operations.map(m => `
+      <div class="team-card bg-zinc-900/70 border gold-border rounded-2xl p-7 flex flex-col justify-between gold-glow">
+        <div>
+          <div class="flex items-center gap-4 mb-4">
+            ${renderAvatar(m, "w-16 h-16")}
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white leading-snug">${m.name}</h3>
+              <p data-i18n="${m.roleKey}" class="text-amber-400 text-sm font-semibold mt-0.5">${m.roleDefault}</p>
+            </div>
+          </div>
+          <p data-i18n="${m.bioKey}" class="text-zinc-400 text-sm leading-relaxed mb-5">${m.bioDefault}</p>
+        </div>
+        <div class="pt-4 border-t border-zinc-800/90">
+          <span data-i18n="${m.deptKey}" class="inline-block text-[11px] uppercase tracking-widest text-amber-300/90 font-medium">${m.deptDefault}</span>
+        </div>
+      </div>
+    `).join("");
+    }
+}
+
+function renderTestimonials() {
+    const track = document.getElementById("testimonialMarqueeTrack");
+    if (!track) return;
+    const doubled = [...M4M_CONFIG.testimonials, ...M4M_CONFIG.testimonials];
+    track.innerHTML = doubled.map(t => `
+      <div class="w-[330px] sm:w-[390px] shrink-0 bg-zinc-900/75 border gold-border rounded-2xl p-7 flex flex-col justify-between gold-glow">
+        <div>
+          <div class="text-amber-400 text-lg mb-3">★★★★★</div>
+          <p class="text-zinc-300 text-sm leading-relaxed mb-6">"${t.quote}"</p>
+        </div>
+        <div class="flex items-center gap-3.5 pt-4 border-t border-zinc-800/90">
+          <img src="${t.photo}" alt="${t.name}" loading="lazy"
+            class="w-12 h-12 rounded-full object-cover border gold-border shrink-0" />
+          <div class="min-w-0">
+            <div class="font-display text-sm font-bold text-white truncate">${t.name}</div>
+            <div class="text-xs text-amber-300 font-medium truncate">${t.designation}</div>
+            <div class="text-[11px] uppercase tracking-wider text-zinc-400 truncate">${t.company}</div>
+          </div>
+        </div>
+      </div>
+    `).join("");
+}
+
+function initTeamFilters() {
+    const buttons = document.querySelectorAll(".team-filter-btn");
+    if (!buttons.length) return;
+    const sections = document.querySelectorAll("section[data-tier]");
+
+    buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const filter = btn.getAttribute("data-filter");
+            buttons.forEach(b => {
+                b.className = "team-filter-btn px-6 py-2.5 rounded-full border gold-border text-amber-300 font-semibold text-xs sm:text-sm tracking-wide hover:bg-amber-400/10 transition";
+            });
+            btn.className = "team-filter-btn px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-xs sm:text-sm tracking-wide transition";
+
+            sections.forEach(sec => {
+                if (filter === "all" || sec.getAttribute("data-tier") === filter) {
+                    sec.classList.remove("hidden");
+                    sec.classList.add("is-visible");
+                } else {
+                    sec.classList.add("hidden");
+                }
+            });
+        });
+    });
+}
+
+function initForms() {
+    const contactScriptURL = M4M_CONFIG.googleScriptUrl;
+    const contactForm = document.getElementById("contactForm");
+    if (contactForm) {
+        const submitBtn = document.getElementById("submitBtn");
+        const banner = document.getElementById("contactSuccessBanner");
+
+        contactForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerText = "Sending...";
+            }
+
+            fetch(contactScriptURL, { method: "POST", body: new FormData(contactForm) })
+                .then(() => {
+                    if (banner) banner.classList.remove("hidden");
+                    alert("Thank you! Media 4 Masscomm team will contact you shortly.");
+                    contactForm.reset();
+                })
+                .catch(() => {
+                    alert("Error! Please try again.");
+                })
+                .finally(() => {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerText = "Send Inquiry";
+                    }
+                });
+        });
+    }
+
+    const careerScriptURL = M4M_CONFIG.googleScriptUrl;
+    const careerForm = document.getElementById("careerForm");
+    if (careerForm) {
+        const careerBtn = document.getElementById("careerSubmitBtn");
+        const banner = document.getElementById("careerSuccessBanner");
+
+        careerForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            if (careerBtn) {
+                careerBtn.disabled = true;
+                careerBtn.innerText = "Submitting...";
+            }
+
+            fetch(careerScriptURL, { method: "POST", body: new FormData(careerForm) })
+                .then(() => {
+                    if (banner) banner.classList.remove("hidden");
+                    alert("Application submitted! Our HR team will review your profile.");
+                    careerForm.reset();
+                })
+                .catch(() => {
+                    alert("Error! Please try again.");
+                })
+                .finally(() => {
+                    if (careerBtn) {
+                        careerBtn.disabled = false;
+                        careerBtn.innerText = "Apply Now";
+                    }
+                });
+        });
+    }
+
+    const roleSelect = document.getElementById("roleSelect");
+    const applySection = document.getElementById("apply-form");
+    document.querySelectorAll(".apply-role-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const role = btn.getAttribute("data-role");
+            if (roleSelect && role) roleSelect.value = role;
+            if (applySection) applySection.scrollIntoView({ behavior: "smooth" });
+        });
+    });
+}
+
+function initPdfDownload() {
+    const btn = document.getElementById("downloadPdfBtn");
+    const main = document.querySelector("main");
+    if (!btn || !main || typeof html2pdf === "undefined") return;
+
+    btn.addEventListener("click", () => {
+        document.querySelectorAll(".scroll-fade").forEach(el => el.classList.add("is-visible"));
+        const pageName = (window.location.pathname.split("/").pop() || "index.html").replace(/\.html$/i, "");
+        html2pdf().set({
+            margin: 0.2,
+            filename: `Media_4_Masscomm_${pageName}_2026.pdf`,
+            image: { type: "jpeg", quality: 0.92 },
+            html2canvas: { scale: 1.5, useCORS: true, backgroundColor: "#070709" },
+            jsPDF: { unit: "in", format: "a4", orientation: "portrait" }
+        }).from(main).save();
+    });
+}
+
+function initScrollFade() {
+    const sections = document.querySelectorAll("main > section");
+    const cards = document.querySelectorAll(
+        "main .grid > div, #directorsGrid > div, #headsGrid > div, #operationsGrid > div, #reelPreviewGrid > div, #renderVsActualGrid > div, #remainingGalleryGrid > div"
+    );
+
+    const targets = [...sections, ...cards];
+    if (!targets.length) return;
+
+    targets.forEach((el, idx) => {
+        el.classList.add("scroll-fade");
+        if (el.tagName !== "SECTION") {
+            el.style.transitionDelay = `${(idx % 4) * 70}ms`;
+        }
+    });
+
+    // Ensure hero / first visible section shows smoothly immediately on page load
+    if (sections[0]) {
+        requestAnimationFrame(() => sections[0].classList.add("is-visible"));
+    }
+
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+
+    targets.forEach(el => observer.observe(el));
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+    await loadPartials();
+    highlightActiveNav();
+    initNavigationMenus();
+
+    renderClientRows();
+    initStatCounters();
+    renderSixRowGallery();
+    renderReelPreviews();
+    render3DVsActual();
+    renderRemainingGallery();
+    renderTeamSections();
+    renderTestimonials();
+    initTeamFilters();
+    initForms();
+    initPdfDownload();
+
+    // Apply language after dynamic sections & partials are mounted
+    initLanguageSwitcher();
+
+    // Initialize scroll fade-in observer after dynamic cards are rendered
+    initScrollFade();
+});
+

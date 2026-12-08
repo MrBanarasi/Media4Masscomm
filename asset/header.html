@@ -1,0 +1,142 @@
+<header class="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-md border-b gold-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+        <!-- Left: Company Logo -->
+        <a href="../index.html" data-page-link="index.html" class="flex items-center shrink-0">
+            <img data-img-link="img/logo.webp" alt="Media 4 Masscomm Logo"
+                class="h-14 sm:h-16 w-auto max-w-[240px] object-contain" />
+        </a>
+
+        <!-- Center: Navigation Menu -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-300">
+            <a href="../index.html" data-page-link="index.html" data-nav="index.html" data-i18n="nav_home"
+                class="nav-link hover:text-amber-400 transition">Home</a>
+            <a href="about.html" data-page-link="about.html" data-nav="about.html" data-i18n="nav_about"
+                class="nav-link hover:text-amber-400 transition">About</a>
+
+            <!-- Service Dropdown -->
+            <div class="relative group" id="serviceDropdownWrapper">
+                <div class="inline-flex items-center gap-1 py-2">
+                    <a href="service.html" data-page-link="service.html" data-nav="service.html" data-i18n="nav_service"
+                        class="nav-link hover:text-amber-400 transition">Service</a>
+                    <button type="button" id="serviceDropdownBtn" aria-expanded="false" aria-haspopup="true"
+                        aria-label="Toggle Service Menu"
+                        class="hover:text-amber-400 transition focus:outline-none p-0.5">
+                        <svg id="serviceDropdownChevron"
+                            class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="serviceDropdownMenu"
+                    class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-60 z-50">
+                    <div
+                        class="bg-zinc-950/95 backdrop-blur-md border gold-border rounded-2xl py-2 shadow-2xl gold-glow">
+                        <a href="service.html#service-event" data-page-link="service.html#service-event"
+                            data-i18n="srv_menu_event"
+                            class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">
+                            Event
+                        </a>
+                        <a href="service.html#service-exhibition" data-page-link="service.html#service-exhibition"
+                            data-i18n="srv_menu_exhibition"
+                            class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">
+                            Exhibition
+                        </a>
+                        <a href="service.html#service-site-branding" data-page-link="service.html#service-site-branding"
+                            data-i18n="srv_menu_site"
+                            class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">
+                            Site Branding
+                        </a>
+                        <a href="service.html#service-outdoor-branding"
+                            data-page-link="service.html#service-outdoor-branding" data-i18n="srv_menu_outdoor"
+                            class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">
+                            Out Door Branding
+                        </a>
+                        <a href="service.html#service-rwa" data-page-link="service.html#service-rwa"
+                            data-i18n="srv_menu_rwa"
+                            class="service-dropdown-item block px-4 py-2.5 text-sm text-zinc-200 hover:bg-amber-400/10 hover:text-amber-300 transition">
+                            RWA Activities
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <a href="work.html" data-page-link="work.html" data-nav="work.html" data-i18n="nav_work"
+                class="nav-link hover:text-amber-400 transition">Our Work</a>
+            <a href="team.html" data-page-link="team.html" data-nav="team.html" data-i18n="nav_team"
+                class="nav-link hover:text-amber-400 transition">Team</a>
+            <a href="contact.html" data-page-link="contact.html" data-nav="contact.html" data-i18n="nav_contact"
+                class="nav-link hover:text-amber-400 transition">Contact Us</a>
+            <a href="career.html" data-page-link="career.html" data-nav="career.html" data-i18n="nav_career"
+                class="nav-link hover:text-amber-400 transition">Career</a>
+        </nav>
+
+        <!-- Right Corner: Language Switcher + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+            <div class="relative">
+                <select id="langSwitcher" aria-label="Language"
+                    class="bg-zinc-900/90 text-amber-300 border gold-border rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:border-amber-400 cursor-pointer">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी (Hindi)</option>
+                    <option value="ta">தமிழ் (Tamil)</option>
+                </select>
+            </div>
+
+            <button id="mobileMenuBtn" aria-label="Toggle Menu"
+                class="lg:hidden p-2 rounded-lg border gold-border text-amber-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-zinc-950 border-b gold-border px-6 py-4 space-y-3 text-sm">
+        <a href="../index.html" data-page-link="index.html" data-nav="index.html" data-i18n="nav_home"
+            class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Home</a>
+        <a href="about.html" data-page-link="about.html" data-nav="about.html" data-i18n="nav_about"
+            class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">About</a>
+
+        <div>
+            <div class="flex items-center justify-between py-1">
+                <a href="service.html" data-page-link="service.html" data-nav="service.html" data-i18n="nav_service"
+                    class="mobile-nav-item text-zinc-200 hover:text-amber-400">Service</a>
+                <button type="button" id="mobileServiceBtn" aria-expanded="false" aria-label="Expand Services"
+                    class="p-1 text-amber-300 focus:outline-none">
+                    <svg id="mobileServiceChevron" class="w-4 h-4 transition-transform duration-200" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+            </div>
+            <div id="mobileServiceSubmenu" class="hidden pl-4 mt-1.5 space-y-2 border-l gold-border">
+                <a href="service.html#service-event" data-page-link="service.html#service-event"
+                    data-i18n="srv_menu_event"
+                    class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Event</a>
+                <a href="service.html#service-exhibition" data-page-link="service.html#service-exhibition"
+                    data-i18n="srv_menu_exhibition"
+                    class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Exhibition</a>
+                <a href="service.html#service-site-branding" data-page-link="service.html#service-site-branding"
+                    data-i18n="srv_menu_site" class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Site
+                    Branding</a>
+                <a href="service.html#service-outdoor-branding" data-page-link="service.html#service-outdoor-branding"
+                    data-i18n="srv_menu_outdoor"
+                    class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">Out Door Branding</a>
+                <a href="service.html#service-rwa" data-page-link="service.html#service-rwa" data-i18n="srv_menu_rwa"
+                    class="mobile-nav-link block py-1 text-zinc-300 hover:text-amber-300">RWA Activities</a>
+            </div>
+        </div>
+
+        <a href="work.html" data-page-link="work.html" data-nav="work.html" data-i18n="nav_work"
+            class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Our Work</a>
+        <a href="team.html" data-page-link="team.html" data-nav="team.html" data-i18n="nav_team"
+            class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Team</a>
+        <a href="contact.html" data-page-link="contact.html" data-nav="contact.html" data-i18n="nav_contact"
+            class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Contact Us</a>
+        <a href="career.html" data-page-link="career.html" data-nav="career.html" data-i18n="nav_career"
+            class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Career</a>
+    </div>
+</header>
