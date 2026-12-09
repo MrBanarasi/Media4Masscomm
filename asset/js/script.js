@@ -11,60 +11,81 @@ const M4M_CONFIG = {
     x: "https://x.com/"
   },
 
-  clients: [
-    "GODREJ PROPERTIES", "EMAAR INDIA", "SOBHA REALTY", "BPTP",
-    "BRIGADE GROUP", "ELDECO", "ALPHACORP", "SILVERGLADES",
-    "SMART WORLD", "VREDESTEIN TYRES", "ROOTS DEVELOPERS", "KALPATARU"
+  clientLogos: [
+    "img/portfolio/brand logo/278.png",
+    "img/portfolio/brand logo/279.png",
+    "img/portfolio/brand logo/280.png",
+    "img/portfolio/brand logo/281.png",
+    "img/portfolio/brand logo/282.png",
+    "img/portfolio/brand logo/283.png",
+    "img/portfolio/brand logo/284.png",
+    "img/portfolio/brand logo/285.png",
+    "img/portfolio/brand logo/286.png",
+    "img/portfolio/brand logo/287.png",
+    "img/portfolio/brand logo/288.png",
+    "img/portfolio/brand logo/289.png",
+    "img/portfolio/brand logo/290.png",
+    "img/portfolio/brand logo/291.png",
+    "img/portfolio/brand logo/292.png",
+    "img/portfolio/brand logo/293.png",
+    "img/portfolio/brand logo/294.png",
+    "img/portfolio/brand logo/295.png",
+    "img/portfolio/brand logo/296.png",
+    "img/portfolio/brand logo/297.png",
+    "img/portfolio/brand logo/298.png",
+    "img/portfolio/brand logo/299.png",
+    "img/portfolio/brand logo/300.png"
   ],
 
   sixRowImages: [
     [
-      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=700&q=80"
+      "img/portfolio/main/17.png",
+      "img/portfolio/main/232.png",
+      "img/portfolio/main/244.png",
+      "img/portfolio/main/254.png",
+      "img/portfolio/main/263.jpg",
+      "img/portfolio/main/269.jpg",
+      "img/portfolio/main/275.jpg"
     ],
     [
-      "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1561489396-888724a1543d?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80"
+      "img/portfolio/main/18.png",
+      "img/portfolio/main/233.png",
+      "img/portfolio/main/246.png",
+      "img/portfolio/main/256.jpg",
+      "img/portfolio/main/264.jpg",
+      "img/portfolio/main/270.jpg"
     ],
     [
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=700&q=80"
+      "img/portfolio/main/21.png",
+      "img/portfolio/main/234.png",
+      "img/portfolio/main/249.png",
+      "img/portfolio/main/257.jpg",
+      "img/portfolio/main/265.jpg",
+      "img/portfolio/main/271.jpg"
     ],
     [
-      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=80"
+      "img/portfolio/main/23.png",
+      "img/portfolio/main/241.png",
+      "img/portfolio/main/251.png",
+      "img/portfolio/main/259.jpg",
+      "img/portfolio/main/266.jpg",
+      "img/portfolio/main/272.jpg"
     ],
     [
-      "https://images.unsplash.com/photo-1551818255-e6e10975bc17?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1560439514-4e9645039924?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1591115765373-5207764f72e7?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=700&q=80"
+      "img/portfolio/main/115.jpg",
+      "img/portfolio/main/242.png",
+      "img/portfolio/main/252.png",
+      "img/portfolio/main/261.jpg",
+      "img/portfolio/main/267.jpg",
+      "img/portfolio/main/273.jpg"
     ],
     [
-      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=700&q=80"
+      "img/portfolio/main/230.png",
+      "img/portfolio/main/243.png",
+      "img/portfolio/main/253.png",
+      "img/portfolio/main/262.jpg",
+      "img/portfolio/main/268.png",
+      "img/portfolio/main/274.jpg"
     ]
   ],
 
@@ -91,42 +112,196 @@ const M4M_CONFIG = {
   ],
 
   renderVsActual: [
-    {
-      renderImg: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80",
-      actualImg: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      renderImg: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
-      actualImg: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      renderImg: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
-      actualImg: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      renderImg: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80",
-      actualImg: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80"
-    }
+    { renderImg: "img/portfolio/3d/24 3d.png", actualImg: "img/portfolio/3d/24 real.png" },
+    { renderImg: "img/portfolio/3d/30 3d.png", actualImg: "img/portfolio/3d/30 real.png" },
+    { renderImg: "img/portfolio/3d/106 3d.png", actualImg: "img/portfolio/3d/106 real.jpg" },
+    { renderImg: "img/portfolio/3d/108 3d.jpg", actualImg: "img/portfolio/3d/108 real.jpg" },
+    { renderImg: "img/portfolio/3d/110 3d.jpg", actualImg: "img/portfolio/3d/110 real.jpg" },
+    { renderImg: "img/portfolio/3d/117 3d.jpg", actualImg: "img/portfolio/3d/117 real.jpg" },
+    { renderImg: "img/portfolio/3d/119 3d.jpg", actualImg: "img/portfolio/3d/119 real.jpg" },
+    { renderImg: "img/portfolio/3d/130 3d.jpg", actualImg: "img/portfolio/3d/130 real.jpg" },
+    { renderImg: "img/portfolio/3d/139 3d.jpg", actualImg: "img/portfolio/3d/139 real.jpg" },
+    { renderImg: "img/portfolio/3d/142 3d.jpg", actualImg: "img/portfolio/3d/143 real.jpg" },
+    { renderImg: "img/portfolio/3d/149 3d.jpg", actualImg: "img/portfolio/3d/149 real.jpg" },
+    { renderImg: "img/portfolio/3d/150 3d.jpg", actualImg: "img/portfolio/3d/150 real.jpg" },
+    { renderImg: "img/portfolio/3d/169 3d.jpg", actualImg: "img/portfolio/3d/169 real.jpg" },
+    { renderImg: "img/portfolio/3d/170 3d.jpg", actualImg: "img/portfolio/3d/170 real.jpg" },
+    { renderImg: "img/portfolio/3d/191 3d.jpg", actualImg: "img/portfolio/3d/191 real.jpg" },
+    { renderImg: "img/portfolio/3d/192 3d.jpg", actualImg: "img/portfolio/3d/192 real.jpg" },
+    { renderImg: "img/portfolio/3d/198 3d.jpg", actualImg: "img/portfolio/3d/198 real.jpg" },
+    { renderImg: "img/portfolio/3d/201 3d.jpg", actualImg: "img/portfolio/3d/201 real.jpg" }
   ],
 
   remainingImages: [
-    "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1561489396-888724a1543d?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1551818255-e6e10975bc17?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=700&q=80"
+    "img/portfolio/gallery/32.png",
+    "img/portfolio/gallery/33.png",
+    "img/portfolio/gallery/34.png",
+    "img/portfolio/gallery/35.png",
+    "img/portfolio/gallery/36.png",
+    "img/portfolio/gallery/37.png",
+    "img/portfolio/gallery/38.png",
+    "img/portfolio/gallery/39.png",
+    "img/portfolio/gallery/40.png",
+    "img/portfolio/gallery/41.png",
+    "img/portfolio/gallery/42.png",
+    "img/portfolio/gallery/43.png",
+    "img/portfolio/gallery/44.png",
+    "img/portfolio/gallery/45.png",
+    "img/portfolio/gallery/46.png",
+    "img/portfolio/gallery/75.png",
+    "img/portfolio/gallery/76.png",
+    "img/portfolio/gallery/77.png",
+    "img/portfolio/gallery/78.png",
+    "img/portfolio/gallery/79.png",
+    "img/portfolio/gallery/80.png",
+    "img/portfolio/gallery/81.png",
+    "img/portfolio/gallery/82.png",
+    "img/portfolio/gallery/83.png",
+    "img/portfolio/gallery/84.png",
+    "img/portfolio/gallery/85.png",
+    "img/portfolio/gallery/86.png",
+    "img/portfolio/gallery/87.png",
+    "img/portfolio/gallery/88.png",
+    "img/portfolio/gallery/89.png",
+    "img/portfolio/gallery/90.png",
+    "img/portfolio/gallery/91.png",
+    "img/portfolio/gallery/92.png",
+    "img/portfolio/gallery/93.png",
+    "img/portfolio/gallery/94.png",
+    "img/portfolio/gallery/95.png",
+    "img/portfolio/gallery/96.png",
+    "img/portfolio/gallery/97.png",
+    "img/portfolio/gallery/98.png",
+    "img/portfolio/gallery/99.png",
+    "img/portfolio/gallery/100.png",
+    "img/portfolio/gallery/101.png",
+    "img/portfolio/gallery/102.png",
+    "img/portfolio/gallery/103.png",
+    "img/portfolio/gallery/226.png",
+    "img/portfolio/gallery/227.png",
+    "img/portfolio/gallery/228.png",
+    "img/portfolio/gallery/229.png",
+    "img/portfolio/other/19.png",
+    "img/portfolio/other/22.png",
+    "img/portfolio/other/26.png",
+    "img/portfolio/other/27.png",
+    "img/portfolio/other/28.png",
+    "img/portfolio/other/29.png",
+    "img/portfolio/other/49.png",
+    "img/portfolio/other/50.png",
+    "img/portfolio/other/51.png",
+    "img/portfolio/other/52.png",
+    "img/portfolio/other/57.png",
+    "img/portfolio/other/58.png",
+    "img/portfolio/other/59.png",
+    "img/portfolio/other/60.png",
+    "img/portfolio/other/65.png",
+    "img/portfolio/other/66.png",
+    "img/portfolio/other/67.png",
+    "img/portfolio/other/112.jpg",
+    "img/portfolio/other/113.jpg",
+    "img/portfolio/other/116.jpg",
+    "img/portfolio/other/121.jpg",
+    "img/portfolio/other/122.jpg",
+    "img/portfolio/other/123.jpg",
+    "img/portfolio/other/124.jpg",
+    "img/portfolio/other/125.jpg",
+    "img/portfolio/other/126.jpg",
+    "img/portfolio/other/127.jpg",
+    "img/portfolio/other/128.jpg",
+    "img/portfolio/other/129.jpg",
+    "img/portfolio/other/131.jpg",
+    "img/portfolio/other/133.jpg",
+    "img/portfolio/other/134.jpg",
+    "img/portfolio/other/135.jpg",
+    "img/portfolio/other/136.jpg",
+    "img/portfolio/other/137.jpg",
+    "img/portfolio/other/138.jpg",
+    "img/portfolio/other/140.jpg",
+    "img/portfolio/other/144.jpg",
+    "img/portfolio/other/145.jpg",
+    "img/portfolio/other/146.jpg",
+    "img/portfolio/other/147.jpg",
+    "img/portfolio/other/148.jpg",
+    "img/portfolio/other/151.jpg",
+    "img/portfolio/other/154.jpg",
+    "img/portfolio/other/155.jpg",
+    "img/portfolio/other/156.jpg",
+    "img/portfolio/other/157.jpg",
+    "img/portfolio/other/158.jpg",
+    "img/portfolio/other/159.jpg",
+    "img/portfolio/other/160.jpg",
+    "img/portfolio/other/161.jpg",
+    "img/portfolio/other/162.jpg",
+    "img/portfolio/other/163.jpg",
+    "img/portfolio/other/164.jpg",
+    "img/portfolio/other/165.jpg",
+    "img/portfolio/other/166.jpg",
+    "img/portfolio/other/167.jpg",
+    "img/portfolio/other/168.jpg",
+    "img/portfolio/other/173.jpg",
+    "img/portfolio/other/174.jpg",
+    "img/portfolio/other/175.jpg",
+    "img/portfolio/other/176.jpg",
+    "img/portfolio/other/177.jpg",
+    "img/portfolio/other/178.jpg",
+    "img/portfolio/other/179.jpg",
+    "img/portfolio/other/180.jpg",
+    "img/portfolio/other/181.jpg",
+    "img/portfolio/other/182.jpg",
+    "img/portfolio/other/183.jpg",
+    "img/portfolio/other/184.jpg",
+    "img/portfolio/other/185.jpg",
+    "img/portfolio/other/186.jpg",
+    "img/portfolio/other/187.jpg",
+    "img/portfolio/other/188.jpg",
+    "img/portfolio/other/189.jpg",
+    "img/portfolio/other/190.jpg",
+    "img/portfolio/other/195.jpg",
+    "img/portfolio/other/196.jpg",
+    "img/portfolio/other/197.jpg",
+    "img/portfolio/other/203.jpg",
+    "img/portfolio/other/204.jpg",
+    "img/portfolio/other/205.jpg",
+    "img/portfolio/other/206.jpg",
+    "img/portfolio/other/207.jpg",
+    "img/portfolio/other/208.jpg",
+    "img/portfolio/other/209.jpg",
+    "img/portfolio/other/210.jpg",
+    "img/portfolio/other/211.jpg",
+    "img/portfolio/other/212.jpg",
+    "img/portfolio/other/213.jpg",
+    "img/portfolio/other/214.jpg",
+    "img/portfolio/other/215.jpg",
+    "img/portfolio/other/216.jpg",
+    "img/portfolio/other/217.jpg",
+    "img/portfolio/other/218.jpg",
+    "img/portfolio/other/219.jpg",
+    "img/portfolio/other/220.jpg",
+    "img/portfolio/other/221.jpg",
+    "img/portfolio/other/222.jpg",
+    "img/portfolio/other/223.jpg",
+    "img/portfolio/other/224.jpg",
+    "img/portfolio/other/225.jpg",
+    "img/portfolio/other/231.png",
+    "img/portfolio/other/235.png",
+    "img/portfolio/other/236.png",
+    "img/portfolio/other/237.png",
+    "img/portfolio/other/238.png",
+    "img/portfolio/other/239.png",
+    "img/portfolio/other/240.png",
+    "img/portfolio/other/245.png",
+    "img/portfolio/other/247.png",
+    "img/portfolio/other/248.png",
+    "img/portfolio/other/250.png",
+    "img/portfolio/other/255.png",
+    "img/portfolio/other/258.jpg",
+    "img/portfolio/other/260.jpg"
   ],
 
   teamImages: {
-    director1: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
-    director2: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80"
+    director1: "img/portfolio/person/sunil.webp",
+    director2: "img/portfolio/person/shubham.webp"
   },
 
   teamData: {
@@ -140,7 +315,7 @@ const M4M_CONFIG = {
         expDefault: "12+ Years in Event Production & Logistics",
         bioKey: "bio_dir_ops",
         bioDefault: "Spearheads pan-India production, structural fabrication, vendor ecosystems, and live event logistics—ensuring every complex stage, pavilion, and site installation is delivered safely and on schedule.",
-        photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
+        photo: "img/portfolio/person/sunil.webp"
       },
       {
         name: "Mr. Shubham Varshney",
@@ -151,7 +326,7 @@ const M4M_CONFIG = {
         expDefault: "7+ Years in Brand Strategy & Corporate Events",
         bioKey: "bio_dir_biz",
         bioDefault: "Drives enterprise client relationships, creative pitch strategy, and experiential campaign architecture—aligning brand vision with measurable on-ground engagement across India.",
-        photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80"
+        photo: "img/portfolio/person/shubham.webp"
       }
     ],
     heads: [
@@ -164,7 +339,7 @@ const M4M_CONFIG = {
         deptDefault: "Human Resources & Culture",
         bioKey: "bio_chro",
         bioDefault: "Leads organizational strategy, talent acquisition, leadership development, and workplace culture across M4M’s creative and operational teams.",
-        photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"
+        photo: "img/portfolio/person/archana.webp"
       },
       {
         name: "Anuj Vishwakarma",
@@ -175,7 +350,7 @@ const M4M_CONFIG = {
         deptDefault: "3D Design & Brand Visuals",
         bioKey: "bio_creative_head",
         bioDefault: "Directs 3D event visualization, exhibition pavilion aesthetics, Anamorphic LED storytelling, and high-impact brand design standards.",
-        photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
+        photo: "img/portfolio/person/anuj.webp"
       },
       {
         name: "Sachin Saini",
@@ -186,7 +361,7 @@ const M4M_CONFIG = {
         deptDefault: "Finance & Commercial Strategy",
         bioKey: "bio_finance_head",
         bioDefault: "Oversees financial planning, commercial budgeting, vendor governance, and audit-ready fiscal operations for large-scale enterprise mandates.",
-        photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80"
+        photo: "img/portfolio/person/sachin.webp"
       },
       {
         name: "Sanjay Singh",
@@ -197,7 +372,7 @@ const M4M_CONFIG = {
         deptDefault: "Pan-India Execution",
         bioKey: "bio_op_head",
         bioDefault: "Commands end-to-end production workflows, multi-city site rollouts, quality benchmarks, and on-ground team deployment across India.",
-        photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80"
+        photo: "img/portfolio/person/sanjay.webp"
       }
     ],
     operations: [
@@ -210,7 +385,7 @@ const M4M_CONFIG = {
         deptDefault: "Senior Operations Lead",
         bioKey: "bio_sr_op_mgr",
         bioDefault: "Manages flagship corporate events, Grand Allotment Days, and complex multi-vendor exhibition setups with tight timeline discipline.",
-        photo: "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=400&q=80"
+        photo: "img/portfolio/person/abhishek.webp"
       },
       {
         name: "Shikha Sharma",
@@ -221,7 +396,7 @@ const M4M_CONFIG = {
         deptDefault: "Events & Client Coordination",
         bioKey: "bio_op_mgr_1",
         bioDefault: "Coordinates live show logistics, client deliverables, RWA activation schedules, and hospitality execution on the ground.",
-        photo: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80"
+        photo: "img/portfolio/person/shikha.webp"
       },
       {
         name: "Harsh Singh",
@@ -1105,16 +1280,26 @@ function initLanguageSwitcher() {
   });
 }
 
+function resolvePortfolioImg(src) {
+  if (!src) return "";
+  if (/^(https?:)?\/\//i.test(src) || src.startsWith("data:")) return src;
+  return `${getAssetPrefix()}${encodeURI(src)}`;
+}
+
 function renderClientRows() {
   const rowIds = ["clientRow1", "clientRow2", "clientRow3"];
+  const logos = M4M_CONFIG.clientLogos || [];
+  if (!logos.length) return;
+
   rowIds.forEach((id, idx) => {
     const rowEl = document.getElementById(id);
     if (!rowEl) return;
-    const shifted = [...M4M_CONFIG.clients.slice(idx * 3), ...M4M_CONFIG.clients.slice(0, idx * 3)];
-    const doubled = [...shifted, ...shifted];
-    rowEl.innerHTML = doubled.map(name => `
-      <div class="px-8 py-4 rounded-xl bg-zinc-900/90 border gold-border flex items-center justify-center min-w-[210px]">
-        <span class="font-display text-sm sm:text-base font-bold tracking-widest text-amber-300">${name}</span>
+    const rowLogos = logos.filter((_, i) => i % rowIds.length === idx);
+    const items = rowLogos.length ? rowLogos : logos;
+    const doubled = [...items, ...items];
+    rowEl.innerHTML = doubled.map(src => `
+      <div class="px-5 py-3 rounded-xl bg-white border-2 gold-border flex items-center justify-center w-44 sm:w-52 h-20 sm:h-24 shrink-0 shadow-md">
+        <img src="${resolvePortfolioImg(src)}" alt="Client Brand Logo" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain" />
       </div>
     `).join("");
   });
@@ -1167,7 +1352,7 @@ function renderSixRowGallery() {
     const doubled = [...rowImgs, ...rowImgs];
     const cards = doubled.map(src => `
       <div class="clean-img-card w-64 sm:w-72 h-44 sm:h-48 rounded-xl overflow-hidden border gold-border bg-zinc-900 shrink-0">
-        <img src="${src}" alt="" loading="lazy" class="w-full h-full object-cover" />
+        <img src="${resolvePortfolioImg(src)}" alt="Media 4 Masscomm Work Showcase" loading="lazy" decoding="async" class="w-full h-full object-cover" />
       </div>
     `).join("");
     return `<div class="marquee-wrapper"><div class="marquee-track ${directionClass}">${cards}</div></div>`;
@@ -1214,10 +1399,10 @@ function render3DVsActual() {
   grid.innerHTML = M4M_CONFIG.renderVsActual.map(pair => `
     <div class="bg-zinc-900/60 border gold-border rounded-2xl p-3 grid grid-cols-2 gap-3 gold-glow">
       <div class="clean-img-card aspect-[4/3] rounded-xl overflow-hidden bg-black">
-        <img src="${pair.renderImg}" alt="3D Render" loading="lazy" class="w-full h-full object-cover" />
+        <img src="${resolvePortfolioImg(pair.renderImg)}" alt="3D Render" loading="lazy" decoding="async" class="w-full h-full object-cover" />
       </div>
       <div class="clean-img-card aspect-[4/3] rounded-xl overflow-hidden bg-black">
-        <img src="${pair.actualImg}" alt="Actual Execution" loading="lazy" class="w-full h-full object-cover" />
+        <img src="${resolvePortfolioImg(pair.actualImg)}" alt="Actual Execution" loading="lazy" decoding="async" class="w-full h-full object-cover" />
       </div>
     </div>
   `).join("");
@@ -1228,14 +1413,14 @@ function renderRemainingGallery() {
   if (!grid) return;
   grid.innerHTML = M4M_CONFIG.remainingImages.map(src => `
     <div class="clean-img-card aspect-[4/3] rounded-xl overflow-hidden border gold-border bg-zinc-900">
-      <img src="${src}" alt="Project Gallery" loading="lazy" class="w-full h-full object-cover" />
+      <img src="${resolvePortfolioImg(src)}" alt="Project Gallery" loading="lazy" decoding="async" class="w-full h-full object-cover" />
     </div>
   `).join("");
 }
 
 function renderAvatar(member, sizeClass = "w-20 h-20") {
   if (member.photo) {
-    return `<img src="${member.photo}" alt="${member.name}" class="${sizeClass} rounded-xl object-cover border gold-border shrink-0" />`;
+    return `<img src="${resolvePortfolioImg(member.photo)}" alt="${member.name}" loading="lazy" decoding="async" class="${sizeClass} rounded-xl object-cover object-top border gold-border shrink-0" />`;
   }
   return `
     <div class="${sizeClass} rounded-xl border-2 border-amber-400/60 bg-gradient-to-br from-amber-500/20 via-zinc-900 to-black flex items-center justify-center shrink-0 shadow-inner">
@@ -1247,8 +1432,8 @@ function renderAvatar(member, sizeClass = "w-20 h-20") {
 function renderTeamSections() {
   const img1 = document.getElementById("teamImg1");
   const img2 = document.getElementById("teamImg2");
-  if (img1) img1.src = M4M_CONFIG.teamImages.director1;
-  if (img2) img2.src = M4M_CONFIG.teamImages.director2;
+  if (img1) img1.src = resolvePortfolioImg(M4M_CONFIG.teamImages.director1);
+  if (img2) img2.src = resolvePortfolioImg(M4M_CONFIG.teamImages.director2);
 
   const directorsGrid = document.getElementById("directorsGrid");
   const headsGrid = document.getElementById("headsGrid");
@@ -1573,7 +1758,9 @@ function initPdfDownload() {
 }
 
 function initScrollFade() {
-  const sections = document.querySelectorAll("main > section");
+  const sections = [...document.querySelectorAll("main > section")].filter(
+    sec => !sec.querySelector("#remainingGalleryGrid, #renderVsActualGrid")
+  );
   const cards = document.querySelectorAll(
     "main .grid > div, #directorsGrid > div, #headsGrid > div, #operationsGrid > div, #reelPreviewGrid > div, #renderVsActualGrid > div, #remainingGalleryGrid > div"
   );
@@ -1584,25 +1771,44 @@ function initScrollFade() {
   targets.forEach((el, idx) => {
     el.classList.add("scroll-fade");
     if (el.tagName !== "SECTION") {
-      el.style.transitionDelay = `${(idx % 4) * 70}ms`;
+      el.style.transitionDelay = `${(idx % 4) * 60}ms`;
     }
   });
+
+  const revealVisibleElements = () => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    targets.forEach(el => {
+      if (el.classList.contains("is-visible")) return;
+      const rect = el.getBoundingClientRect();
+      // Reveal if in viewport or already scrolled past (handles fast scrolls & anchor links)
+      if (rect.top <= vh + 40) {
+        el.classList.add("is-visible");
+      }
+    });
+  };
 
   // Ensure hero / first visible section shows smoothly immediately on page load
   if (sections[0]) {
     requestAnimationFrame(() => sections[0].classList.add("is-visible"));
   }
+  requestAnimationFrame(revealVisibleElements);
 
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        obs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: "40px 0px 40px 0px" });
 
-  targets.forEach(el => observer.observe(el));
+    targets.forEach(el => observer.observe(el));
+  } else {
+    targets.forEach(el => el.classList.add("is-visible"));
+  }
+
+  window.addEventListener("scroll", revealVisibleElements, { passive: true });
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
