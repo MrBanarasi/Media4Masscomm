@@ -1164,10 +1164,21 @@ function resolveRelativePageLinks() {
   }
 }
 
+function getCurrentPageName() {
+  const path = window.location.pathname;
+  if (path.endsWith("/")) return "index.html";
+  let seg = path.split("/").pop().toLowerCase();
+  if (!seg) return "index.html";
+  if (!seg.includes(".")) seg += ".html";
+  const knownPages = new Set([
+    "index.html", "about.html", "service.html",
+    "work.html", "team.html", "contact.html", "career.html"
+  ]);
+  return knownPages.has(seg) ? seg : "index.html";
+}
+
 function highlightActiveNav() {
-  let page = window.location.pathname.replace(/\/+$/, "").split("/").pop().toLowerCase();
-  if (!page) page = "index.html";
-  else if (!page.includes(".")) page += ".html";
+  const page = getCurrentPageName();
 
   document.querySelectorAll(".nav-link").forEach(el => {
     const target = (el.getAttribute("data-nav") || "").toLowerCase();
@@ -1615,12 +1626,10 @@ function initForms() {
 }
 
 function initContactPopup() {
-  let page = window.location.pathname.replace(/\/+$/, "").split("/").pop().toLowerCase();
-  if (!page) page = "index.html";
-  else if (!page.includes(".")) page += ".html";
+  const page = getCurrentPageName();
 
-  // Contact page already displays the exact same inline inquiry form
-  if (page === "contact.html" || document.getElementById("inquiryPopupModal")) return;
+  // Contact and Career pages already have dedicated forms
+  if (page === "contact.html" || page === "career.html" || document.getElementById("inquiryPopupModal")) return;
 
   const modal = document.createElement("div");
   modal.id = "inquiryPopupModal";
@@ -1695,10 +1704,10 @@ function initContactPopup() {
   let reopenTimer = null;
   let submitted = false;
 
-  const scheduleNextPopup = () => {
+  const scheduleNextPopup = (delayMs) => {
     clearTimeout(reopenTimer);
     if (submitted) return;
-    reopenTimer = setTimeout(openPopup, 10000);
+    reopenTimer = setTimeout(openPopup, delayMs);
   };
 
   const openPopup = () => {
@@ -1711,7 +1720,7 @@ function initContactPopup() {
   const closePopup = () => {
     modal.classList.add("hidden");
     modal.classList.remove("flex");
-    scheduleNextPopup();
+    scheduleNextPopup(30000);
   };
 
   if (closeBtn) closeBtn.addEventListener("click", closePopup);
@@ -1735,8 +1744,8 @@ function initContactPopup() {
     }
   });
 
-  // Show popup every 10 seconds (first popup at 10s, then 10s after each close)
-  scheduleNextPopup();
+  // Show first popup at 10 seconds, then every 30 seconds after each close
+  scheduleNextPopup(10000);
 }
 
 function initPdfDownload() {
