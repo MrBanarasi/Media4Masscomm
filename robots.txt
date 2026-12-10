@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mrbanarasi.github.io/Media4Masscomm/sitemap.xml
+
