@@ -347,7 +347,28 @@
       </div>
     </section>
 
-    <!-- ==================== 8. LEADERSHIP TEAM ==================== -->
+    <!-- ==================== 8. RECENT BLOGS (LATEST 3) ==================== -->
+    <section id="recent-blogs" class="py-20 bg-zinc-950/60 border-b gold-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <h2 data-i18n="recent_blogs_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
+              Recent Blogs & Insights
+            </h2>
+            <p data-i18n="recent_blogs_sub" class="text-zinc-400 text-xs sm:text-sm mt-2">
+              Latest articles on Gurugram events, site branding, and exhibition craft
+            </p>
+          </div>
+          <a href="asset/blog.html" data-page-link="blog.html" data-i18n="btn_all_blogs"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition self-start sm:self-auto">
+            View All Blogs →
+          </a>
+        </div>
+        <div id="recentBlogsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. LEADERSHIP TEAM ==================== -->
     <section id="team" class="py-20 border-b gold-border">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
@@ -380,7 +401,7 @@
       </div>
     </section>
 
-    <!-- ==================== 9. TESTIMONIALS (LEFT-TO-RIGHT MARQUEE) ==================== -->
+    <!-- ==================== 10. TESTIMONIALS (LEFT-TO-RIGHT MARQUEE) ==================== -->
     <section class="py-20 bg-zinc-950/70 border-b gold-border">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 text-center">
         <h2 data-i18n="testimonial_heading" class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">
@@ -397,6 +418,8 @@
 
   <div id="siteFooter"></div>
 
+  <script src="asset/js/blog-engine.js"></script>
+  <script src="asset/js/blog-data.js"></script>
   <script src="asset/js/script.js"></script>
 </body>
 

@@ -1,0 +1,12 @@
+{
+  "name": "media4masscomm-static-site",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Build-time static blog HTML, SEO metadata, and XML sitemap generator for Media 4 Masscomm Pvt. Ltd.",
+  "scripts": {
+    "build:blogs": "node scripts/build-blogs.mjs",
+    "validate:blogs": "node scripts/validate-build.mjs",
+    "build": "npm run build:blogs && npm run validate:blogs"
+  }
+}
+

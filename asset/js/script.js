@@ -503,7 +503,7 @@ const M4M_CONFIG = {
 const TRANSLATIONS = {
   en: {
     nav_home: "Home", nav_about: "About", nav_service: "Service", nav_work: "Our Work",
-    nav_team: "Team", nav_contact: "Contact Us", nav_career: "Career",
+    nav_team: "Team", nav_blog: "Blog", nav_workbench: "Writer Workbench", nav_contact: "Contact Us", nav_career: "Career",
     srv_menu_event: "Event", srv_menu_exhibition: "Exhibition", srv_menu_site: "Site Branding",
     srv_menu_outdoor: "Out Door Branding", srv_menu_rwa: "RWA Activities",
     btn_pdf: "Download Page PDF", btn_top: "Back to Top ↑",
@@ -640,6 +640,13 @@ const TRANSLATIONS = {
     career_hero_sub: "Join our fast-growing creative studio, 3D visualization unit, operations command, and client servicing team delivering landmark events and branding across 25+ Indian cities.",
     btn_apply_scroll: "Apply Now", openings_kicker: "Current Openings", openings_heading: "Open Positions at M4M",
     career_form_sub: "Submit your details and portfolio link. Our HR team will review your profile and reach out.",
+    recent_blogs_heading: "Recent Blogs & Insights",
+    recent_blogs_sub: "Latest articles on Gurugram events, site branding, and exhibition craft",
+    btn_all_blogs: "View All Blogs →",
+    breadcrumb_blog: "Blog",
+    blog_hero_tag: "Insights • Case Studies • Guides",
+    blog_hero_title: 'Event & Site Branding <span class="gold-gradient-text">Journal</span>',
+    blog_hero_sub: "Playbooks, production cost breakdowns, and real-world case studies from our Sector 48 Gurugram studio across corporate events, exhibitions, and real estate branding.",
     footer_about: "Turnkey experiential marketing, corporate events, 3D exhibition pavilions, architectural site branding, outdoor OOH, and RWA activations across 25+ Indian cities.",
     footer_quick_menu: "Quick Menu", footer_get_in_touch: "Get In Touch",
     footer_hours: "Mon – Sat: 10:00 AM – 7:00 PM IST", footer_social: "Social Media Links",
@@ -647,7 +654,7 @@ const TRANSLATIONS = {
   },
   hi: {
     nav_home: "होम", nav_about: "हमारे बारे में", nav_service: "सेवाएं", nav_work: "हमारा काम",
-    nav_team: "टीम", nav_contact: "संपर्क करें", nav_career: "करियर",
+    nav_team: "टीम", nav_blog: "ब्लॉग", nav_workbench: "लेखक वर्कबेंच", nav_contact: "संपर्क करें", nav_career: "करियर",
     srv_menu_event: "इवेंट", srv_menu_exhibition: "एग्जीबिशन", srv_menu_site: "साइट ब्रांडिंग",
     srv_menu_outdoor: "आउटडोर ब्रांडिंग", srv_menu_rwa: "RWA एक्टिविटीज़",
     btn_pdf: "पेज PDF डाउनलोड करें", btn_top: "ऊपर जाएं ↑",
@@ -782,6 +789,13 @@ const TRANSLATIONS = {
     career_hero_sub: "हमारे क्रिएटिव स्टूडियो, 3D विज़ुअलाइज़ेशन, ऑपरेशंस और क्लाइंट सर्विसिंग टीम से जुड़ें।",
     btn_apply_scroll: "अभी आवेदन करें", openings_kicker: "वर्तमान अवसर", openings_heading: "M4M में रिक्त पद",
     career_form_sub: "अपना विवरण और पोर्टफोलियो लिंक जमा करें। हमारी HR टीम आपसे संपर्क करेगी।",
+    recent_blogs_heading: "ताज़ा ब्लॉग और केस स्टडीज़",
+    recent_blogs_sub: "गुरुग्राम इवेंट्स, साइट ब्रांडिंग और एग्जीबिशन पर हमारे नवीनतम लेख",
+    btn_all_blogs: "सभी ब्लॉग देखें →",
+    breadcrumb_blog: "ब्लॉग",
+    blog_hero_tag: "अंतर्दृष्टि • केस स्टडी • गाइड्स",
+    blog_hero_title: 'इवेंट और साइट ब्रांडिंग <span class="gold-gradient-text">जर्नल</span>',
+    blog_hero_sub: "कॉर्पोरेट इवेंट्स, एग्जीबिशन और रियल एस्टेट ब्रांडिंग पर हमारे सेक्टर 48 गुरुग्राम स्टूडियो के विशेषज्ञ लेख और केस स्टडीज़।",
     footer_about: "पूरे भारत के 25+ शहरों में कॉर्पोरेट इवेंट्स, 3D एग्जीबिशन पवेलियन, आर्किटेक्चरल साइट ब्रांडिंग, आउटडोर OOH और RWA एक्टिवेशन की टर्नकी एजेंसी।",
     footer_quick_menu: "त्वरित मेनू", footer_get_in_touch: "संपर्क विवरण",
     footer_hours: "सोम – शनि: सुबह 10:00 – शाम 7:00 IST", footer_social: "सोशल मीडिया लिंक",
@@ -789,7 +803,7 @@ const TRANSLATIONS = {
   },
   ta: {
     nav_home: "முகப்பு", nav_about: "எங்களைப் பற்றி", nav_service: "சேவைகள்", nav_work: "எங்கள் படைப்புகள்",
-    nav_team: "குழு", nav_contact: "தொடர்பு கொள்ள", nav_career: "வேலைவாய்ப்பு",
+    nav_team: "குழு", nav_blog: "வலைப்பதிவு", nav_workbench: "எழுத்தாளர் தளம்", nav_contact: "தொடர்பு கொள்ள", nav_career: "வேலைவாய்ப்பு",
     srv_menu_event: "நிகழ்வுகள்", srv_menu_exhibition: "கண்காட்சிகள்", srv_menu_site: "சைட் பிராண்டிங்",
     srv_menu_outdoor: "வெளிப்புற பிராண்டிங்", srv_menu_rwa: "RWA செயல்பாடுகள்",
     btn_pdf: "PDF பதிவிறக்கவும்", btn_top: "மேலே செல்ல ↑",
@@ -924,6 +938,13 @@ const TRANSLATIONS = {
     career_hero_sub: "எங்கள் 3D வடிவமைப்பு, செயல்பாட்டு மற்றும் வாடிக்கையாளர் சேவைக் குழுவில் இணையுங்கள்.",
     btn_apply_scroll: "இப்போது விண்ணப்பிக்கவும்", openings_kicker: "தற்போதைய வாய்ப்புகள்", openings_heading: "M4M வேலைவாய்ப்புகள்",
     career_form_sub: "உங்கள் விவரங்களைச் சமர்ப்பிக்கவும்; எங்கள் HR குழு உங்களைத் தொடர்பு கொள்ளும்.",
+    recent_blogs_heading: "சமீபத்திய கட்டுரைகள் & நுண்ணறிவுகள்",
+    recent_blogs_sub: "குருகிராம் நிகழ்வுகள், சைட் பிராண்டிங் மற்றும் கண்காட்சி கலை பற்றிய சமீபத்திய கட்டுரைகள்",
+    btn_all_blogs: "அனைத்து கட்டுரைகள் →",
+    breadcrumb_blog: "வலைப்பதிவு",
+    blog_hero_tag: "நுண்ணறிவுகள் • ஆய்வுகள் • வழிகாட்டிகள்",
+    blog_hero_title: 'நிகழ்வு & சைட் பிராண்டிங் <span class="gold-gradient-text">இதழ்</span>',
+    blog_hero_sub: "கார்ப்பரேட் நிகழ்வுகள், கண்காட்சிகள் மற்றும் ரியல் எஸ்டேட் பிராண்டிங் குறித்த எங்கள் குருகிராம் குழுவின் கட்டுரைகள்.",
     footer_about: "இந்தியா முழுவதும் 25+ நகரங்களில் கார்ப்பரேட் நிகழ்வுகள், 3D கண்காட்சி அரங்குகள், சைட் பிராண்டிங், OOH மற்றும் RWA செயல்பாடுகளை வழங்கும் முன்னணி நிறுவனம்.",
     footer_quick_menu: "விரைவு மெனு", footer_get_in_touch: "தொடர்பு விவரங்கள்",
     footer_hours: "திங்கள் – சனி: காலை 10:00 – மாலை 7:00 IST", footer_social: "சமூக வலைத்தளங்கள்",
@@ -931,12 +952,30 @@ const TRANSLATIONS = {
   }
 };
 
+function getPathContext() {
+  const path = window.location.pathname;
+  if (/\/asset\/blog\/[^/]+\/?(?:index\.html)?$/i.test(path)) {
+    return { depth: 2, assetPrefix: "../../", rootPrefix: "../../../", inBlogPost: true };
+  }
+  if (/\/asset\/[^/]*$/i.test(path)) {
+    return { depth: 1, assetPrefix: "", rootPrefix: "../", inBlogPost: false };
+  }
+  return { depth: 0, assetPrefix: "asset/", rootPrefix: "", inBlogPost: false };
+}
+
 function isInsideAssetFolder() {
-  return /\/asset\/[^/]*$/i.test(window.location.pathname);
+  return getPathContext().depth >= 1;
 }
 
 function getAssetPrefix() {
-  return isInsideAssetFolder() ? "" : "asset/";
+  return getPathContext().assetPrefix;
+}
+
+function resolveBlogHref(slug) {
+  const { assetPrefix } = getPathContext();
+  const cleanSlug = window.M4MBlogEngine ? window.M4MBlogEngine.slugify(slug) : String(slug || "").trim();
+  const fileSuffix = window.location.protocol === "file:" ? "index.html" : "";
+  return `${assetPrefix}blog/${cleanSlug}/${fileSuffix}`;
 }
 
 function getFallbackHeaderHtml() {
@@ -970,6 +1009,7 @@ function getFallbackHeaderHtml() {
         </div>
       </div>
       <a href="work.html" data-page-link="work.html" data-nav="work.html" data-i18n="nav_work" class="nav-link hover:text-amber-400 transition">Our Work</a>
+      <a href="blog.html" data-page-link="blog.html" data-nav="blog.html" data-i18n="nav_blog" class="nav-link hover:text-amber-400 transition">Blog</a>
       <a href="team.html" data-page-link="team.html" data-nav="team.html" data-i18n="nav_team" class="nav-link hover:text-amber-400 transition">Team</a>
       <a href="contact.html" data-page-link="contact.html" data-nav="contact.html" data-i18n="nav_contact" class="nav-link hover:text-amber-400 transition">Contact Us</a>
       <a href="career.html" data-page-link="career.html" data-nav="career.html" data-i18n="nav_career" class="nav-link hover:text-amber-400 transition">Career</a>
@@ -1008,6 +1048,7 @@ function getFallbackHeaderHtml() {
       </div>
     </div>
     <a href="work.html" data-page-link="work.html" data-nav="work.html" data-i18n="nav_work" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Our Work</a>
+    <a href="blog.html" data-page-link="blog.html" data-nav="blog.html" data-i18n="nav_blog" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Blog</a>
     <a href="team.html" data-page-link="team.html" data-nav="team.html" data-i18n="nav_team" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Team</a>
     <a href="contact.html" data-page-link="contact.html" data-nav="contact.html" data-i18n="nav_contact" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Contact Us</a>
     <a href="career.html" data-page-link="career.html" data-nav="career.html" data-i18n="nav_career" class="mobile-nav-item block py-1 text-zinc-200 hover:text-amber-400">Career</a>
@@ -1035,9 +1076,11 @@ function getFallbackFooterHtml() {
         <li><a href="about.html" data-page-link="about.html" data-i18n="nav_about" class="hover:text-amber-300 transition">About</a></li>
         <li><a href="service.html" data-page-link="service.html" data-i18n="nav_service" class="hover:text-amber-300 transition">Service</a></li>
         <li><a href="work.html" data-page-link="work.html" data-i18n="nav_work" class="hover:text-amber-300 transition">Our Work</a></li>
+        <li><a href="blog.html" data-page-link="blog.html" data-i18n="nav_blog" class="hover:text-amber-300 transition">Blog</a></li>
         <li><a href="team.html" data-page-link="team.html" data-i18n="nav_team" class="hover:text-amber-300 transition">Team</a></li>
         <li><a href="contact.html" data-page-link="contact.html" data-i18n="nav_contact" class="hover:text-amber-300 transition">Contact Us</a></li>
         <li><a href="career.html" data-page-link="career.html" data-i18n="nav_career" class="hover:text-amber-300 transition">Career</a></li>
+        <li><a href="workbench.html" data-page-link="workbench.html" data-i18n="nav_workbench" class="hover:text-amber-300 transition">Writer Workbench</a></li>
       </ul>
     </div>
     <div class="lg:col-span-3 space-y-3 text-sm text-zinc-400">
@@ -1132,21 +1175,21 @@ async function loadPartials() {
 }
 
 function resolveRelativePageLinks() {
-  const inAsset = isInsideAssetFolder();
+  const { assetPrefix, rootPrefix } = getPathContext();
   document.querySelectorAll("[data-page-link]").forEach(el => {
     const target = el.getAttribute("data-page-link");
     if (!target) return;
-    if (inAsset) {
-      el.setAttribute("href", target === "index.html" ? "../index.html" : target);
+    if (target === "index.html") {
+      el.setAttribute("href", `${rootPrefix}index.html`);
     } else {
-      el.setAttribute("href", target === "index.html" ? "index.html" : `asset/${target}`);
+      el.setAttribute("href", `${assetPrefix}${target}`);
     }
   });
 
   document.querySelectorAll("[data-img-link]").forEach(el => {
     const target = el.getAttribute("data-img-link");
     if (!target) return;
-    const resolved = inAsset ? target : `asset/${target}`;
+    const resolved = `${assetPrefix}${target}`;
     if (el.getAttribute("src") !== resolved) {
       el.classList.remove("hidden");
       if (el.nextElementSibling) el.nextElementSibling.classList.add("hidden");
@@ -1165,6 +1208,8 @@ function resolveRelativePageLinks() {
 }
 
 function getCurrentPageName() {
+  const ctx = getPathContext();
+  if (ctx.inBlogPost) return "blog.html";
   const path = window.location.pathname;
   if (path.endsWith("/")) return "index.html";
   let seg = path.split("/").pop().toLowerCase();
@@ -1172,7 +1217,7 @@ function getCurrentPageName() {
   if (!seg.includes(".")) seg += ".html";
   const knownPages = new Set([
     "index.html", "about.html", "service.html",
-    "work.html", "team.html", "contact.html", "career.html"
+    "work.html", "blog.html", "workbench.html", "team.html", "contact.html", "career.html"
   ]);
   return knownPages.has(seg) ? seg : "index.html";
 }
@@ -1628,8 +1673,8 @@ function initForms() {
 function initContactPopup() {
   const page = getCurrentPageName();
 
-  // Contact and Career pages already have dedicated forms
-  if (page === "contact.html" || page === "career.html" || document.getElementById("inquiryPopupModal")) return;
+  // Contact, Career, and Workbench pages should not be interrupted by the inquiry modal
+  if (page === "contact.html" || page === "career.html" || page === "workbench.html" || document.getElementById("inquiryPopupModal")) return;
 
   const modal = document.createElement("div");
   modal.id = "inquiryPopupModal";
@@ -1748,6 +1793,1206 @@ function initContactPopup() {
   scheduleNextPopup(10000);
 }
 
+/* ==================== BLOG & WRITER WORKBENCH ==================== */
+const M4M_BLOG_STORAGE_KEY = "m4m_blog_posts_v1";
+const M4M_BLOG_REDIRECTS_KEY = "m4m_blog_redirects_v1";
+const M4M_WB_SESSION_KEY = "m4m_wb_auth_session";
+const M4M_WB_USER = "admin";
+// SHA-256 of default passcode ("M4M@2026") — UI gate only on static hosting
+const M4M_WB_PASS_HASH = "7e35612b9753131b771d054becdd8f5b82c886878dff56e059f926ca57d6416e";
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function getAllBlogPosts() {
+  let posts = null;
+  try {
+    const saved = localStorage.getItem(M4M_BLOG_STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed)) posts = parsed;
+    }
+  } catch (_) {}
+
+  if (!posts) {
+    posts = Array.isArray(window.M4M_DEFAULT_BLOGS) ? [...window.M4M_DEFAULT_BLOGS] : [];
+  }
+
+  const normalize = window.M4MBlogEngine ? window.M4MBlogEngine.normalizePost : (p) => p;
+  return posts
+    .map(normalize)
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+}
+
+function getPublishedBlogs() {
+  return getAllBlogPosts().filter(p => p.status !== "draft");
+}
+
+function saveBlogsToStorage(posts) {
+  localStorage.setItem(M4M_BLOG_STORAGE_KEY, JSON.stringify(posts));
+}
+
+function getBlogRedirects() {
+  try {
+    const raw = localStorage.getItem(M4M_BLOG_REDIRECTS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveBlogRedirects(redirects) {
+  localStorage.setItem(M4M_BLOG_REDIRECTS_KEY, JSON.stringify(redirects || []));
+}
+
+function openBlogReaderModal(rawPost) {
+  if (!rawPost) return;
+  const normalize = window.M4MBlogEngine ? window.M4MBlogEngine.normalizePost : (p) => p;
+  const post = normalize(rawPost);
+  let modal = document.getElementById("blogArticleModal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "blogArticleModal";
+    modal.className = "fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    document.body.appendChild(modal);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeBlogReaderModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) closeBlogReaderModal();
+    });
+  }
+
+  const coverSrc = resolvePortfolioImg(post.coverImage || "img/portfolio/main/256.jpg");
+  const bodyHtml = window.M4MBlogEngine
+    ? window.M4MBlogEngine.renderMarkdown(post.content, { imagePrefix: getAssetPrefix() })
+    : `<p class="text-zinc-300">${escapeHtml(post.content)}</p>`;
+
+  modal.innerHTML = `
+    <div class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-zinc-950 border gold-border rounded-2xl gold-glow shadow-2xl">
+      <button type="button" id="closeBlogReaderBtn" aria-label="Close preview"
+        class="sticky top-4 float-right mr-4 mt-4 z-10 w-9 h-9 rounded-full bg-black/80 border gold-border text-amber-300 hover:bg-amber-400 hover:text-black transition flex items-center justify-center text-lg font-bold">
+        ✕
+      </button>
+      <div class="h-56 sm:h-72 w-full overflow-hidden bg-zinc-900">
+        <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(post.coverAlt)}" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-wrap items-center gap-3 text-xs mb-3">
+          <span class="px-3 py-1 rounded-full bg-amber-400/15 border gold-border text-amber-300 font-semibold">${escapeHtml(post.category)}</span>
+          <span class="px-2.5 py-0.5 rounded-full border border-zinc-700 text-zinc-300 uppercase text-[10px]">${escapeHtml(post.status)}</span>
+          <span class="text-zinc-400">${escapeHtml(post.date)}</span>
+          <span class="text-zinc-500">• ${escapeHtml(post.readTime)}</span>
+          <span class="text-zinc-400">• By ${escapeHtml(post.author)}</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text mb-4 leading-snug">
+          ${escapeHtml(post.title)}
+        </h2>
+        <p class="text-zinc-400 text-sm italic border-l-2 border-amber-400 pl-4 mb-6">
+          ${escapeHtml(post.excerpt)}
+        </p>
+        <div class="max-w-none">
+          ${bodyHtml}
+        </div>
+      </div>
+    </div>
+  `;
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  const closeBtn = document.getElementById("closeBlogReaderBtn");
+  if (closeBtn) closeBtn.addEventListener("click", closeBlogReaderModal);
+}
+
+function closeBlogReaderModal() {
+  const modal = document.getElementById("blogArticleModal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+}
+
+function buildBlogCardHtml(post) {
+  const coverSrc = resolvePortfolioImg(post.coverImage || "img/portfolio/main/256.jpg");
+  const postHref = resolveBlogHref(post.slug);
+  return `
+    <article class="bg-zinc-900/75 border gold-border rounded-2xl overflow-hidden flex flex-col justify-between hover:border-amber-400 transition gold-glow">
+      <div>
+        <a href="${escapeHtml(postHref)}" class="block aspect-[16/10] w-full overflow-hidden bg-black border-b gold-border">
+          <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(post.coverAlt || post.title)}" loading="lazy" decoding="async"
+            class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+        </a>
+        <div class="p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mb-3">
+            <span class="px-3 py-1 rounded-full bg-amber-400/10 border gold-border text-amber-300 font-semibold">
+              ${escapeHtml(post.category || "Insights")}
+            </span>
+            <time datetime="${escapeHtml(post.date || "")}" class="text-zinc-400">${escapeHtml(post.date || "")}</time>
+          </div>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-white leading-snug mb-2.5 line-clamp-2">
+            <a href="${escapeHtml(postHref)}" class="hover:text-amber-300 transition">${escapeHtml(post.title)}</a>
+          </h3>
+          <p class="text-zinc-400 text-sm leading-relaxed line-clamp-3">
+            ${escapeHtml(post.excerpt)}
+          </p>
+        </div>
+      </div>
+      <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-zinc-800/80 mt-2">
+        <span class="text-xs text-zinc-500">${escapeHtml(post.readTime || "4 min read")}</span>
+        <a href="${escapeHtml(postHref)}"
+          class="text-xs font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-4">
+          Read Article →
+        </a>
+      </div>
+    </article>
+  `;
+}
+
+function renderRecentBlogs() {
+  const grid = document.getElementById("recentBlogsGrid");
+  if (!grid) return;
+  const latestThree = getPublishedBlogs().slice(0, 3);
+  grid.innerHTML = latestThree.map(post => buildBlogCardHtml(post)).join("");
+}
+
+function initBlogPage() {
+  const grid = document.getElementById("blogPostsGrid");
+  if (!grid) return;
+
+  const emptyEl = document.getElementById("blogEmptyState");
+  const searchEl = document.getElementById("blogSearchInput");
+  const catButtons = document.querySelectorAll(".blog-cat-btn");
+
+  let activeCategory = "all";
+  let query = "";
+
+  const renderFiltered = () => {
+    const allPosts = getPublishedBlogs();
+    const filtered = allPosts.filter(p => {
+      const catMatch = activeCategory === "all" || (p.category || "") === activeCategory;
+      const q = query.trim().toLowerCase();
+      const textMatch = !q ||
+        (p.title || "").toLowerCase().includes(q) ||
+        (p.excerpt || "").toLowerCase().includes(q) ||
+        (p.category || "").toLowerCase().includes(q) ||
+        (p.focusKeyword || "").toLowerCase().includes(q) ||
+        (p.content || "").toLowerCase().includes(q);
+      return catMatch && textMatch;
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = "";
+      if (emptyEl) emptyEl.classList.remove("hidden");
+      return;
+    }
+
+    if (emptyEl) emptyEl.classList.add("hidden");
+    grid.innerHTML = filtered.map(post => buildBlogCardHtml(post)).join("");
+  };
+
+  catButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeCategory = btn.getAttribute("data-category") || "all";
+      catButtons.forEach(b => {
+        b.className = "blog-cat-btn px-5 py-2 rounded-full border gold-border text-amber-300 font-semibold text-xs tracking-wide hover:bg-amber-400/10 transition";
+      });
+      btn.className = "blog-cat-btn px-5 py-2 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-xs tracking-wide transition";
+      renderFiltered();
+    });
+  });
+
+  if (searchEl) {
+    searchEl.addEventListener("input", () => {
+      query = searchEl.value || "";
+      renderFiltered();
+    });
+  }
+
+  renderFiltered();
+}
+
+async function sha256Hex(text) {
+  if (window.crypto && window.crypto.subtle) {
+    const data = new TextEncoder().encode(text);
+    const hashBuffer = await window.crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  const K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  const bytes = Array.from(new TextEncoder().encode(text));
+  const bitLen = bytes.length * 8;
+  bytes.push(0x80);
+  while ((bytes.length % 64) !== 56) bytes.push(0);
+  for (let i = 7; i >= 0; i--) bytes.push((bitLen / Math.pow(2, i * 8)) & 0xff);
+  const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+  for (let i = 0; i < bytes.length; i += 64) {
+    const W = new Array(64);
+    for (let t = 0; t < 16; t++) {
+      W[t] = (bytes[i + t * 4] << 24) | (bytes[i + t * 4 + 1] << 16) | (bytes[i + t * 4 + 2] << 8) | bytes[i + t * 4 + 3];
+    }
+    for (let t = 16; t < 64; t++) {
+      const s0 = rotr(7, W[t - 15]) ^ rotr(18, W[t - 15]) ^ (W[t - 15] >>> 3);
+      const s1 = rotr(17, W[t - 2]) ^ rotr(19, W[t - 2]) ^ (W[t - 2] >>> 10);
+      W[t] = (W[t - 16] + s0 + W[t - 7] + s1) | 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let t = 0; t < 64; t++) {
+      const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+      const ch = (e & f) ^ ((~e) & g);
+      const temp1 = (h + S1 + ch + K[t] + W[t]) | 0;
+      const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (S0 + maj) | 0;
+      h = g; g = f; f = e; e = (d + temp1) | 0; d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+  }
+  return H.map(x => (x >>> 0).toString(16).padStart(8, "0")).join("");
+}
+
+function initBlogWorkbench() {
+  const loginSection = document.getElementById("workbenchLoginSection");
+  const dashboard = document.getElementById("workbenchDashboard");
+  if (!loginSection || !dashboard) return;
+
+  const engine = window.M4MBlogEngine;
+  if (!engine) return;
+
+  const loginForm = document.getElementById("wbLoginForm");
+  const userInput = document.getElementById("wbUsername");
+  const passInput = document.getElementById("wbPassword");
+  const togglePassBtn = document.getElementById("wbTogglePassBtn");
+  const loginError = document.getElementById("wbLoginError");
+  const activeUserLabel = document.getElementById("wbActiveUser");
+  const logoutBtn = document.getElementById("wbLogoutBtn");
+
+  const postForm = document.getElementById("wbPostForm");
+  const editIdEl = document.getElementById("wbEditId");
+  const origSlugEl = document.getElementById("wbOriginalSlug");
+  const formHeading = document.getElementById("wbFormHeading");
+  const saveBtn = document.getElementById("wbSavePostBtn");
+  const saveDraftBtn = document.getElementById("wbSaveDraftBtn");
+  const actionBanner = document.getElementById("wbActionBanner");
+
+  const titleEl = document.getElementById("wbTitle");
+  const slugEl = document.getElementById("wbSlug");
+  const slugStatusEl = document.getElementById("wbSlugStatus");
+  const urlPreviewEl = document.getElementById("wbUrlPreview");
+  const catEl = document.getElementById("wbCategory");
+  const statusEl = document.getElementById("wbStatus");
+  const authorEl = document.getElementById("wbAuthor");
+  const dateEl = document.getElementById("wbDate");
+  const updatedDateEl = document.getElementById("wbUpdatedDate");
+  const readTimeEl = document.getElementById("wbReadTime");
+  const coverEl = document.getElementById("wbCover");
+  const coverAltEl = document.getElementById("wbCoverAlt");
+  const coverPresetEl = document.getElementById("wbCoverPreset");
+  const coverUploadEl = document.getElementById("wbCoverUpload");
+  const excerptEl = document.getElementById("wbExcerpt");
+
+  const seoTitleEl = document.getElementById("wbSeoTitle");
+  const seoTitleCountEl = document.getElementById("wbSeoTitleCount");
+  const seoDescEl = document.getElementById("wbSeoDesc");
+  const seoDescCountEl = document.getElementById("wbSeoDescCount");
+  const autoSeoBtn = document.getElementById("wbAutoSeoBtn");
+  const focusKwEl = document.getElementById("wbFocusKeyword");
+  const secondaryKwEl = document.getElementById("wbSecondaryKeywords");
+  const canonicalEl = document.getElementById("wbCanonicalUrl");
+  const robotsEl = document.getElementById("wbRobots");
+  const ogTitleEl = document.getElementById("wbOgTitle");
+  const ogDescEl = document.getElementById("wbOgDesc");
+  const ogImgEl = document.getElementById("wbOgImage");
+
+  const contentEl = document.getElementById("wbContent");
+  const toggleSplitBtn = document.getElementById("wbToggleSplitPreviewBtn");
+  const splitBox = document.getElementById("wbSplitPreviewBox");
+  const splitContent = document.getElementById("wbSplitPreviewContent");
+
+  const pkgSummaryEl = document.getElementById("wbPackageSummary");
+  const postListEl = document.getElementById("wbPostList");
+  const postCountEl = document.getElementById("wbPostCount");
+  const filterBtns = document.querySelectorAll(".wb-filter-btn");
+
+  const ghRepoEl = document.getElementById("wbGhRepo");
+  const ghBranchEl = document.getElementById("wbGhBranch");
+  const ghTokenEl = document.getElementById("wbGhToken");
+  const ghPushBtn = document.getElementById("wbPushGithubBtn");
+  const ghStatusEl = document.getElementById("wbGhStatus");
+
+  const sbAdapter = root && root.M4MSupabaseAdapter ? root.M4MSupabaseAdapter : window.M4MSupabaseAdapter;
+  const sbUrlEl = document.getElementById("wbSbUrl");
+  const sbAnonEl = document.getElementById("wbSbAnonKey");
+  const sbSaveBtn = document.getElementById("wbSbSaveBtn");
+  const sbClearBtn = document.getElementById("wbSbClearBtn");
+  const sbStatusEl = document.getElementById("wbSbStatus");
+  const authNoticeEl = document.getElementById("wbAuthNoticeBox");
+  const userLabelEl = document.getElementById("wbUsernameLabel");
+  const sbActionsBox = document.getElementById("wbSupabaseActionsBox");
+  const sbSeedBtn = document.getElementById("wbSeedSupabaseBtn");
+  const sbTriggerBtn = document.getElementById("wbTriggerEdgeBtn");
+  const sbEdgeStatusEl = document.getElementById("wbEdgeStatus");
+
+  const isSupabaseMode = () => Boolean(sbAdapter && sbAdapter.isConfigured());
+  let supabaseAuthed = false;
+
+  const refreshAuthModeUi = () => {
+    const active = isSupabaseMode();
+    if (sbAdapter && sbAdapter.getConfig()) {
+      const cfg = sbAdapter.getConfig();
+      if (sbUrlEl) sbUrlEl.value = cfg.url || "";
+      if (sbAnonEl) sbAnonEl.value = cfg.anonKey || "";
+    }
+    if (userLabelEl) userLabelEl.textContent = active ? "Admin Email" : "Username";
+    if (userInput) userInput.placeholder = active ? "editor@company.com" : "Enter username";
+    if (authNoticeEl) {
+      authNoticeEl.innerHTML = active
+        ? "<strong>Supabase Auth Active:</strong> Sign in with your Supabase editor email &amp; password (JWT + Postgres RLS enabled)."
+        : "<strong>Static Mode Notice:</strong> Without Supabase connected, login provides client-side UI gating only (not server-side security). Connect Supabase below for real JWT Auth, Postgres drafts &amp; Storage.";
+    }
+    if (sbActionsBox) sbActionsBox.classList.toggle("hidden", !(active && supabaseAuthed));
+  };
+
+  let slugManuallyEdited = false;
+  let canonicalManuallyEdited = false;
+  let activeListFilter = "all";
+
+  const todayIso = () => new Date().toISOString().slice(0, 10);
+
+  const showBanner = (msg, isError = false) => {
+    if (!actionBanner) return;
+    actionBanner.textContent = msg;
+    actionBanner.className = isError
+      ? "p-3.5 rounded-xl bg-red-500/15 border border-red-400/40 text-red-300 text-xs"
+      : "p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs";
+    actionBanner.classList.remove("hidden");
+    setTimeout(() => actionBanner.classList.add("hidden"), 6000);
+  };
+
+  const updateCharCounter = (inputEl, countEl, minRec, maxRec) => {
+    if (!inputEl || !countEl) return;
+    const len = (inputEl.value || "").trim().length;
+    countEl.textContent = `${len} / ${maxRec} chars`;
+    if (len === 0) {
+      countEl.className = "text-[11px] font-medium text-zinc-400";
+    } else if (len >= minRec && len <= maxRec) {
+      countEl.className = "text-[11px] font-semibold text-emerald-400";
+    } else if (len > maxRec) {
+      countEl.className = "text-[11px] font-semibold text-red-400";
+    } else {
+      countEl.className = "text-[11px] font-semibold text-amber-300";
+    }
+  };
+
+  const checkSlugAvailability = () => {
+    if (!slugEl || !slugStatusEl) return true;
+    const clean = engine.slugify(slugEl.value);
+    const currentId = editIdEl ? editIdEl.value.trim() : "";
+    const duplicate = getAllBlogPosts().some(p => p.slug === clean && p.id !== currentId);
+
+    if (urlPreviewEl) urlPreviewEl.textContent = clean ? engine.getBlogUrl(clean) : `${engine.SITE_BASE_URL}/asset/blog/`;
+    if (canonicalEl && !canonicalManuallyEdited && clean) {
+      canonicalEl.value = engine.getBlogUrl(clean);
+    }
+
+    if (!clean) {
+      slugStatusEl.textContent = "Required";
+      slugStatusEl.className = "text-[11px] font-semibold text-zinc-500";
+      return false;
+    }
+    if (duplicate) {
+      slugStatusEl.textContent = "Duplicate slug! Change URL";
+      slugStatusEl.className = "text-[11px] font-semibold text-red-400";
+      return false;
+    }
+    slugStatusEl.textContent = "Unique URL ready";
+    slugStatusEl.className = "text-[11px] font-semibold text-emerald-400";
+    return true;
+  };
+
+  const updatePackageSummary = () => {
+    const posts = getAllBlogPosts();
+    const redirects = getBlogRedirects();
+    const files = engine.buildPublishPackageFiles(posts, redirects);
+    const htmlCount = files.filter(f => f.path.endsWith("/index.html")).length;
+    if (pkgSummaryEl) {
+      pkgSummaryEl.textContent = `${htmlCount} HTML page${htmlCount === 1 ? "" : "s"} + sitemap + data (${files.length} files)`;
+    }
+  };
+
+  const renderSplitPreview = () => {
+    if (!splitBox || !splitContent || splitBox.classList.contains("hidden")) return;
+    splitContent.innerHTML = engine.renderMarkdown(contentEl ? contentEl.value : "", { imagePrefix: getAssetPrefix() });
+  };
+
+  const resetEditor = () => {
+    slugManuallyEdited = false;
+    canonicalManuallyEdited = false;
+    if (editIdEl) editIdEl.value = "";
+    if (origSlugEl) origSlugEl.value = "";
+    if (postForm) postForm.reset();
+    if (statusEl) statusEl.value = "published";
+    if (dateEl) dateEl.value = todayIso();
+    if (updatedDateEl) updatedDateEl.value = todayIso();
+    if (authorEl) authorEl.value = "Anuj Vishwakarma";
+    if (readTimeEl) readTimeEl.value = "4 min read";
+    if (coverEl) coverEl.value = "img/portfolio/main/256.jpg";
+    if (robotsEl) robotsEl.value = "index, follow, max-image-preview:large";
+    if (formHeading) formHeading.textContent = "Write New Blog Post";
+    if (saveBtn) saveBtn.textContent = "Publish Blog & Generate HTML";
+    updateCharCounter(seoTitleEl, seoTitleCountEl, 40, 60);
+    updateCharCounter(seoDescEl, seoDescCountEl, 110, 160);
+    checkSlugAvailability();
+    renderSplitPreview();
+  };
+
+  const collectFormRecord = (forcedStatus) => {
+    const slug = engine.slugify(slugEl.value || titleEl.value) || `post-${Date.now()}`;
+    const title = titleEl.value.trim();
+    const excerpt = excerptEl.value.trim();
+    const seoTitle = (seoTitleEl.value || `${title} | Media 4 Masscomm Pvt. Ltd.`).trim();
+    const seoDescription = (seoDescEl.value || excerpt).trim();
+    const coverImage = (coverEl.value || "img/portfolio/main/256.jpg").trim();
+    const existingId = editIdEl.value.trim();
+
+    return engine.normalizePost({
+      id: existingId || slug,
+      slug,
+      status: forcedStatus || (statusEl ? statusEl.value : "published"),
+      title,
+      category: catEl.value,
+      author: authorEl.value.trim() || "Media 4 Masscomm Editorial",
+      date: dateEl.value || todayIso(),
+      updatedDate: updatedDateEl.value || todayIso(),
+      readTime: readTimeEl.value.trim() || "4 min read",
+      coverImage,
+      coverAlt: (coverAltEl.value || title).trim(),
+      excerpt,
+      content: contentEl.value.trim(),
+      seoTitle,
+      seoDescription,
+      focusKeyword: focusKwEl.value.trim(),
+      secondaryKeywords: secondaryKwEl.value.trim(),
+      canonicalUrl: (canonicalEl.value || engine.getBlogUrl(slug)).trim(),
+      ogTitle: (ogTitleEl.value || seoTitle).trim(),
+      ogDescription: (ogDescEl.value || seoDescription).trim(),
+      ogImage: (ogImgEl.value || coverImage).trim(),
+      robots: robotsEl ? robotsEl.value : "index, follow, max-image-preview:large"
+    });
+  };
+
+  const renderWorkbenchList = () => {
+    const allPosts = getAllBlogPosts();
+    const filtered = allPosts.filter(p => activeListFilter === "all" || p.status === activeListFilter);
+    if (postCountEl) postCountEl.textContent = String(allPosts.length);
+    updatePackageSummary();
+    if (!postListEl) return;
+
+    if (!filtered.length) {
+      postListEl.innerHTML = `<div class="text-xs text-zinc-500 py-6 text-center">No posts in this view.</div>`;
+      return;
+    }
+
+    postListEl.innerHTML = filtered.map(p => {
+      const isPub = p.status === "published";
+      const badgeCls = isPub
+        ? "bg-emerald-500/15 border-emerald-400/40 text-emerald-300"
+        : "bg-zinc-800 border-zinc-700 text-zinc-300";
+      const robotsNote = /noindex/i.test(p.robots) ? ' • <span class="text-amber-300">NOINDEX</span>' : "";
+      const liveHref = resolveBlogHref(p.slug);
+      return `
+        <div class="bg-black/60 border border-zinc-800 rounded-xl p-3.5 flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2 text-[10px] mb-1">
+                <span class="px-2 py-0.5 rounded-full border ${badgeCls} uppercase font-semibold">${escapeHtml(p.status)}</span>
+                <span class="text-amber-300 font-semibold">${escapeHtml(p.category)}</span>
+                <span class="text-zinc-500">${escapeHtml(p.date)}${robotsNote}</span>
+              </div>
+              <h4 class="text-sm font-bold text-white truncate">${escapeHtml(p.title)}</h4>
+              <div class="text-[11px] text-zinc-500 truncate">/asset/blog/${escapeHtml(p.slug)}/</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" data-wb-preview="${escapeHtml(p.id)}"
+              class="px-2.5 py-1 rounded-lg border border-zinc-700 text-[11px] text-zinc-300 hover:border-amber-400 hover:text-amber-300 transition">Preview</button>
+            ${isPub ? `<a href="${escapeHtml(liveHref)}" target="_blank" class="px-2.5 py-1 rounded-lg border border-zinc-700 text-[11px] text-emerald-300 hover:border-emerald-400 transition">Page ↗</a>` : ""}
+            <button type="button" data-wb-edit="${escapeHtml(p.id)}"
+              class="px-2.5 py-1 rounded-lg border gold-border text-[11px] text-amber-300 hover:bg-amber-400 hover:text-black transition">Edit</button>
+            <button type="button" data-wb-toggle="${escapeHtml(p.id)}"
+              class="px-2.5 py-1 rounded-lg border border-zinc-700 text-[11px] text-zinc-300 hover:border-amber-400 transition">${isPub ? "Unpublish" : "Publish"}</button>
+            <button type="button" data-wb-delete="${escapeHtml(p.id)}"
+              class="px-2.5 py-1 rounded-lg border border-red-400/40 text-[11px] text-red-300 hover:bg-red-500/20 transition">Delete</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    postListEl.querySelectorAll("[data-wb-preview]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const post = getAllBlogPosts().find(x => x.id === btn.getAttribute("data-wb-preview"));
+        if (post) openBlogReaderModal(post);
+      });
+    });
+
+    postListEl.querySelectorAll("[data-wb-edit]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const post = getAllBlogPosts().find(x => x.id === btn.getAttribute("data-wb-edit"));
+        if (!post) return;
+        slugManuallyEdited = true;
+        canonicalManuallyEdited = Boolean(post.canonicalUrl && post.canonicalUrl !== engine.getBlogUrl(post.slug));
+
+        editIdEl.value = post.id;
+        origSlugEl.value = post.slug || "";
+        titleEl.value = post.title || "";
+        slugEl.value = post.slug || "";
+        catEl.value = post.category || "Real Estate Events";
+        statusEl.value = post.status || "published";
+        authorEl.value = post.author || "Anuj Vishwakarma";
+        dateEl.value = post.date || todayIso();
+        updatedDateEl.value = todayIso();
+        readTimeEl.value = post.readTime || "4 min read";
+        coverEl.value = post.coverImage || "";
+        coverAltEl.value = post.coverAlt || post.title || "";
+        excerptEl.value = post.excerpt || "";
+        seoTitleEl.value = post.seoTitle || "";
+        seoDescEl.value = post.seoDescription || "";
+        focusKwEl.value = post.focusKeyword || "";
+        secondaryKwEl.value = post.secondaryKeywords || "";
+        canonicalEl.value = post.canonicalUrl || engine.getBlogUrl(post.slug);
+        robotsEl.value = post.robots || "index, follow, max-image-preview:large";
+        ogTitleEl.value = post.ogTitle || "";
+        ogDescEl.value = post.ogDescription || "";
+        ogImgEl.value = post.ogImage || "";
+        contentEl.value = post.content || "";
+
+        if (formHeading) formHeading.textContent = "Edit Blog Post";
+        if (saveBtn) saveBtn.textContent = "Update Blog & Regenerate HTML";
+        updateCharCounter(seoTitleEl, seoTitleCountEl, 40, 60);
+        updateCharCounter(seoDescEl, seoDescCountEl, 110, 160);
+        checkSlugAvailability();
+        renderSplitPreview();
+        titleEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+
+    postListEl.querySelectorAll("[data-wb-toggle]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-wb-toggle");
+        let changed = null;
+        const all = getAllBlogPosts().map(p => {
+          if (p.id !== id) return p;
+          const nextStatus = p.status === "published" ? "draft" : "published";
+          changed = { ...p, status: nextStatus, updatedDate: todayIso() };
+          return changed;
+        });
+        if (isSupabaseMode() && supabaseAuthed && changed) {
+          try {
+            await sbAdapter.upsertPost(changed, null);
+          } catch (err) {
+            showBanner(`Supabase error: ${err.message}`, true);
+            return;
+          }
+        }
+        saveBlogsToStorage(all);
+        renderWorkbenchList();
+        showBanner("Post status updated! Rebuild / Export ZIP or Trigger GitHub Actions to update live pages.");
+      });
+    });
+
+    postListEl.querySelectorAll("[data-wb-delete]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-wb-delete");
+        const target = getAllBlogPosts().find(x => x.id === id);
+        if (!target) return;
+        const msg = target.status === "published"
+          ? `Delete published blog "${target.title}"? Its HTML page & sitemap entry will also be removed on the next GitHub push / ZIP export.`
+          : `Delete draft "${target.title}"?`;
+        if (!confirm(msg)) return;
+        if (isSupabaseMode() && supabaseAuthed) {
+          try {
+            await sbAdapter.deletePost(id);
+          } catch (err) {
+            showBanner(`Supabase delete failed: ${err.message}`, true);
+            return;
+          }
+        }
+        const remaining = getAllBlogPosts().filter(x => x.id !== id);
+        saveBlogsToStorage(remaining);
+        if (editIdEl && editIdEl.value === id) resetEditor();
+        renderWorkbenchList();
+        showBanner("Blog post deleted.");
+      });
+    });
+  };
+
+  const syncFromSupabaseIfAuthed = async () => {
+    if (!(isSupabaseMode() && supabaseAuthed)) return;
+    try {
+      const cloud = await sbAdapter.fetchAll();
+      if (cloud.posts && cloud.posts.length) {
+        saveBlogsToStorage(cloud.posts);
+      }
+      if (cloud.redirects) {
+        saveBlogRedirects(cloud.redirects);
+      }
+    } catch (err) {
+      showBanner(`Supabase fetch note: ${err.message}`, true);
+    }
+  };
+
+  const unlockDashboard = async (username) => {
+    loginSection.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+    if (activeUserLabel) activeUserLabel.textContent = username || "Admin";
+    refreshAuthModeUi();
+    await syncFromSupabaseIfAuthed();
+    resetEditor();
+    renderWorkbenchList();
+  };
+
+  const lockDashboard = async () => {
+    sessionStorage.removeItem(M4M_WB_SESSION_KEY);
+    if (supabaseAuthed && sbAdapter) {
+      try { await sbAdapter.signOut(); } catch (_) {}
+    }
+    supabaseAuthed = false;
+    if (ghTokenEl) ghTokenEl.value = "";
+    dashboard.classList.add("hidden");
+    loginSection.classList.remove("hidden");
+    refreshAuthModeUi();
+  };
+
+  refreshAuthModeUi();
+
+  if (isSupabaseMode()) {
+    sbAdapter.getSession().then(sess => {
+      if (sess && sess.user) {
+        supabaseAuthed = true;
+        unlockDashboard(sess.user.email || "Editor");
+      }
+    });
+  } else if (sessionStorage.getItem(M4M_WB_SESSION_KEY) === M4M_WB_PASS_HASH) {
+    unlockDashboard(M4M_WB_USER);
+  }
+
+  if (sbSaveBtn) {
+    sbSaveBtn.addEventListener("click", () => {
+      try {
+        sbAdapter.saveConfig(sbUrlEl ? sbUrlEl.value : "", sbAnonEl ? sbAnonEl.value : "");
+        if (sbStatusEl) {
+          sbStatusEl.classList.remove("hidden");
+          sbStatusEl.textContent = "Supabase connected! Sign in above with your Supabase admin email.";
+        }
+        refreshAuthModeUi();
+      } catch (err) {
+        if (sbStatusEl) {
+          sbStatusEl.classList.remove("hidden");
+          sbStatusEl.textContent = err.message;
+        }
+      }
+    });
+  }
+
+  if (sbClearBtn) {
+    sbClearBtn.addEventListener("click", () => {
+      if (sbAdapter) sbAdapter.clearConfig();
+      if (sbUrlEl) sbUrlEl.value = "";
+      if (sbAnonEl) sbAnonEl.value = "";
+      if (sbStatusEl) {
+        sbStatusEl.classList.remove("hidden");
+        sbStatusEl.textContent = "Disconnected Supabase; switched to Static/Local mode.";
+      }
+      refreshAuthModeUi();
+    });
+  }
+
+  if (togglePassBtn && passInput) {
+    togglePassBtn.addEventListener("click", () => {
+      const hidden = passInput.type === "password";
+      passInput.type = hidden ? "text" : "password";
+      togglePassBtn.textContent = hidden ? "Hide" : "Show";
+    });
+  }
+
+  if (loginForm) {
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const rawUser = (userInput ? userInput.value : "").trim();
+      const p = passInput ? passInput.value : "";
+
+      if (isSupabaseMode()) {
+        try {
+          const sess = await sbAdapter.signIn(rawUser, p);
+          if (loginError) loginError.classList.add("hidden");
+          supabaseAuthed = true;
+          await unlockDashboard((sess && sess.user && sess.user.email) || rawUser);
+        } catch (err) {
+          if (loginError) {
+            loginError.textContent = err.message || "Supabase login failed.";
+            loginError.classList.remove("hidden");
+          }
+        }
+        return;
+      }
+
+      const u = rawUser.toLowerCase();
+      const hash = await sha256Hex(p);
+      if (u === M4M_WB_USER && hash === M4M_WB_PASS_HASH) {
+        if (loginError) loginError.classList.add("hidden");
+        sessionStorage.setItem(M4M_WB_SESSION_KEY, hash);
+        await unlockDashboard(u);
+      } else if (loginError) {
+        loginError.textContent = "Invalid username or password. Please try again.";
+        loginError.classList.remove("hidden");
+      }
+    });
+  }
+
+  if (logoutBtn) logoutBtn.addEventListener("click", lockDashboard);
+
+  if (titleEl) {
+    titleEl.addEventListener("input", () => {
+      if (!slugManuallyEdited && slugEl) {
+        slugEl.value = engine.slugify(titleEl.value);
+      }
+      if (coverAltEl && !coverAltEl.value.trim()) {
+        coverAltEl.placeholder = `${titleEl.value.trim()} — Media 4 Masscomm`;
+      }
+      checkSlugAvailability();
+    });
+  }
+
+  if (slugEl) {
+    slugEl.addEventListener("input", () => {
+      slugManuallyEdited = true;
+      checkSlugAvailability();
+    });
+    slugEl.addEventListener("blur", () => {
+      slugEl.value = engine.slugify(slugEl.value);
+      checkSlugAvailability();
+    });
+  }
+
+  if (canonicalEl) {
+    canonicalEl.addEventListener("input", () => {
+      canonicalManuallyEdited = Boolean(canonicalEl.value.trim());
+    });
+  }
+
+  if (seoTitleEl) {
+    seoTitleEl.addEventListener("input", () => updateCharCounter(seoTitleEl, seoTitleCountEl, 40, 60));
+  }
+  if (seoDescEl) {
+    seoDescEl.addEventListener("input", () => updateCharCounter(seoDescEl, seoDescCountEl, 110, 160));
+  }
+
+  if (autoSeoBtn) {
+    autoSeoBtn.addEventListener("click", () => {
+      const t = (titleEl.value || "").trim();
+      const ex = (excerptEl.value || "").trim();
+      if (t) {
+        const suffix = " | M4M";
+        seoTitleEl.value = (t.length + suffix.length <= 60) ? `${t}${suffix}` : t.slice(0, 60).trim();
+      }
+      if (ex) {
+        seoDescEl.value = ex.length <= 158 ? ex : `${ex.slice(0, 155).trim()}...`;
+      }
+      if (coverAltEl && !coverAltEl.value.trim() && t) {
+        coverAltEl.value = `${t} — Media 4 Masscomm Pvt. Ltd.`;
+      }
+      updateCharCounter(seoTitleEl, seoTitleCountEl, 40, 60);
+      updateCharCounter(seoDescEl, seoDescCountEl, 110, 160);
+      checkSlugAvailability();
+    });
+  }
+
+  document.querySelectorAll(".wb-md-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (!contentEl) return;
+      const snippet = (btn.getAttribute("data-md-snippet") || "").replace(/\\n/g, "\n");
+      const start = contentEl.selectionStart || 0;
+      const end = contentEl.selectionEnd || 0;
+      const before = contentEl.value.slice(0, start);
+      const after = contentEl.value.slice(end);
+      contentEl.value = `${before}${snippet}${after}`;
+      contentEl.focus();
+      contentEl.selectionStart = contentEl.selectionEnd = start + snippet.length;
+      renderSplitPreview();
+    });
+  });
+
+  if (contentEl) {
+    contentEl.addEventListener("input", renderSplitPreview);
+  }
+
+  if (toggleSplitBtn && splitBox) {
+    toggleSplitBtn.addEventListener("click", () => {
+      splitBox.classList.toggle("hidden");
+      renderSplitPreview();
+    });
+  }
+
+  if (coverPresetEl && coverEl) {
+    coverPresetEl.addEventListener("change", () => {
+      if (coverPresetEl.value) coverEl.value = coverPresetEl.value;
+    });
+  }
+
+  if (coverUploadEl && coverEl) {
+    coverUploadEl.addEventListener("change", () => {
+      const file = coverUploadEl.files && coverUploadEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          if (isSupabaseMode() && supabaseAuthed && canvas.toBlob) {
+            canvas.toBlob(async (blob) => {
+              if (!blob) return;
+              try {
+                showBanner("Uploading optimized WebP cover to Supabase Storage...");
+                const cdnUrl = await sbAdapter.uploadImage(blob, file.name.replace(/\.[^.]+$/, ".webp"));
+                coverEl.value = cdnUrl;
+                showBanner("Uploaded image to Supabase Storage!");
+              } catch (err) {
+                coverEl.value = canvas.toDataURL("image/webp", 0.82);
+                showBanner(`Supabase storage fallback to local Data URL: ${err.message}`, true);
+              }
+            }, "image/webp", 0.82);
+          } else {
+            coverEl.value = canvas.toDataURL("image/webp", 0.82);
+          }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeListFilter = btn.getAttribute("data-wb-filter") || "all";
+      filterBtns.forEach(b => {
+        b.className = "wb-filter-btn px-3 py-1 rounded-full border gold-border text-amber-300";
+      });
+      btn.className = "wb-filter-btn px-3 py-1 rounded-full bg-amber-400 text-black font-semibold";
+      renderWorkbenchList();
+    });
+  });
+
+  const resetFormBtn = document.getElementById("wbResetFormBtn");
+  if (resetFormBtn) resetFormBtn.addEventListener("click", resetEditor);
+
+  const livePreviewBtn = document.getElementById("wbLivePreviewBtn");
+  if (livePreviewBtn) {
+    livePreviewBtn.addEventListener("click", () => {
+      openBlogReaderModal(collectFormRecord(statusEl ? statusEl.value : "draft"));
+    });
+  }
+
+  const persistForm = async (forcedStatus) => {
+    if (!checkSlugAvailability()) {
+      showBanner("Duplicate or empty URL slug! Please enter a unique slug before saving.", true);
+      if (slugEl) slugEl.focus();
+      return;
+    }
+
+    const posts = getAllBlogPosts();
+    const existingId = editIdEl.value.trim();
+    const oldSlug = origSlugEl ? origSlugEl.value.trim() : "";
+    const record = collectFormRecord(forcedStatus);
+
+    let redirectObj = null;
+    if (existingId && oldSlug && oldSlug !== record.slug && record.status === "published") {
+      redirectObj = { fromSlug: oldSlug, toSlug: record.slug };
+    }
+
+    if (isSupabaseMode() && supabaseAuthed) {
+      try {
+        await sbAdapter.upsertPost(record, redirectObj);
+      } catch (err) {
+        showBanner(`Supabase save failed: ${err.message}`, true);
+        return;
+      }
+    }
+
+    let updated;
+    if (existingId) {
+      updated = posts.map(p => (p.id === existingId ? record : p));
+      if (redirectObj) {
+        const redirects = getBlogRedirects().filter(r => r.fromSlug !== oldSlug);
+        redirects.push(redirectObj);
+        saveBlogRedirects(redirects);
+      }
+      showBanner(`Updated "${record.title}" (${record.status}).`);
+    } else {
+      updated = [record, ...posts];
+      showBanner(
+        record.status === "draft"
+          ? `Saved draft "${record.title}" (excluded from public site & sitemap).`
+          : `Published "${record.title}"! Rebuild via GitHub Actions or Download ZIP to deploy.`
+      );
+    }
+
+    saveBlogsToStorage(updated);
+    resetEditor();
+    renderWorkbenchList();
+  };
+
+  if (sbSeedBtn) {
+    sbSeedBtn.addEventListener("click", async () => {
+      if (!(isSupabaseMode() && supabaseAuthed)) return;
+      try {
+        const seedList = (Array.isArray(window.M4M_DEFAULT_BLOGS) ? window.M4M_DEFAULT_BLOGS : []).map(engine.normalizePost);
+        await sbAdapter.seedPosts(seedList);
+        await syncFromSupabaseIfAuthed();
+        renderWorkbenchList();
+        showBanner(`Seeded ${seedList.length} default blog posts into Supabase!`);
+      } catch (err) {
+        showBanner(`Seed error: ${err.message}`, true);
+      }
+    });
+  }
+
+  if (sbTriggerBtn) {
+    sbTriggerBtn.addEventListener("click", async () => {
+      if (!(isSupabaseMode() && supabaseAuthed)) return;
+      if (sbEdgeStatusEl) {
+        sbEdgeStatusEl.classList.remove("hidden");
+        sbEdgeStatusEl.textContent = "Calling Supabase Edge Function to trigger GitHub Actions...";
+      }
+      sbTriggerBtn.disabled = true;
+      try {
+        const res = await sbAdapter.triggerRebuild();
+        if (sbEdgeStatusEl) sbEdgeStatusEl.textContent = (res && res.message) || "Rebuild dispatched! Site will update in ~45 seconds.";
+        showBanner("GitHub Actions static rebuild triggered cleanly!");
+      } catch (err) {
+        if (sbEdgeStatusEl) sbEdgeStatusEl.textContent = `Error: ${err.message}`;
+        showBanner(`Rebuild trigger failed: ${err.message}`, true);
+      } finally {
+        sbTriggerBtn.disabled = false;
+      }
+    });
+  }
+
+  if (saveDraftBtn) {
+    saveDraftBtn.addEventListener("click", () => {
+      if (!titleEl.value.trim()) {
+        showBanner("Please enter at least a Blog Title before saving a draft.", true);
+        titleEl.focus();
+        return;
+      }
+      persistForm("draft");
+    });
+  }
+
+  if (postForm) {
+    postForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      persistForm(statusEl ? statusEl.value : "published");
+    });
+  }
+
+  // Option A: Download full static deployment ZIP package
+  const downloadZipBtn = document.getElementById("wbDownloadZipBtn");
+  if (downloadZipBtn) {
+    downloadZipBtn.addEventListener("click", () => {
+      const files = engine.buildPublishPackageFiles(getAllBlogPosts(), getBlogRedirects());
+      const zipBytes = engine.buildZipBytes(files);
+      const blob = new Blob([zipBytes], { type: "application/zip" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `media4masscomm-blog-package-${todayIso()}.zip`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showBanner(`Downloaded ZIP package with ${files.length} files (static HTML pages, blog-data.js, sitemap.xml, robots.txt).`);
+    });
+  }
+
+  const downloadBtn = document.getElementById("wbDownloadDataBtn");
+  if (downloadBtn) {
+    downloadBtn.addEventListener("click", () => {
+      const code = engine.generateBlogDataJs(getAllBlogPosts());
+      const blob = new Blob([code], { type: "application/javascript;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "blog-data.js";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+  }
+
+  const copyBtn = document.getElementById("wbCopyDataBtn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const code = engine.generateBlogDataJs(getAllBlogPosts());
+      try {
+        await navigator.clipboard.writeText(code);
+        showBanner("Updated blog-data.js copied to clipboard!");
+      } catch (_) {
+        alert("Copy failed—please use Download ZIP or Download blog-data.js instead.");
+      }
+    });
+  }
+
+  // Option B: Direct Push via GitHub Git Trees API (ephemeral PAT in RAM only — NEVER stored!)
+  if (ghPushBtn) {
+    ghPushBtn.addEventListener("click", async () => {
+      const repo = (ghRepoEl ? ghRepoEl.value : "mrbanarasi/Media4Masscomm").trim();
+      const branch = (ghBranchEl ? ghBranchEl.value : "main").trim() || "main";
+      const token = (ghTokenEl ? ghTokenEl.value : "").trim();
+      if (!token) {
+        alert("Please paste your GitHub Personal Access Token (never saved anywhere) to push directly.");
+        return;
+      }
+
+      const setProgress = (msg) => {
+        if (!ghStatusEl) return;
+        ghStatusEl.classList.remove("hidden");
+        ghStatusEl.textContent = msg;
+      };
+
+      const ghFetch = async (url, options = {}) => {
+        const res = await fetch(url, {
+          ...options,
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            ...(options.headers || {})
+          }
+        });
+        const remaining = res.headers.get("X-RateLimit-Remaining");
+        if (res.status === 403 && remaining === "0") {
+          throw new Error("GitHub API rate limit exceeded. Wait and retry, or use Option A (.zip export).");
+        }
+        if (!res.ok) {
+          let detail = `${res.status} ${res.statusText}`;
+          try {
+            const errJson = await res.json();
+            if (errJson && errJson.message) detail = `${res.status}: ${errJson.message}`;
+          } catch (_) {}
+          throw new Error(detail);
+        }
+        return res.json();
+      };
+
+      ghPushBtn.disabled = true;
+      setProgress("1/5 Connecting to GitHub branch...");
+
+      try {
+        const baseApi = `https://api.github.com/repos/${repo}`;
+        const refData = await ghFetch(`${baseApi}/git/ref/heads/${encodeURIComponent(branch)}`);
+        const baseCommitSha = refData.object.sha;
+
+        const commitData = await ghFetch(`${baseApi}/git/commits/${baseCommitSha}`);
+        const baseTreeSha = commitData.tree.sha;
+
+        setProgress("2/5 Checking existing blog files...");
+        const treeData = await ghFetch(`${baseApi}/git/trees/${baseTreeSha}?recursive=1`);
+
+        const pkgFiles = engine.buildPublishPackageFiles(getAllBlogPosts(), getBlogRedirects());
+        const newPathsSet = new Set(pkgFiles.map(f => f.path));
+
+        // Remove stale generated blog HTML files that were deleted or unpublished
+        const deletions = (treeData.tree || [])
+          .filter(item => /^asset\/blog\/[^/]+\/index\.html$/i.test(item.path) && !newPathsSet.has(item.path))
+          .map(item => ({ path: item.path, mode: "100644", type: "blob", sha: null }));
+
+        const newTreeEntries = [];
+        for (let i = 0; i < pkgFiles.length; i++) {
+          const file = pkgFiles[i];
+          setProgress(`3/5 Uploading blobs (${i + 1}/${pkgFiles.length}): ${file.path}`);
+          const blobRes = await ghFetch(`${baseApi}/git/blobs`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ content: file.content, encoding: "utf-8" })
+          });
+          newTreeEntries.push({
+            path: file.path,
+            mode: "100644",
+            type: "blob",
+            sha: blobRes.sha
+          });
+        }
+
+        setProgress("4/5 Creating Git tree & commit...");
+        const newTree = await ghFetch(`${baseApi}/git/trees`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            base_tree: baseTreeSha,
+            tree: [...newTreeEntries, ...deletions]
+          })
+        });
+
+        const newCommit = await ghFetch(`${baseApi}/git/commits`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: `Publish blog updates (${pkgFiles.length} files) via M4M Workbench`,
+            tree: newTree.sha,
+            parents: [baseCommitSha]
+          })
+        });
+
+        setProgress("5/5 Updating branch reference...");
+        const updatedRef = await ghFetch(`${baseApi}/git/refs/heads/${encodeURIComponent(branch)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sha: newCommit.sha, force: false })
+        });
+
+        setProgress(`Success! Confirmed commit ${updatedRef.object.sha.slice(0, 7)} on ${branch}. GitHub Pages will deploy shortly.`);
+        showBanner("GitHub commit confirmed! Public site & sitemap will update in ~30–60s.");
+      } catch (err) {
+        setProgress(`Failed: ${err.message}`);
+        showBanner(`GitHub publish failed: ${err.message}`, true);
+      } finally {
+        ghPushBtn.disabled = false;
+      }
+    });
+  }
+
+  const resetDefaultsBtn = document.getElementById("wbResetDefaultsBtn");
+  if (resetDefaultsBtn) {
+    resetDefaultsBtn.addEventListener("click", () => {
+      if (!confirm("Reset browser blog edits and redirects back to repo defaults?")) return;
+      localStorage.removeItem(M4M_BLOG_STORAGE_KEY);
+      localStorage.removeItem(M4M_BLOG_REDIRECTS_KEY);
+      resetEditor();
+      renderWorkbenchList();
+      showBanner("Reset to default published blog posts.");
+    });
+  }
+}
+
 function initPdfDownload() {
   const btn = document.getElementById("downloadPdfBtn");
   const main = document.querySelector("main");
@@ -1768,10 +3013,10 @@ function initPdfDownload() {
 
 function initScrollFade() {
   const sections = [...document.querySelectorAll("main > section")].filter(
-    sec => !sec.querySelector("#remainingGalleryGrid, #renderVsActualGrid")
+    sec => !sec.querySelector("#remainingGalleryGrid, #renderVsActualGrid, article")
   );
   const cards = document.querySelectorAll(
-    "main .grid > div, #directorsGrid > div, #headsGrid > div, #operationsGrid > div, #reelPreviewGrid > div, #renderVsActualGrid > div, #remainingGalleryGrid > div"
+    "main .grid > div, #directorsGrid > div, #headsGrid > div, #operationsGrid > div, #reelPreviewGrid > div, #renderVsActualGrid > div, #remainingGalleryGrid > div, #recentBlogsGrid > article, #blogPostsGrid > article"
   );
 
   const targets = [...sections, ...cards];
@@ -1831,6 +3076,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderReelPreviews();
   render3DVsActual();
   renderRemainingGallery();
+  renderRecentBlogs();
+  initBlogPage();
+  initBlogWorkbench();
   renderTeamSections();
   renderTestimonials();
   initTeamFilters();

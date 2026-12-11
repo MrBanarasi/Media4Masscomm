@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Workbench | SEO Publisher & Admin — Media 4 Masscomm Pvt. Ltd.</title>
+  <meta name="description" content="Editorial workbench login panel to write, optimize SEO, generate standalone HTML blog pages, and publish to GitHub Pages for Media 4 Masscomm Pvt. Ltd." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="google-site-verification" content="nl_4Syhs9EOvLR3NcLqI89DqYu067PMgMyLLhUyTewo" />
+  <meta name="theme-color" content="#CFB27A" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="202x202" href="img/favicon.png" />
+  <link rel="shortcut icon" type="image/x-icon" href="img/favicon.ico" />
+  <link rel="apple-touch-icon" href="img/favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            amber: {
+              200: '#f0dfc0',
+              300: '#e2cca0',
+              400: '#cfb27a',
+              500: '#bfa065',
+              600: '#9e814b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body id="top" class="bg-black text-zinc-100 antialiased selection:bg-amber-400 selection:text-black">
+
+  <div id="siteHeader"></div>
+
+  <main class="pt-20">
+
+    <!-- ==================== 1. WORKBENCH HERO ==================== -->
+    <section class="relative py-14 px-4 border-b gold-border text-center overflow-hidden">
+      <img src="img/background.webp" alt="" aria-hidden="true"
+        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none" />
+      <div class="absolute inset-0 bg-black/75 pointer-events-none"></div>
+      <div class="absolute inset-0 hero-spotlight pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 text-xs text-zinc-400 mb-3">
+          <a href="../index.html" data-page-link="index.html" class="hover:text-amber-300 transition" data-i18n="nav_home">Home</a>
+          <span>/</span>
+          <a href="blog.html" data-page-link="blog.html" class="hover:text-amber-300 transition" data-i18n="nav_blog">Blog</a>
+          <span>/</span>
+          <span class="text-amber-300" data-i18n="nav_workbench">Workbench</span>
+        </div>
+        <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-amber-400 mb-2">
+          M4M SEO Static Publishing Studio
+        </p>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-3">
+          Blog Author <span class="gold-gradient-text">Workbench</span>
+        </h1>
+        <p class="text-zinc-300 text-sm sm:text-base max-w-2xl mx-auto">
+          Compose Markdown articles, optimize technical SEO metadata, generate standalone HTML pages, and publish via ZIP export or GitHub API.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 2. LOGIN PANEL ==================== -->
+    <section id="workbenchLoginSection" class="py-16 px-4 border-b gold-border">
+      <div class="max-w-md mx-auto bg-zinc-900/80 border gold-border rounded-2xl p-8 gold-glow space-y-5">
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-full border gold-border bg-amber-400/10 text-amber-300 flex items-center justify-center mx-auto mb-3 font-display font-bold text-lg">
+            M4M
+          </div>
+          <h2 class="font-display text-2xl font-bold gold-gradient-text">Workbench Login</h2>
+          <p class="text-zinc-400 text-xs mt-1">Media 4 Masscomm Pvt. Ltd. Editorial Access</p>
+        </div>
+
+        <div id="wbAuthNoticeBox" class="p-3 rounded-xl bg-amber-400/10 border border-amber-400/30 text-amber-200/90 text-[11px] leading-relaxed">
+          <strong>Static Mode Notice:</strong> Without Supabase connected, login provides client-side UI gating only (not server-side security). Connect Supabase below for real JWT Auth, Postgres drafts & Storage.
+        </div>
+
+        <div id="wbLoginError" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-400/40 text-red-300 text-xs">
+          Invalid username or password. Please try again.
+        </div>
+
+        <form id="wbLoginForm" class="space-y-4">
+          <div>
+            <label id="wbUsernameLabel" for="wbUsername" class="block text-xs uppercase tracking-wider text-zinc-400 mb-1.5">Username</label>
+            <input type="text" id="wbUsername" required autocomplete="username" placeholder="Enter username"
+              class="w-full bg-black/75 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div>
+            <label for="wbPassword" class="block text-xs uppercase tracking-wider text-zinc-400 mb-1.5">Password</label>
+            <div class="relative">
+              <input type="password" id="wbPassword" required autocomplete="current-password" placeholder="Enter passcode"
+                class="w-full bg-black/75 border gold-border rounded-xl px-4 py-3 pr-16 text-sm text-white focus:outline-none focus:border-amber-400" />
+              <button type="button" id="wbTogglePassBtn"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-amber-300 hover:text-amber-200">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="wbLoginSubmitBtn"
+            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-sm hover:brightness-110 transition">
+            Unlock Workbench
+          </button>
+        </form>
+
+        <details class="bg-black/50 border border-zinc-800 rounded-xl p-4">
+          <summary class="text-xs font-semibold text-amber-300 cursor-pointer">
+            Optional: Connect Supabase Backend (Real Auth & DB)
+          </summary>
+          <div class="mt-3 space-y-2.5">
+            <input type="url" id="wbSbUrl" placeholder="https://your-project.supabase.co"
+              class="w-full bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+            <input type="text" id="wbSbAnonKey" placeholder="Supabase Public Anon Key (never service_role)"
+              class="w-full bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+            <div class="flex gap-2">
+              <button type="button" id="wbSbSaveBtn"
+                class="flex-1 py-2 rounded-lg bg-amber-400 text-black font-semibold text-xs hover:brightness-110 transition">
+                Save Connection
+              </button>
+              <button type="button" id="wbSbClearBtn"
+                class="px-3 py-2 rounded-lg border border-zinc-700 text-zinc-300 text-xs hover:border-red-400 hover:text-red-300 transition">
+                Disconnect
+              </button>
+            </div>
+            <p id="wbSbStatus" class="text-[11px] text-zinc-400 hidden"></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== 3. WORKBENCH STUDIO (UNLOCKED) ==================== -->
+    <section id="workbenchDashboard" class="hidden py-12 border-b gold-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+        <!-- Top Status Toolbar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-zinc-900/80 border gold-border rounded-2xl p-5">
+          <div>
+            <div class="text-xs uppercase tracking-widest text-amber-300 font-semibold">● Editorial Session Active</div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
+              Welcome, <span id="wbActiveUser" class="text-amber-300">Admin</span>
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="blog.html" data-page-link="blog.html"
+              class="px-4 py-2 rounded-full border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">
+              View Blog Listing ↗
+            </a>
+            <a href="../index.html#recent-blogs"
+              class="px-4 py-2 rounded-full border gold-border text-zinc-300 text-xs font-semibold hover:border-amber-400 hover:text-amber-300 transition">
+              Homepage Blogs ↗
+            </a>
+            <button type="button" id="wbLogoutBtn"
+              class="px-4 py-2 rounded-full border border-red-400/50 text-red-300 text-xs font-semibold hover:bg-red-500/20 transition">
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Left Column: Full Blog + SEO Editor -->
+          <div class="lg:col-span-7 bg-zinc-900/70 border gold-border rounded-2xl p-6 sm:p-8 gold-glow space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 id="wbFormHeading" class="font-display text-2xl font-bold gold-gradient-text">
+                  Write New Blog Post
+                </h3>
+                <p class="text-zinc-400 text-xs mt-0.5">Generates standalone HTML page, JSON-LD, sitemap & blog-data.js</p>
+              </div>
+              <button type="button" id="wbResetFormBtn"
+                class="px-3.5 py-1.5 rounded-full border gold-border text-xs text-amber-300 hover:bg-amber-400 hover:text-black transition">
+                + New Blank Post
+              </button>
+            </div>
+
+            <div id="wbActionBanner"
+              class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs">
+            </div>
+
+            <form id="wbPostForm" class="space-y-6">
+              <input type="hidden" id="wbEditId" value="" />
+              <input type="hidden" id="wbOriginalSlug" value="" />
+
+              <!-- Group A: Blog Information -->
+              <div class="bg-black/45 border border-zinc-800 rounded-2xl p-5 space-y-4">
+                <div class="text-xs uppercase tracking-widest text-amber-400 font-semibold">1. Blog Information</div>
+
+                <div>
+                  <label for="wbTitle" class="block text-xs text-zinc-400 mb-1.5">Blog Title *</label>
+                  <input type="text" id="wbTitle" required placeholder="e.g., How to Plan a Successful Real Estate Launch Event in Gurugram"
+                    class="w-full bg-zinc-950 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <label for="wbSlug" class="text-xs text-zinc-400">URL Slug (Auto-generated, Editable) *</label>
+                    <span id="wbSlugStatus" class="text-[11px] font-semibold"></span>
+                  </div>
+                  <input type="text" id="wbSlug" required placeholder="how-to-plan-successful-real-estate-launch-event-gurugram"
+                    class="w-full bg-zinc-950 border gold-border rounded-xl px-4 py-2.5 text-xs text-amber-200 focus:outline-none focus:border-amber-400" />
+                  <p class="text-[11px] text-zinc-500 mt-1 break-all">
+                    Permanent URL: <span id="wbUrlPreview" class="text-amber-300/90">https://mrbanarasi.github.io/Media4Masscomm/asset/blog/</span>
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label for="wbCategory" class="block text-xs text-zinc-400 mb-1.5">Category *</label>
+                    <select id="wbCategory"
+                      class="w-full bg-zinc-950 border gold-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-zinc-200 focus:outline-none focus:border-amber-400">
+                      <option value="Real Estate Events">Real Estate Events</option>
+                      <option value="Corporate Events">Corporate Events</option>
+                      <option value="Site Branding">Site Branding</option>
+                      <option value="Exhibitions">Exhibitions</option>
+                      <option value="RWA & BTL">RWA & BTL</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="wbStatus" class="block text-xs text-zinc-400 mb-1.5">Post Status</label>
+                    <select id="wbStatus"
+                      class="w-full bg-zinc-950 border gold-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-zinc-200 focus:outline-none focus:border-amber-400">
+                      <option value="published">Published (Live HTML + Sitemap)</option>
+                      <option value="draft">Draft (Not Indexed / Private)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="wbAuthor" class="block text-xs text-zinc-400 mb-1.5">Author</label>
+                    <input type="text" id="wbAuthor" value="Anuj Vishwakarma"
+                      class="w-full bg-zinc-950 border gold-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label for="wbDate" class="block text-xs text-zinc-400 mb-1.5">Publish Date</label>
+                    <input type="date" id="wbDate"
+                      class="w-full bg-zinc-950 border gold-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+                  </div>
+                  <div>
+                    <label for="wbUpdatedDate" class="block text-xs text-zinc-400 mb-1.5">Last Updated Date</label>
+                    <input type="date" id="wbUpdatedDate"
+                      class="w-full bg-zinc-950 border gold-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+                  </div>
+                  <div>
+                    <label for="wbReadTime" class="block text-xs text-zinc-400 mb-1.5">Read Time</label>
+                    <input type="text" id="wbReadTime" value="4 min read"
+                      class="w-full bg-zinc-950 border gold-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="wbCover" class="block text-xs text-zinc-400 mb-1.5">Cover Image Path / URL</label>
+                    <input type="text" id="wbCover" value="img/portfolio/main/256.jpg"
+                      placeholder="img/portfolio/main/256.jpg or https://..."
+                      class="w-full bg-zinc-950 border gold-border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-zinc-400 mb-1.5">Pick Portfolio / Upload Photo</label>
+                    <div class="flex gap-2">
+                      <select id="wbCoverPreset"
+                        class="w-full bg-zinc-950 border gold-border rounded-xl px-3 py-2.5 text-xs text-zinc-300 focus:outline-none focus:border-amber-400">
+                        <option value="">-- Choose Sample Photo --</option>
+                        <option value="img/portfolio/3d/143 real.jpg">Godrej Site Launch (143 real.jpg)</option>
+                        <option value="img/portfolio/main/256.jpg">Corporate Stage Setup (256.jpg)</option>
+                        <option value="img/portfolio/main/264.jpg">Event Activation (264.jpg)</option>
+                        <option value="img/portfolio/main/268.png">Site Branding Portal (268.png)</option>
+                        <option value="img/portfolio/main/270.jpg">Exhibition Pavilion (270.jpg)</option>
+                        <option value="img/portfolio/3d/191 real.jpg">3D Stall Execution (191 real.jpg)</option>
+                      </select>
+                      <label class="px-3 py-2.5 rounded-xl border gold-border text-xs text-amber-300 hover:bg-amber-400/10 cursor-pointer shrink-0">
+                        Upload
+                        <input type="file" id="wbCoverUpload" accept="image/*" class="hidden" />
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="wbCoverAlt" class="block text-xs text-zinc-400 mb-1.5">Cover Image Alt Text (SEO & Accessibility) *</label>
+                  <input type="text" id="wbCoverAlt" required placeholder="Descriptive alt text for the featured blog image..."
+                    class="w-full bg-zinc-950 border gold-border rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+                </div>
+
+                <div>
+                  <label for="wbExcerpt" class="block text-xs text-zinc-400 mb-1.5">Short Excerpt *</label>
+                  <textarea id="wbExcerpt" rows="2" required placeholder="Concise 1-2 line summary shown on blog cards and homepage..."
+                    class="w-full bg-zinc-950 border gold-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
+                </div>
+              </div>
+
+              <!-- Group B: Technical SEO Settings -->
+              <div class="bg-black/45 border border-zinc-800 rounded-2xl p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">2. SEO & Social Metadata</span>
+                  <button type="button" id="wbAutoSeoBtn"
+                    class="px-3 py-1 rounded-full border gold-border text-[11px] text-amber-300 hover:bg-amber-400/10 transition">
+                    Auto-Suggest from Title & Excerpt
+                  </button>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label for="wbSeoTitle" class="text-xs text-zinc-400">SEO Meta Title</label>
+                    <span id="wbSeoTitleCount" class="text-[11px] font-medium text-zinc-400">0 / 60 chars</span>
+                  </div>
+                  <input type="text" id="wbSeoTitle" placeholder="Recommended 50-60 characters..."
+                    class="w-full bg-zinc-950 border gold-border rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label for="wbSeoDesc" class="text-xs text-zinc-400">SEO Meta Description</label>
+                    <span id="wbSeoDescCount" class="text-[11px] font-medium text-zinc-400">0 / 160 chars</span>
+                  </div>
+                  <textarea id="wbSeoDesc" rows="2" placeholder="Recommended 120-160 characters..."
+                    class="w-full bg-zinc-950 border gold-border rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="wbFocusKeyword" class="block text-xs text-zinc-400 mb-1.5">Focus Keyword</label>
+                    <input type="text" id="wbFocusKeyword" placeholder="e.g., Real estate launch event Gurugram"
+                      class="w-full bg-zinc-950 border gold-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400" />
+                  </div>
+                  <div>
+                    <label for="wbSecondaryKeywords" class="block text-xs text-zinc-400 mb-1.5">Secondary Keywords (comma-separated)</label>
+                    <input type="text" id="wbSecondaryKeywords" placeholder="Channel partner meet, Sohna Road events"
+                      class="w-full bg-zinc-950 border gold-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="wbCanonicalUrl" class="block text-xs text-zinc-400 mb-1.5">Canonical URL (Absolute)</label>
+                    <input type="url" id="wbCanonicalUrl" placeholder="https://mrbanarasi.github.io/Media4Masscomm/asset/blog/..."
+                      class="w-full bg-zinc-950 border gold-border rounded-xl px-4 py-2.5 text-xs text-amber-200 focus:outline-none focus:border-amber-400" />
+                  </div>
+                  <div>
+                    <label for="wbRobots" class="block text-xs text-zinc-400 mb-1.5">Robots Directive</label>
+                    <select id="wbRobots"
+                      class="w-full bg-zinc-950 border gold-border rounded-xl px-3.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-amber-400">
+                      <option value="index, follow, max-image-preview:large">index, follow (Public Search)</option>
+                      <option value="noindex, nofollow">noindex, nofollow (Exclude from Sitemap & Search)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <details class="bg-zinc-950/60 border border-zinc-800 rounded-xl p-3.5">
+                  <summary class="text-xs font-semibold text-amber-300 cursor-pointer">Open Graph Overrides (Optional)</summary>
+                  <div class="mt-3 space-y-3">
+                    <input type="text" id="wbOgTitle" placeholder="Open Graph Title (defaults to SEO Title)"
+                      class="w-full bg-black border gold-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+                    <input type="text" id="wbOgDesc" placeholder="Open Graph Description (defaults to SEO Description)"
+                      class="w-full bg-black border gold-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+                    <input type="text" id="wbOgImage" placeholder="Open Graph Image Path/URL (defaults to Cover Image)"
+                      class="w-full bg-black border gold-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+                  </div>
+                </details>
+              </div>
+
+              <!-- Group C: Rich Markdown Content Editor + Live Preview -->
+              <div class="bg-black/45 border border-zinc-800 rounded-2xl p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">3. Article Content (Markdown)</span>
+                  <div class="flex items-center gap-3">
+                    <button type="button" id="wbToggleSplitPreviewBtn" class="text-xs text-zinc-300 hover:text-amber-300 underline underline-offset-4">
+                      Toggle Live Preview
+                    </button>
+                    <button type="button" id="wbLivePreviewBtn" class="text-xs text-amber-300 hover:text-amber-200 underline underline-offset-4">
+                      Full-Page Preview ↗
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 pb-1">
+                  <button type="button" data-md-snippet="\n## Section Heading\n" class="wb-md-btn px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-200 hover:border-amber-400">H2</button>
+                  <button type="button" data-md-snippet="\n### Subheading\n" class="wb-md-btn px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-200 hover:border-amber-400">H3</button>
+                  <button type="button" data-md-snippet="**bold text**" class="wb-md-btn px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[11px] font-bold text-zinc-200 hover:border-amber-400">B</button>
+                  <button type="button" data-md-snippet="*italic text*" class="wb-md-btn px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[11px] italic text-zinc-200 hover:border-amber-400">I</button>
+                  <button type="button" data-md-snippet="\n- Bullet point one\n- Bullet point two\n" class="wb-md-btn px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-200 hover:border-amber-400">• List</button>
+                  <button type="button" data-md-snippet="\n1. First step\n2. Second step\n" class="wb-md-btn px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-200 hover:border-amber-400">1. List</button>
+                  <button type="button" data-md-snippet="[link text](../../service.html)" class="wb-md-btn px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-200 hover:border-amber-400">Link</button>
+                  <button type="button" data-md-snippet="\n![Descriptive image alt](img/portfolio/main/256.jpg)\n" class="wb-md-btn px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-200 hover:border-amber-400">Image</button>
+                  <button type="button" data-md-snippet="\n| Item | Details |\n| --- | --- |\n| Stage | Custom 3D |\n" class="wb-md-btn px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-200 hover:border-amber-400">Table</button>
+                  <button type="button" data-md-snippet="\n> Highlighted key takeaway quote.\n" class="wb-md-btn px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-200 hover:border-amber-400">Quote</button>
+                  <button type="button" data-md-snippet="\n## FAQ\n\n### Your question here?\nClear answer here.\n" class="wb-md-btn px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[11px] text-amber-300 hover:border-amber-400">+ FAQ</button>
+                </div>
+
+                <textarea id="wbContent" rows="11" required placeholder="Write full article in Markdown (#, ##, ###, **bold**, *italic*, links, images, tables, quotes, FAQ)..."
+                  class="w-full bg-zinc-950 border gold-border rounded-xl px-4 py-3 text-sm text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+
+                <div id="wbSplitPreviewBox" class="hidden bg-zinc-950 border gold-border rounded-xl p-5 max-h-96 overflow-y-auto">
+                  <div class="text-[11px] uppercase tracking-widest text-amber-400 mb-3 border-b border-zinc-800 pb-2">Live HTML Preview</div>
+                  <div id="wbSplitPreviewContent" class="max-w-none"></div>
+                </div>
+              </div>
+
+              <!-- Editor Action Buttons -->
+              <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" id="wbSaveDraftBtn"
+                  class="sm:w-1/3 py-3.5 rounded-xl border gold-border text-amber-300 font-semibold text-sm hover:bg-amber-400/10 transition">
+                  Save Draft
+                </button>
+                <button type="submit" id="wbSavePostBtn"
+                  class="sm:w-2/3 py-3.5 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-sm hover:brightness-110 transition">
+                  Publish Blog & Generate HTML
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Column: Publishing Package & Post Management -->
+          <div class="lg:col-span-5 space-y-6">
+
+            <!-- GitHub Pages Publishing Package Card -->
+            <div class="bg-zinc-900/75 border gold-border rounded-2xl p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display text-lg font-bold text-amber-300">
+                  GitHub Pages Deployment
+                </h3>
+                <span id="wbPackageSummary" class="text-[11px] text-zinc-400">Ready</span>
+              </div>
+              <p class="text-zinc-400 text-xs leading-relaxed">
+                Publishing generates standalone static <code class="text-amber-300">asset/blog/&lt;slug&gt;/index.html</code> pages, updated <code class="text-amber-300">blog-data.js</code>, <code class="text-amber-300">sitemap.xml</code>, and <code class="text-amber-300">robots.txt</code>.
+              </p>
+
+              <!-- Supabase Cloud Sync & Zero-Secret GitHub Actions Rebuild (shown in Supabase Mode) -->
+              <div id="wbSupabaseActionsBox" class="hidden bg-black/60 border border-emerald-500/35 rounded-xl p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-emerald-300">● Supabase Cloud Synced</span>
+                  <button type="button" id="wbSeedSupabaseBtn" class="text-[11px] text-amber-300 hover:underline">
+                    Seed 5 Default Posts
+                  </button>
+                </div>
+                <button type="button" id="wbTriggerEdgeBtn"
+                  class="w-full py-2.5 rounded-lg bg-emerald-500 text-black font-semibold text-xs hover:brightness-110 transition">
+                  Rebuild & Deploy Live via GitHub Actions (Zero Browser Secret)
+                </button>
+                <p id="wbEdgeStatus" class="hidden text-[11px] text-zinc-300"></p>
+              </div>
+
+              <!-- OPTION A: ZIP Export -->
+              <button type="button" id="wbDownloadZipBtn"
+                class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-xs sm:text-sm hover:brightness-110 transition">
+                Option A: Download Website Package (.zip)
+              </button>
+
+              <div class="flex gap-2.5">
+                <button type="button" id="wbDownloadDataBtn"
+                  class="flex-1 py-2 px-3 rounded-xl border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400/10 transition">
+                  Download blog-data.js
+                </button>
+                <button type="button" id="wbCopyDataBtn"
+                  class="flex-1 py-2 px-3 rounded-xl border border-zinc-700 text-zinc-300 text-xs font-semibold hover:border-amber-400 hover:text-amber-300 transition">
+                  Copy blog-data.js
+                </button>
+              </div>
+
+              <!-- OPTION B: GitHub Trees API Direct Push -->
+              <details class="bg-black/55 border border-zinc-800 rounded-xl p-4" open>
+                <summary class="text-xs font-semibold text-amber-300 cursor-pointer">
+                  Option B: Direct Push to GitHub Repository (Git Trees API)
+                </summary>
+                <div class="mt-3 space-y-3">
+                  <div class="grid grid-cols-3 gap-2">
+                    <input type="text" id="wbGhRepo" value="mrbanarasi/Media4Masscomm" placeholder="owner/repo"
+                      class="col-span-2 bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+                    <input type="text" id="wbGhBranch" value="main" placeholder="branch"
+                      class="col-span-1 bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+                  </div>
+                  <input type="password" id="wbGhToken" autocomplete="off"
+                    placeholder="GitHub Fine-Grained PAT (memory only — never saved)"
+                    class="w-full bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+                  <p class="text-[11px] text-zinc-500">
+                    Token stays in RAM only for this tab and clears automatically on logout/refresh.
+                  </p>
+                  <button type="button" id="wbPushGithubBtn"
+                    class="w-full py-2.5 rounded-lg border border-amber-400 text-amber-300 font-semibold text-xs hover:bg-amber-400 hover:text-black transition">
+                    Push All Generated Files to GitHub
+                  </button>
+                  <div id="wbGhStatus" class="hidden p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] text-zinc-300 leading-relaxed"></div>
+                </div>
+              </details>
+            </div>
+
+            <!-- Post Management List -->
+            <div class="bg-zinc-900/75 border gold-border rounded-2xl p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-lg font-bold text-amber-300">
+                  Manage Posts (<span id="wbPostCount">0</span>)
+                </h3>
+                <button type="button" id="wbResetDefaultsBtn"
+                  class="text-[11px] text-zinc-500 hover:text-red-300 transition">
+                  Reset Defaults
+                </button>
+              </div>
+
+              <div class="flex gap-2 text-[11px]">
+                <button type="button" data-wb-filter="all" class="wb-filter-btn px-3 py-1 rounded-full bg-amber-400 text-black font-semibold">All</button>
+                <button type="button" data-wb-filter="published" class="wb-filter-btn px-3 py-1 rounded-full border gold-border text-amber-300">Published</button>
+                <button type="button" data-wb-filter="draft" class="wb-filter-btn px-3 py-1 rounded-full border gold-border text-amber-300">Drafts</button>
+              </div>
+
+              <div id="wbPostList" class="space-y-3 max-h-[560px] overflow-y-auto pr-1"></div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/blog-engine.js"></script>
+  <script src="js/blog-data.js"></script>
+  <script src="js/workbench-supabase.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

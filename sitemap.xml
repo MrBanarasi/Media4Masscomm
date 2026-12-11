@@ -21,6 +21,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://mrbanarasi.github.io/Media4Masscomm/asset/blog.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://mrbanarasi.github.io/Media4Masscomm/asset/team.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -35,5 +40,34 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://mrbanarasi.github.io/Media4Masscomm/asset/blog/how-to-plan-successful-real-estate-launch-event-gurugram/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mrbanarasi.github.io/Media4Masscomm/asset/blog/corporate-event-management-sohna-road-sector-48-gurgaon/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mrbanarasi.github.io/Media4Masscomm/asset/blog/best-btl-marketing-ideas-real-estate-projects-ncr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mrbanarasi.github.io/Media4Masscomm/asset/blog/cost-hiring-event-management-company-gurgaon/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mrbanarasi.github.io/Media4Masscomm/asset/blog/creative-site-branding-ideas-new-residential-projects/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
-
