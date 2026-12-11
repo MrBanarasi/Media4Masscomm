@@ -503,7 +503,7 @@ const M4M_CONFIG = {
 const TRANSLATIONS = {
   en: {
     nav_home: "Home", nav_about: "About", nav_service: "Service", nav_work: "Our Work",
-    nav_team: "Team", nav_blog: "Blog", nav_workbench: "Writer Workbench", nav_contact: "Contact Us", nav_career: "Career",
+    nav_team: "Team", nav_blog: "Blog", nav_workbench: "Writer Workbench", nav_contact: "Contact Us", nav_career: "Career", nav_privacy: "Privacy Policy",
     srv_menu_event: "Event", srv_menu_exhibition: "Exhibition", srv_menu_site: "Site Branding",
     srv_menu_outdoor: "Out Door Branding", srv_menu_rwa: "RWA Activities",
     btn_pdf: "Download Page PDF", btn_top: "Back to Top ↑",
@@ -654,7 +654,7 @@ const TRANSLATIONS = {
   },
   hi: {
     nav_home: "होम", nav_about: "हमारे बारे में", nav_service: "सेवाएं", nav_work: "हमारा काम",
-    nav_team: "टीम", nav_blog: "ब्लॉग", nav_workbench: "लेखक वर्कबेंच", nav_contact: "संपर्क करें", nav_career: "करियर",
+    nav_team: "टीम", nav_blog: "ब्लॉग", nav_workbench: "लेखक वर्कबेंच", nav_contact: "संपर्क करें", nav_career: "करियर", nav_privacy: "गोपनीयता नीति",
     srv_menu_event: "इवेंट", srv_menu_exhibition: "एग्जीबिशन", srv_menu_site: "साइट ब्रांडिंग",
     srv_menu_outdoor: "आउटडोर ब्रांडिंग", srv_menu_rwa: "RWA एक्टिविटीज़",
     btn_pdf: "पेज PDF डाउनलोड करें", btn_top: "ऊपर जाएं ↑",
@@ -803,7 +803,7 @@ const TRANSLATIONS = {
   },
   ta: {
     nav_home: "முகப்பு", nav_about: "எங்களைப் பற்றி", nav_service: "சேவைகள்", nav_work: "எங்கள் படைப்புகள்",
-    nav_team: "குழு", nav_blog: "வலைப்பதிவு", nav_workbench: "எழுத்தாளர் தளம்", nav_contact: "தொடர்பு கொள்ள", nav_career: "வேலைவாய்ப்பு",
+    nav_team: "குழு", nav_blog: "வலைப்பதிவு", nav_workbench: "எழுத்தாளர் தளம்", nav_contact: "தொடர்பு கொள்ள", nav_career: "வேலைவாய்ப்பு", nav_privacy: "தனியுரிமைக் கொள்கை",
     srv_menu_event: "நிகழ்வுகள்", srv_menu_exhibition: "கண்காட்சிகள்", srv_menu_site: "சைட் பிராண்டிங்",
     srv_menu_outdoor: "வெளிப்புற பிராண்டிங்", srv_menu_rwa: "RWA செயல்பாடுகள்",
     btn_pdf: "PDF பதிவிறக்கவும்", btn_top: "மேலே செல்ல ↑",
@@ -1080,6 +1080,7 @@ function getFallbackFooterHtml() {
         <li><a href="team.html" data-page-link="team.html" data-i18n="nav_team" class="hover:text-amber-300 transition">Team</a></li>
         <li><a href="contact.html" data-page-link="contact.html" data-i18n="nav_contact" class="hover:text-amber-300 transition">Contact Us</a></li>
         <li><a href="career.html" data-page-link="career.html" data-i18n="nav_career" class="hover:text-amber-300 transition">Career</a></li>
+        <li><a href="privacy-policy.html" data-page-link="privacy-policy.html" data-i18n="nav_privacy" class="hover:text-amber-300 transition">Privacy Policy</a></li>
         <li><a href="workbench.html" data-page-link="workbench.html" data-i18n="nav_workbench" class="hover:text-amber-300 transition">Writer Workbench</a></li>
       </ul>
     </div>
@@ -1137,7 +1138,11 @@ function getFallbackFooterHtml() {
     </div>
   </div>
   <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-    <p data-i18n="footer_copy" class="text-zinc-500 text-xs text-center sm:text-left">© 2026 Media 4 Masscomm Pvt. Ltd. All Rights Reserved.</p>
+    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 text-zinc-500 text-xs">
+      <p data-i18n="footer_copy">© 2026 Media 4 Masscomm Pvt. Ltd. All Rights Reserved.</p>
+      <span aria-hidden="true" class="text-zinc-700">•</span>
+      <a href="privacy-policy.html" data-page-link="privacy-policy.html" data-i18n="nav_privacy" class="text-zinc-400 hover:text-amber-300 transition">Privacy Policy</a>
+    </div>
     <div class="flex flex-wrap items-center gap-4">
       <button id="downloadPdfBtn" type="button" data-i18n="btn_pdf" class="px-5 py-2 rounded-full border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">Download Page PDF</button>
       <a href="#top" id="backToTopBtn" data-i18n="btn_top" class="text-xs text-zinc-400 hover:text-amber-300">Back to Top ↑</a>

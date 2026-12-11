@@ -44,7 +44,7 @@ function checkLocalLinks(htmlPath, htmlContent) {
 function validateCoreHtmlPages() {
   const coreFiles = [
     path.join(ROOT_DIR, "index.html"),
-    ...["about.html", "service.html", "work.html", "blog.html", "team.html", "contact.html", "career.html"].map(
+    ...["about.html", "service.html", "work.html", "blog.html", "team.html", "contact.html", "career.html", "privacy-policy.html"].map(
       f => path.join(ROOT_DIR, "asset", f)
     )
   ];

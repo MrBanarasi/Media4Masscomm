@@ -315,6 +315,7 @@
         <li><a href="../../team.html" data-page-link="team.html" data-i18n="nav_team" class="hover:text-amber-300 transition">Team</a></li>
         <li><a href="../../contact.html" data-page-link="contact.html" data-i18n="nav_contact" class="hover:text-amber-300 transition">Contact Us</a></li>
         <li><a href="../../career.html" data-page-link="career.html" data-i18n="nav_career" class="hover:text-amber-300 transition">Career</a></li>
+        <li><a href="../../privacy-policy.html" data-page-link="privacy-policy.html" data-i18n="nav_privacy" class="hover:text-amber-300 transition">Privacy Policy</a></li>
       </ul>
     </div>
     <div class="lg:col-span-3 space-y-3 text-sm text-zinc-400">
@@ -337,7 +338,11 @@
     </div>
   </div>
   <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-    <p data-i18n="footer_copy" class="text-zinc-500 text-xs text-center sm:text-left">© 2026 Media 4 Masscomm Pvt. Ltd. All Rights Reserved.</p>
+    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 text-zinc-500 text-xs">
+      <p data-i18n="footer_copy">© 2026 Media 4 Masscomm Pvt. Ltd. All Rights Reserved.</p>
+      <span aria-hidden="true" class="text-zinc-700">•</span>
+      <a href="../../privacy-policy.html" data-page-link="privacy-policy.html" data-i18n="nav_privacy" class="text-zinc-400 hover:text-amber-300 transition">Privacy Policy</a>
+    </div>
     <a href="#top" class="text-xs text-zinc-400 hover:text-amber-300">Back to Top ↑</a>
   </div>
 </footer>`;
@@ -629,7 +634,8 @@ ${keywordsMeta ? `  <meta name="keywords" content="${escapeHtml(keywordsMeta)}" 
       { loc: `${SITE_BASE_URL}/asset/blog.html`, changefreq: "weekly", priority: "0.9" },
       { loc: `${SITE_BASE_URL}/asset/team.html`, changefreq: "monthly", priority: "0.7" },
       { loc: `${SITE_BASE_URL}/asset/contact.html`, changefreq: "monthly", priority: "0.8" },
-      { loc: `${SITE_BASE_URL}/asset/career.html`, changefreq: "monthly", priority: "0.7" }
+      { loc: `${SITE_BASE_URL}/asset/career.html`, changefreq: "monthly", priority: "0.7" },
+      { loc: `${SITE_BASE_URL}/asset/privacy-policy.html`, changefreq: "monthly", priority: "0.6" }
     ];
 
     const blogUrls = published.map(p => ({
