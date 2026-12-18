@@ -121,9 +121,49 @@ function removeStaleBlogDirs(keepSlugs) {
   return removed;
 }
 
+function collectCoreLastmods() {
+  const files = [
+    "index.html",
+    "asset/about.html",
+    "asset/service.html",
+    "asset/work.html",
+    "asset/blog.html",
+    "asset/team.html",
+    "asset/contact.html",
+    "asset/career.html",
+    "asset/privacy-policy.html"
+  ];
+  const map = {};
+  for (const rel of files) {
+    const abs = path.join(ROOT_DIR, rel);
+    if (fs.existsSync(abs)) {
+      map[rel] = fs.statSync(abs).mtime.toISOString().slice(0, 10);
+    }
+  }
+  return map;
+}
+
+function injectPreRenderedBlogCards(fileRel, startMarker, endMarker, cardsHtml) {
+  const abs = path.join(ROOT_DIR, fileRel);
+  if (!fs.existsSync(abs)) return false;
+  const html = fs.readFileSync(abs, "utf8");
+  const sIdx = html.indexOf(startMarker);
+  const eIdx = html.indexOf(endMarker);
+  if (sIdx === -1 || eIdx === -1 || eIdx < sIdx) return false;
+  const updated = `${html.slice(0, sIdx + startMarker.length)}\n${cardsHtml}\n        ${html.slice(eIdx)}`;
+  if (updated !== html) {
+    fs.writeFileSync(abs, updated, "utf8");
+  }
+  return true;
+}
+
 async function main() {
   const supabaseUrl = (process.env.SUPABASE_URL || "").trim();
   const supabaseKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || "").trim();
+
+  if (Boolean(supabaseUrl) !== Boolean(supabaseKey)) {
+    console.warn("[build-blogs] WARNING: Only one of SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY is set; falling back to local asset/js/blog-data.js.");
+  }
 
   const data = supabaseUrl && supabaseKey
     ? await loadFromSupabase(supabaseUrl, supabaseKey)
@@ -133,9 +173,26 @@ async function main() {
 
   const allNormalized = validateSlugsAndMetadata(data.posts);
   // Keep only published posts inside public frontend asset/js/blog-data.js so drafts never leak to public JS
-  const publicPosts = allNormalized.filter(p => p.status === "published");
+  const publicPosts = allNormalized
+    .filter(p => p.status === "published")
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
 
-  const files = engine.buildPublishPackageFiles(publicPosts, data.redirects);
+  // Pre-render crawlable blog cards into index.html (latest 3) & asset/blog.html (all published)
+  if (typeof engine.renderBlogCardHtml === "function") {
+    const homeCards = publicPosts
+      .slice(0, 3)
+      .map(p => engine.renderBlogCardHtml(p, { assetPrefix: "asset/", blogBase: "asset/blog/" }))
+      .join("");
+    injectPreRenderedBlogCards("index.html", "<!-- M4M_RECENT_BLOGS_START -->", "<!-- M4M_RECENT_BLOGS_END -->", homeCards);
+
+    const blogIndexCards = publicPosts
+      .map(p => engine.renderBlogCardHtml(p, { assetPrefix: "", blogBase: "blog/" }))
+      .join("");
+    injectPreRenderedBlogCards("asset/blog.html", "<!-- M4M_BLOG_POSTS_START -->", "<!-- M4M_BLOG_POSTS_END -->", blogIndexCards);
+  }
+
+  const staticLastmodMap = collectCoreLastmods();
+  const files = engine.buildPublishPackageFiles(publicPosts, data.redirects, staticLastmodMap);
   const activeBlogSlugs = new Set();
 
   for (const f of files) {

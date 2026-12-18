@@ -144,7 +144,7 @@
   <main class="pt-20">
     <!-- Article Hero & Breadcrumbs -->
     <section class="relative py-16 px-4 border-b gold-border overflow-hidden">
-      <img src="../../img/background.webp" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none" />
+      <img src="../../img/background.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none" />
       <div class="absolute inset-0 bg-black/80 pointer-events-none"></div>
       <div class="absolute inset-0 hero-spotlight pointer-events-none"></div>
 
@@ -310,8 +310,14 @@
       <div class="text-white font-semibold">Media 4 Masscomm Pvt. Ltd.</div>
       <p class="leading-relaxed">
         <a href="https://maps.app.goo.gl/fnmJSdQf45tYvAuh7" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition">
-          101, 1st Floor, Vipul Business Park, Central Park II Road, Vipul World, Sector 48, Gurugram, Haryana, India ↗
+          101, 1st Floor, Vipul Business Park, Sohna - Gurgaon Rd, Sector 48, Gurugram, Haryana 122018, India ↗
         </a>
+      </p>
+      <p class="text-xs text-zinc-300">
+        Phone: <a href="tel:+919871509943" class="text-amber-300 hover:text-amber-200 transition">+91 98715 09943</a>
+      </p>
+      <p class="text-xs text-zinc-300">
+        Email: <a href="mailto:media4masscomm2023@gmail.com" class="text-amber-300 hover:text-amber-200 transition">media4masscomm2023@gmail.com</a>
       </p>
       <p data-i18n="footer_hours" class="text-xs text-zinc-400">Mon – Sat: 10:00 AM – 7:00 PM IST</p>
       <p class="text-xs text-zinc-500">Gurugram HQ • Delhi NCR • 25+ Cities Across India</p>
@@ -320,6 +326,7 @@
       <h3 data-i18n="footer_social" class="font-display text-sm font-bold uppercase tracking-widest text-amber-300 mb-4">Social Media Links</h3>
       <div class="flex flex-wrap items-center gap-3">
         <a href="https://www.instagram.com/media4masscomm_private_limited" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="px-3 py-2 rounded-full border gold-border text-amber-300 text-xs hover:bg-amber-400 hover:text-black transition">Instagram</a>
+        <a href="https://www.linkedin.com/company/media-4-masscomm-private-limited/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="px-3 py-2 rounded-full border gold-border text-amber-300 text-xs hover:bg-amber-400 hover:text-black transition">LinkedIn</a>
         <a href="https://maps.app.goo.gl/fnmJSdQf45tYvAuh7" target="_blank" rel="noopener noreferrer" aria-label="Google Maps" class="px-3 py-2 rounded-full border gold-border text-amber-300 text-xs hover:bg-amber-400 hover:text-black transition">Maps</a>
       </div>
     </div>
@@ -335,8 +342,7 @@
 </footer>
   </div>
 
-  <script src="../../js/blog-data.js"></script>
-  <script src="../../js/script.js"></script>
+  <script src="../../js/script.js" defer></script>
 </body>
 
 </html>

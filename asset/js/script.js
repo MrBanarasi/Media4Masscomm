@@ -4,8 +4,8 @@ const M4M_CONFIG = {
   // Social media URLs (automatically applied to footer icons)
   socialLinks: {
     instagram: "https://www.instagram.com/media4masscomm_private_limited",
-    whatsapp: "https://wa.me/",
-    linkedin: "https://www.linkedin.com/",
+    whatsapp: "https://wa.me/919871509943",
+    linkedin: "https://www.linkedin.com/company/media-4-masscomm-private-limited/",
     pinterest: "https://www.pinterest.com/",
     facebook: "https://www.facebook.com/",
     x: "https://x.com/"
@@ -1089,8 +1089,14 @@ function getFallbackFooterHtml() {
       <div class="text-white font-semibold">Media 4 Masscomm Pvt. Ltd.</div>
       <p class="leading-relaxed">
         <a href="https://maps.app.goo.gl/fnmJSdQf45tYvAuh7" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition">
-          101, 1st Floor, Vipul Business Park, Central Park II Road, Vipul World, Sector 48, Gurugram, Haryana, India ↗
+          101, 1st Floor, Vipul Business Park, Sohna - Gurgaon Rd, Sector 48, Gurugram, Haryana 122018, India ↗
         </a>
+      </p>
+      <p class="text-xs text-zinc-300">
+        Phone: <a href="tel:+919871509943" class="text-amber-300 hover:text-amber-200 transition">+91 98715 09943</a>
+      </p>
+      <p class="text-xs text-zinc-300">
+        Email: <a href="mailto:media4masscomm2023@gmail.com" class="text-amber-300 hover:text-amber-200 transition">media4masscomm2023@gmail.com</a>
       </p>
       <p data-i18n="footer_hours" class="text-xs text-zinc-400">Mon – Sat: 10:00 AM – 7:00 PM IST</p>
       <p class="text-xs text-zinc-500">Gurugram HQ • Delhi NCR • 25+ Cities Across India</p>
@@ -1104,13 +1110,13 @@ function getFallbackFooterHtml() {
             <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5Zm9.5 2.25a1 1 0 1 1 0 2 1 1 0 0 1 0-2ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
           </svg>
         </a>
-        <a href="https://wa.me/" data-social-link="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"
+        <a href="https://wa.me/919871509943" data-social-link="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"
           class="w-11 h-11 rounded-full bg-zinc-900/90 border gold-border text-amber-300 flex items-center justify-center hover:bg-amber-400 hover:text-black hover:border-amber-400 transition">
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12.04 2C6.51 2 2.02 6.49 2.02 12.02c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.98 9.98 0 0 0 4.95 1.31h.01c5.53 0 10.02-4.49 10.02-10.02C22.07 6.49 17.57 2 12.04 2Zm5.82 14.23c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.25.59.84 2.04.91 2.19.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.36 2.46 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43Z"/>
           </svg>
         </a>
-        <a href="https://www.linkedin.com/" data-social-link="linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"
+        <a href="https://www.linkedin.com/company/media-4-masscomm-private-limited/" data-social-link="linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"
           class="w-11 h-11 rounded-full bg-zinc-900/90 border gold-border text-amber-300 flex items-center justify-center hover:bg-amber-400 hover:text-black hover:border-amber-400 transition">
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
@@ -1156,7 +1162,7 @@ async function loadPartials() {
   const headerSlot = document.getElementById("siteHeader");
   const footerSlot = document.getElementById("siteFooter");
 
-  if (headerSlot) {
+  if (headerSlot && !headerSlot.querySelector("header")) {
     try {
       const res = await fetch(`${prefix}header.html`);
       if (!res.ok) throw new Error("Header fetch failed");
@@ -1166,7 +1172,7 @@ async function loadPartials() {
     }
   }
 
-  if (footerSlot) {
+  if (footerSlot && !footerSlot.querySelector("footer")) {
     try {
       const res = await fetch(`${prefix}footer.html`);
       if (!res.ok) throw new Error("Footer fetch failed");
@@ -1185,7 +1191,10 @@ function resolveRelativePageLinks() {
     const target = el.getAttribute("data-page-link");
     if (!target) return;
     if (target === "index.html") {
-      el.setAttribute("href", `${rootPrefix}index.html`);
+      const homeHref = window.location.protocol === "file:"
+        ? `${rootPrefix}index.html`
+        : (rootPrefix || "./");
+      el.setAttribute("href", homeHref);
     } else {
       el.setAttribute("href", `${assetPrefix}${target}`);
     }
@@ -1321,6 +1330,7 @@ function initNavigationMenus() {
 
 function applyLanguage(lang) {
   const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+  document.documentElement.lang = (lang === "hi" || lang === "ta") ? lang : "en";
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
     if (dict[key]) el.innerHTML = dict[key];
@@ -1451,7 +1461,17 @@ function renderReelPreviews() {
       </div>
     `).join("");
 
-  ensureInstagramEmbedScript();
+  if ("IntersectionObserver" in window) {
+    const igObserver = new IntersectionObserver((entries, obs) => {
+      if (entries.some(e => e.isIntersecting)) {
+        obs.disconnect();
+        ensureInstagramEmbedScript();
+      }
+    }, { rootMargin: "350px 0px" });
+    igObserver.observe(grid);
+  } else {
+    ensureInstagramEmbedScript();
+  }
 }
 
 function render3DVsActual() {
@@ -2453,7 +2473,7 @@ function initBlogWorkbench() {
     if (!(isSupabaseMode() && supabaseAuthed)) return;
     try {
       const cloud = await sbAdapter.fetchAll();
-      if (cloud.posts && cloud.posts.length) {
+      if (Array.isArray(cloud.posts)) {
         saveBlogsToStorage(cloud.posts);
       }
       if (cloud.redirects) {
@@ -2998,21 +3018,50 @@ function initBlogWorkbench() {
   }
 }
 
+function loadHtml2PdfLibrary() {
+  if (typeof window.html2pdf !== "undefined") return Promise.resolve(window.html2pdf);
+  return new Promise((resolve, reject) => {
+    const existing = document.getElementById("m4m-html2pdf-sdk");
+    if (existing) {
+      existing.addEventListener("load", () => resolve(window.html2pdf), { once: true });
+      existing.addEventListener("error", () => reject(new Error("Failed to load html2pdf")), { once: true });
+      return;
+    }
+    const s = document.createElement("script");
+    s.id = "m4m-html2pdf-sdk";
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
+    s.onload = () => (window.html2pdf ? resolve(window.html2pdf) : reject(new Error("html2pdf unavailable")));
+    s.onerror = () => reject(new Error("Failed to load PDF generator script"));
+    document.body.appendChild(s);
+  });
+}
+
 function initPdfDownload() {
   const btn = document.getElementById("downloadPdfBtn");
   const main = document.querySelector("main");
-  if (!btn || !main || typeof html2pdf === "undefined") return;
+  if (!btn || !main) return;
 
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".scroll-fade").forEach(el => el.classList.add("is-visible"));
-    const pageName = (window.location.pathname.split("/").pop() || "index.html").replace(/\.html$/i, "");
-    html2pdf().set({
-      margin: 0.2,
-      filename: `Media_4_Masscomm_${pageName}_2026.pdf`,
-      image: { type: "jpeg", quality: 0.92 },
-      html2canvas: { scale: 1.5, useCORS: true, backgroundColor: "#070709" },
-      jsPDF: { unit: "in", format: "a4", orientation: "portrait" }
-    }).from(main).save();
+  btn.addEventListener("click", async () => {
+    const prevText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Preparing PDF...";
+    try {
+      const pdfLib = await loadHtml2PdfLibrary();
+      document.querySelectorAll(".scroll-fade").forEach(el => el.classList.add("is-visible"));
+      const pageName = (window.location.pathname.split("/").pop() || "index.html").replace(/\.html$/i, "");
+      await pdfLib().set({
+        margin: 0.2,
+        filename: `Media_4_Masscomm_${pageName}_2026.pdf`,
+        image: { type: "jpeg", quality: 0.92 },
+        html2canvas: { scale: 1.5, useCORS: true, backgroundColor: "#070709" },
+        jsPDF: { unit: "in", format: "a4", orientation: "portrait" }
+      }).from(main).save();
+    } catch (_) {
+      window.print();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = prevText;
+    }
   });
 }
 

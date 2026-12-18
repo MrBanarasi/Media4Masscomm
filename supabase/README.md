@@ -10,8 +10,12 @@
 
 ## 2. Optional Supabase Setup (Real Auth, Postgres Drafts, Image Storage & Zero-Secret Trigger)
 1. Create a free Supabase project at [supabase.com](https://supabase.com).
-2. In **SQL Editor**, paste and run `supabase/schema.sql` (creates `blog_posts`, `blog_redirects`, RLS policies, and `blog-images` bucket).
-3. In **Authentication → Users**, create your admin editor account (email + password) and disable public signups in **Authentication → Providers → Email**.
+2. In **SQL Editor**, paste and run `supabase/schema.sql` (creates `blog_admins`, `blog_posts`, `blog_redirects`, allowlisted admin RLS policies, and `blog-images` bucket).
+3. Add your authorized admin editor email to `public.blog_admins`:
+   ```sql
+   insert into public.blog_admins (email) values ('your-admin-email@domain.com') on conflict do nothing;
+   ```
+4. In **Authentication → Users**, create that same admin editor account (email + password) and disable public signups in **Authentication → Providers → Email**.
 4. In **GitHub Repository → Settings → Secrets and variables → Actions**, add:
    - `SUPABASE_URL` = your Project URL
    - `SUPABASE_SERVICE_ROLE_KEY` = your Service Role Key (server/CI secret only — never paste in frontend JS!)

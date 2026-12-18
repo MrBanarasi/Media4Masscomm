@@ -43,6 +43,7 @@ jobs:
           cp index.html robots.txt sitemap.xml _site/
           cp google*.html _site/ 2>/dev/null || true
           cp -r asset _site/asset
+          find _site -name 'desktop.ini' -delete || true
           touch _site/.nojekyll
 
       - name: Upload GitHub Pages artifact

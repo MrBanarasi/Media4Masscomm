@@ -36,26 +36,53 @@ create table if not exists public.blog_redirects (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.blog_admins (
+  email text primary key,
+  created_at timestamptz not null default now()
+);
+
+alter table public.blog_admins enable row level security;
 alter table public.blog_posts enable row level security;
 alter table public.blog_redirects enable row level security;
 
--- Strict RLS: Only authenticated Supabase admin users can read drafts or modify posts.
+create or replace function public.is_blog_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.blog_admins
+    where lower(email) = lower(coalesce(auth.jwt()->>'email', ''))
+  );
+$$;
+
+-- Strict RLS: Only authenticated emails explicitly listed in public.blog_admins can read drafts or modify posts.
 -- Public visitors read the 100% static GitHub Pages HTML files & blog-data.js built at CI time.
+drop policy if exists "Admins can view allowlist self row" on public.blog_admins;
+create policy "Admins can view allowlist self row"
+  on public.blog_admins
+  for select
+  to authenticated
+  using (lower(email) = lower(coalesce(auth.jwt()->>'email', '')));
+
 drop policy if exists "Authenticated editors full access to blog_posts" on public.blog_posts;
 create policy "Authenticated editors full access to blog_posts"
   on public.blog_posts
   for all
   to authenticated
-  using (true)
-  with check (true);
+  using (public.is_blog_admin())
+  with check (public.is_blog_admin());
 
 drop policy if exists "Authenticated editors full access to blog_redirects" on public.blog_redirects;
 create policy "Authenticated editors full access to blog_redirects"
   on public.blog_redirects
   for all
   to authenticated
-  using (true)
-  with check (true);
+  using (public.is_blog_admin())
+  with check (public.is_blog_admin());
 
 -- Storage bucket for blog cover & inline images
 insert into storage.buckets (id, name, public)
@@ -74,12 +101,12 @@ create policy "Authenticated upload for blog images"
   on storage.objects
   for insert
   to authenticated
-  with check (bucket_id = 'blog-images');
+  with check (bucket_id = 'blog-images' and public.is_blog_admin());
 
 drop policy if exists "Authenticated delete for blog images" on storage.objects;
 create policy "Authenticated delete for blog images"
   on storage.objects
   for delete
   to authenticated
-  using (bucket_id = 'blog-images');
+  using (bucket_id = 'blog-images' and public.is_blog_admin());
 

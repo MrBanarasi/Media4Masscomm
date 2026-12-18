@@ -52,11 +52,54 @@
     return `${SITE_BASE_URL}/asset/${encodeURI(cleaned)}`;
   }
 
-  function toDepth2RelativeUrl(pathOrUrl) {
+  function toRelativeAssetUrl(pathOrUrl, assetPrefix = "../../") {
     const raw = String(pathOrUrl || DEFAULT_COVER).trim();
     if (/^https?:\/\//i.test(raw) || /^data:/i.test(raw)) return raw;
     const cleaned = raw.replace(/^\/+/, "").replace(/^asset\//i, "");
-    return `../../${encodeURI(cleaned)}`;
+    return `${assetPrefix}${encodeURI(cleaned)}`;
+  }
+
+  function toDepth2RelativeUrl(pathOrUrl) {
+    return toRelativeAssetUrl(pathOrUrl, "../../");
+  }
+
+  function renderBlogCardHtml(rawPost, opts = {}) {
+    const post = normalizePost(rawPost);
+    const assetPrefix = opts.assetPrefix !== undefined ? opts.assetPrefix : "asset/";
+    const blogBase = opts.blogBase !== undefined ? opts.blogBase : "asset/blog/";
+    const href = `${blogBase}${post.slug}/`;
+    const coverSrc = toRelativeAssetUrl(post.coverImage, assetPrefix);
+
+    return `
+      <article class="bg-zinc-900/75 border gold-border rounded-2xl overflow-hidden flex flex-col justify-between gold-glow hover:border-amber-400 transition">
+        <div>
+          <a href="${escapeHtml(href)}" class="block aspect-[16/10] w-full overflow-hidden bg-black border-b gold-border">
+            <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(post.coverAlt || post.title)}" loading="lazy" decoding="async"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+          </a>
+          <div class="p-6">
+            <div class="flex items-center justify-between gap-2 text-[11px] mb-3">
+              <span class="px-3 py-1 rounded-full bg-amber-400/15 border gold-border text-amber-300 font-semibold">${escapeHtml(post.category)}</span>
+              <span class="text-zinc-400">${escapeHtml(post.date)}</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white leading-snug mb-2">
+              <a href="${escapeHtml(href)}" class="text-left hover:text-amber-300 transition">
+                ${escapeHtml(post.title)}
+              </a>
+            </h3>
+            <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed line-clamp-3">
+              ${escapeHtml(post.excerpt)}
+            </p>
+          </div>
+        </div>
+        <div class="px-6 pb-6 pt-2 flex items-center justify-between">
+          <span class="text-xs text-zinc-500">${escapeHtml(post.readTime || "4 min read")}</span>
+          <a href="${escapeHtml(href)}" class="text-xs font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-4">
+            Read Article →
+          </a>
+        </div>
+      </article>
+    `;
   }
 
   function renderInlineMarkdown(text) {
@@ -323,8 +366,14 @@
       <div class="text-white font-semibold">Media 4 Masscomm Pvt. Ltd.</div>
       <p class="leading-relaxed">
         <a href="https://maps.app.goo.gl/fnmJSdQf45tYvAuh7" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition">
-          101, 1st Floor, Vipul Business Park, Central Park II Road, Vipul World, Sector 48, Gurugram, Haryana, India ↗
+          101, 1st Floor, Vipul Business Park, Sohna - Gurgaon Rd, Sector 48, Gurugram, Haryana 122018, India ↗
         </a>
+      </p>
+      <p class="text-xs text-zinc-300">
+        Phone: <a href="tel:+919871509943" class="text-amber-300 hover:text-amber-200 transition">+91 98715 09943</a>
+      </p>
+      <p class="text-xs text-zinc-300">
+        Email: <a href="mailto:media4masscomm2023@gmail.com" class="text-amber-300 hover:text-amber-200 transition">media4masscomm2023@gmail.com</a>
       </p>
       <p data-i18n="footer_hours" class="text-xs text-zinc-400">Mon – Sat: 10:00 AM – 7:00 PM IST</p>
       <p class="text-xs text-zinc-500">Gurugram HQ • Delhi NCR • 25+ Cities Across India</p>
@@ -333,6 +382,7 @@
       <h3 data-i18n="footer_social" class="font-display text-sm font-bold uppercase tracking-widest text-amber-300 mb-4">Social Media Links</h3>
       <div class="flex flex-wrap items-center gap-3">
         <a href="https://www.instagram.com/media4masscomm_private_limited" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="px-3 py-2 rounded-full border gold-border text-amber-300 text-xs hover:bg-amber-400 hover:text-black transition">Instagram</a>
+        <a href="https://www.linkedin.com/company/media-4-masscomm-private-limited/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="px-3 py-2 rounded-full border gold-border text-amber-300 text-xs hover:bg-amber-400 hover:text-black transition">LinkedIn</a>
         <a href="https://maps.app.goo.gl/fnmJSdQf45tYvAuh7" target="_blank" rel="noopener noreferrer" aria-label="Google Maps" class="px-3 py-2 rounded-full border gold-border text-amber-300 text-xs hover:bg-amber-400 hover:text-black transition">Maps</a>
       </div>
     </div>
@@ -510,7 +560,7 @@ ${keywordsMeta ? `  <meta name="keywords" content="${escapeHtml(keywordsMeta)}" 
   <main class="pt-20">
     <!-- Article Hero & Breadcrumbs -->
     <section class="relative py-16 px-4 border-b gold-border overflow-hidden">
-      <img src="../../img/background.webp" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none" />
+      <img src="../../img/background.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none" />
       <div class="absolute inset-0 bg-black/80 pointer-events-none"></div>
       <div class="absolute inset-0 hero-spotlight pointer-events-none"></div>
 
@@ -589,8 +639,7 @@ ${keywordsMeta ? `  <meta name="keywords" content="${escapeHtml(keywordsMeta)}" 
     ${buildStaticFooterHtml()}
   </div>
 
-  <script src="../../js/blog-data.js"></script>
-  <script src="../../js/script.js"></script>
+  <script src="../../js/script.js" defer></script>
 </body>
 
 </html>
@@ -621,22 +670,27 @@ ${keywordsMeta ? `  <meta name="keywords" content="${escapeHtml(keywordsMeta)}" 
     return `// Media 4 Masscomm Pvt. Ltd. — Published & Draft Blog Posts Dataset\n// Managed via asset/workbench.html\n\nwindow.M4M_DEFAULT_BLOGS = ${JSON.stringify(normalized, null, 2)};\n`;
   }
 
-  function generateSitemapXml(posts) {
+  function generateSitemapXml(posts, staticLastmodMap = {}) {
     const published = (posts || [])
       .map(normalizePost)
       .filter(p => p.status === "published" && !/noindex/i.test(p.robots));
 
     const staticUrls = [
-      { loc: `${SITE_BASE_URL}/`, changefreq: "weekly", priority: "1.0" },
-      { loc: `${SITE_BASE_URL}/asset/about.html`, changefreq: "monthly", priority: "0.8" },
-      { loc: `${SITE_BASE_URL}/asset/service.html`, changefreq: "monthly", priority: "0.9" },
-      { loc: `${SITE_BASE_URL}/asset/work.html`, changefreq: "weekly", priority: "0.9" },
-      { loc: `${SITE_BASE_URL}/asset/blog.html`, changefreq: "weekly", priority: "0.9" },
-      { loc: `${SITE_BASE_URL}/asset/team.html`, changefreq: "monthly", priority: "0.7" },
-      { loc: `${SITE_BASE_URL}/asset/contact.html`, changefreq: "monthly", priority: "0.8" },
-      { loc: `${SITE_BASE_URL}/asset/career.html`, changefreq: "monthly", priority: "0.7" },
-      { loc: `${SITE_BASE_URL}/asset/privacy-policy.html`, changefreq: "monthly", priority: "0.6" }
-    ];
+      { loc: `${SITE_BASE_URL}/`, fileKey: "index.html", changefreq: "weekly", priority: "1.0" },
+      { loc: `${SITE_BASE_URL}/asset/about.html`, fileKey: "asset/about.html", changefreq: "monthly", priority: "0.8" },
+      { loc: `${SITE_BASE_URL}/asset/service.html`, fileKey: "asset/service.html", changefreq: "monthly", priority: "0.9" },
+      { loc: `${SITE_BASE_URL}/asset/work.html`, fileKey: "asset/work.html", changefreq: "weekly", priority: "0.9" },
+      { loc: `${SITE_BASE_URL}/asset/blog.html`, fileKey: "asset/blog.html", changefreq: "weekly", priority: "0.9" },
+      { loc: `${SITE_BASE_URL}/asset/team.html`, fileKey: "asset/team.html", changefreq: "monthly", priority: "0.7" },
+      { loc: `${SITE_BASE_URL}/asset/contact.html`, fileKey: "asset/contact.html", changefreq: "monthly", priority: "0.8" },
+      { loc: `${SITE_BASE_URL}/asset/career.html`, fileKey: "asset/career.html", changefreq: "monthly", priority: "0.7" },
+      { loc: `${SITE_BASE_URL}/asset/privacy-policy.html`, fileKey: "asset/privacy-policy.html", changefreq: "monthly", priority: "0.6" }
+    ].map(u => ({
+      loc: u.loc,
+      lastmod: staticLastmodMap[u.fileKey] || "",
+      changefreq: u.changefreq,
+      priority: u.priority
+    }));
 
     const blogUrls = published.map(p => ({
       loc: getBlogUrl(p.slug),
@@ -750,7 +804,7 @@ ${keywordsMeta ? `  <meta name="keywords" content="${escapeHtml(keywordsMeta)}" 
     return out;
   }
 
-  function buildPublishPackageFiles(posts, redirects = []) {
+  function buildPublishPackageFiles(posts, redirects = [], staticLastmodMap = {}) {
     const normalized = (posts || []).map(normalizePost);
     const files = [];
 
@@ -777,7 +831,7 @@ ${keywordsMeta ? `  <meta name="keywords" content="${escapeHtml(keywordsMeta)}" 
     });
 
     files.push({ path: "asset/js/blog-data.js", content: generateBlogDataJs(normalized) });
-    files.push({ path: "sitemap.xml", content: generateSitemapXml(normalized) });
+    files.push({ path: "sitemap.xml", content: generateSitemapXml(normalized, staticLastmodMap) });
     files.push({ path: "robots.txt", content: generateRobotsTxt() });
 
     return files;
@@ -789,6 +843,7 @@ ${keywordsMeta ? `  <meta name="keywords" content="${escapeHtml(keywordsMeta)}" 
     getBlogUrl,
     normalizePost,
     renderMarkdown,
+    renderBlogCardHtml,
     extractFaqItems,
     generateBlogPostHtml,
     generateRedirectHtml,

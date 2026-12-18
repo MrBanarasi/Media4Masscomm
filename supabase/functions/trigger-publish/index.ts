@@ -3,16 +3,30 @@
 // Required Supabase Secrets:
 //   GITHUB_PUBLISH_PAT  (GitHub Fine-Grained PAT with Actions/Contents read+write)
 //   GITHUB_REPO         (default: "mrbanarasi/Media4Masscomm")
+// Optional Secrets:
+//   ALLOWED_ORIGIN      (default: "https://mrbanarasi.github.io")
+//   ALLOWED_ADMIN_EMAILS (optional comma-separated list; otherwise checks public.blog_admins via RLS)
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS"
-};
+function buildCorsHeaders(req: Request) {
+  const origin = req.headers.get("Origin") || "";
+  const allowedOrigin = Deno.env.get("ALLOWED_ORIGIN") || "https://mrbanarasi.github.io";
+  const isAllowed =
+    origin === allowedOrigin ||
+    /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+
+  return {
+    "Access-Control-Allow-Origin": isAllowed ? origin : allowedOrigin,
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin"
+  };
+}
 
 Deno.serve(async (req) => {
+  const corsHeaders = buildCorsHeaders(req);
+
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
@@ -23,6 +37,10 @@ Deno.serve(async (req) => {
     const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
     const githubPat = Deno.env.get("GITHUB_PUBLISH_PAT") ?? "";
     const githubRepo = Deno.env.get("GITHUB_REPO") || "mrbanarasi/Media4Masscomm";
+    const allowedEmailsEnv = (Deno.env.get("ALLOWED_ADMIN_EMAILS") || "")
+      .split(",")
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean);
 
     if (!supabaseUrl || !supabaseAnonKey) {
       return new Response(JSON.stringify({ error: "Supabase env not configured." }), {
@@ -45,6 +63,24 @@ Deno.serve(async (req) => {
     if (authErr || !user) {
       return new Response(JSON.stringify({ error: "Unauthorized: valid admin login required." }), {
         status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" }
+      });
+    }
+
+    const userEmail = String(user.email || "").trim().toLowerCase();
+    let isAdmin = allowedEmailsEnv.length > 0 && allowedEmailsEnv.includes(userEmail);
+    if (!isAdmin && allowedEmailsEnv.length === 0) {
+      const { data: adminRow } = await client
+        .from("blog_admins")
+        .select("email")
+        .ilike("email", userEmail)
+        .maybeSingle();
+      isAdmin = Boolean(adminRow && adminRow.email);
+    }
+
+    if (!isAdmin) {
+      return new Response(JSON.stringify({ error: "Forbidden: account is not in public.blog_admins allowlist." }), {
+        status: 403,
         headers: { ...corsHeaders, "Content-Type": "application/json" }
       });
     }

@@ -37,12 +37,15 @@
     "mainEntity": {
       "@type": "LocalBusiness",
       "name": "Media 4 Masscomm Pvt. Ltd.",
-      "alternateName": ["Media 4 Masscomm Gurugram", "M4M Events Gurgaon"],
+      "alternateName": ["Media 4 Masscomm Gurugram", "M4M Events Gurgaon", "Media 4 Masscomm"],
+      "telephone": "+91-9871509943",
+      "email": "media4masscomm2023@gmail.com",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "101, 1st Floor, Vipul Business Park, Central Park II Road, Vipul World, Sector 48, Sohna Road",
+        "streetAddress": "101, 1st Floor, Vipul Business Park, Sohna - Gurgaon Rd, opposite Raheja Mall, Central Park II, Sector 48",
         "addressLocality": "Gurugram",
         "addressRegion": "Haryana",
+        "postalCode": "122018",
         "addressCountry": "IN"
       },
       "hasMap": "https://maps.app.goo.gl/fnmJSdQf45tYvAuh7"
@@ -71,7 +74,6 @@
       }
     };
   </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -88,7 +90,7 @@
 
     <!-- ==================== 1. CONTACT HERO ==================== -->
     <section id="contact-top" class="relative py-24 sm:py-28 px-4 border-b gold-border text-center overflow-hidden">
-      <img src="img/background.webp" alt="" aria-hidden="true"
+      <img src="img/background.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async"
         class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none" />
       <div class="absolute inset-0 bg-black/75 pointer-events-none"></div>
       <div class="absolute inset-0 hero-spotlight pointer-events-none"></div>
@@ -127,9 +129,16 @@
               Headquarters</p>
             <h2 class="font-display text-2xl font-bold text-white mb-3">Media 4 Masscomm Pvt. Ltd.</h2>
             <p class="text-zinc-300 text-sm leading-relaxed">
-              101, 1st Floor, Vipul Business Park, Central Park II Road, Vipul World, Sector 48, Gurugram, Haryana,
-              India
+              101, 1st Floor, Vipul Business Park, Sohna - Gurgaon Rd, opposite Raheja Mall, Central Park II, Sector 48, Gurugram, Haryana 122018, India
             </p>
+            <p class="text-zinc-300 text-sm mt-2">
+              Phone: <a href="tel:+919871509943" class="text-amber-300 hover:text-amber-200 underline underline-offset-4">+91 98715 09943</a>
+            </p>
+            <div class="mt-3 space-y-1 text-xs sm:text-sm text-zinc-300">
+              <p>General &amp; Inquiries: <a href="mailto:media4masscomm2023@gmail.com" class="text-amber-300 hover:text-amber-200 underline underline-offset-4">media4masscomm2023@gmail.com</a></p>
+              <p>Finance: <a href="mailto:finance.m4m@gmail.com" class="text-amber-300 hover:text-amber-200 underline underline-offset-4">finance.m4m@gmail.com</a></p>
+              <p>GST &amp; Billing: <a href="mailto:m4mgst@gmail.com" class="text-amber-300 hover:text-amber-200 underline underline-offset-4">m4mgst@gmail.com</a></p>
+            </div>
             <a href="https://maps.app.goo.gl/fnmJSdQf45tYvAuh7" target="_blank" rel="noopener noreferrer"
               class="inline-block mt-3 text-xs font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-4">
               Open in Google Maps ↗
@@ -149,12 +158,19 @@
               </p>
             </div>
             <div>
-              <h3 class="font-display text-base font-bold text-amber-300 mb-1">Instagram</h3>
-              <a href="https://www.instagram.com/media4masscomm_private_limited" target="_blank"
-                rel="noopener noreferrer"
-                class="text-zinc-300 text-sm hover:text-amber-300 underline underline-offset-4">
-                @media4masscomm_private_limited ↗
-              </a>
+              <h3 class="font-display text-base font-bold text-amber-300 mb-1">Instagram &amp; LinkedIn</h3>
+              <div class="flex flex-col gap-1.5">
+                <a href="https://www.instagram.com/media4masscomm_private_limited" target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-zinc-300 text-sm hover:text-amber-300 underline underline-offset-4">
+                  Instagram: @media4masscomm_private_limited ↗
+                </a>
+                <a href="https://www.linkedin.com/company/media-4-masscomm-private-limited/" target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-zinc-300 text-sm hover:text-amber-300 underline underline-offset-4">
+                  LinkedIn: Media 4 Masscomm Private Limited ↗
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -238,7 +254,7 @@
 
   <div id="siteFooter"></div>
 
-  <script src="js/script.js"></script>
+  <script src="js/script.js" defer></script>
 </body>
 
 </html>

@@ -32,7 +32,6 @@
       }
     };
   </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -47,7 +46,7 @@
 
     <!-- ==================== 1. WORKBENCH HERO ==================== -->
     <section class="relative py-14 px-4 border-b gold-border text-center overflow-hidden">
-      <img src="img/background.webp" alt="" aria-hidden="true"
+      <img src="img/background.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async"
         class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none" />
       <div class="absolute inset-0 bg-black/75 pointer-events-none"></div>
       <div class="absolute inset-0 hero-spotlight pointer-events-none"></div>
@@ -528,10 +527,10 @@
 
   <div id="siteFooter"></div>
 
-  <script src="js/blog-engine.js"></script>
-  <script src="js/blog-data.js"></script>
-  <script src="js/workbench-supabase.js"></script>
-  <script src="js/script.js"></script>
+  <script src="js/blog-engine.js" defer></script>
+  <script src="js/blog-data.js" defer></script>
+  <script src="js/workbench-supabase.js" defer></script>
+  <script src="js/script.js" defer></script>
 </body>
 
 </html>

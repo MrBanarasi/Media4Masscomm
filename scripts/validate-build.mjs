@@ -59,6 +59,25 @@ function validateCoreHtmlPages() {
     if (!/<title>[^<]+<\/title>/i.test(html)) fail(`${rel}: missing <title>`);
     if (!/<meta\s+name="description"\s+content="[^"]+"/i.test(html)) fail(`${rel}: missing meta description`);
     if (!/<link\s+rel="canonical"\s+href="https?:\/\/[^"]+"/i.test(html)) fail(`${rel}: missing absolute canonical`);
+
+    const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+    for (const m of ldMatches) {
+      try {
+        JSON.parse(m[1]);
+      } catch (err) {
+        fail(`${rel}: invalid JSON-LD (${err.message})`);
+      }
+    }
+
+    if (rel === "index.html" && !html.includes("<article")) {
+      fail("index.html: #recentBlogsGrid must pre-render crawlable <article> cards at build time");
+    }
+    if (rel === "asset\\blog.html" || rel === "asset/blog.html") {
+      if (!html.includes("<article")) {
+        fail("asset/blog.html: #blogPostsGrid must pre-render crawlable <article> cards at build time");
+      }
+    }
+
     checkLocalLinks(file, html);
   }
   return coreFiles.length;
