@@ -110,3 +110,203 @@ create policy "Authenticated delete for blog images"
   to authenticated
   using (bucket_id = 'blog-images' and public.is_blog_admin());
 
+-- ============================================================
+-- CRM LEADS, CHAT SESSIONS, CHAT MESSAGES & SUPPORT PRESENCE
+-- ============================================================
+
+create or replace function public.m4m_visitor_token()
+returns text
+language sql
+stable
+as $$
+  select coalesce(nullif(current_setting('request.headers', true)::json->>'x-m4m-session', ''), '');
+$$;
+
+create table if not exists public.crm_leads (
+  id text primary key,
+  source text not null default 'ChatBOT' check (source in ('ChatBOT', 'Contact', 'Career', 'Manual')),
+  status text not null default 'New' check (status in ('New', 'Contacted', 'Qualified', 'Proposal Sent', 'Won', 'Closed')),
+  name text not null default '',
+  phone text not null default '',
+  email text not null default '',
+  company text not null default '',
+  service text not null default '',
+  city text not null default '',
+  details text not null default '',
+  notes text not null default '',
+  chat_session_id text not null default '',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.chat_sessions (
+  id text primary key,
+  session_token text not null,
+  visitor_name text not null default 'Website Visitor',
+  visitor_phone text not null default '',
+  visitor_email text not null default '',
+  visitor_company text not null default '',
+  visitor_city text not null default '',
+  service text not null default '',
+  status text not null default 'active' check (status in ('active', 'waiting_support', 'live_support', 'closed')),
+  unread_admin integer not null default 0,
+  last_message text not null default '',
+  last_message_at timestamptz not null default now(),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.chat_messages (
+  id text primary key,
+  session_id text not null references public.chat_sessions(id) on delete cascade,
+  sender text not null check (sender in ('visitor', 'bot', 'support')),
+  sender_name text not null default '',
+  message text not null,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.support_status (
+  id text primary key,
+  is_online boolean not null default false,
+  agent_name text not null default 'M4M Support Team',
+  updated_at timestamptz not null default now()
+);
+
+insert into public.support_status (id, is_online, agent_name)
+values ('global', false, 'M4M Support Team')
+on conflict (id) do nothing;
+
+alter table public.crm_leads enable row level security;
+alter table public.chat_sessions enable row level security;
+alter table public.chat_messages enable row level security;
+alter table public.support_status enable row level security;
+
+-- CRM Leads: public visitors can only submit; only admins can read/update/delete
+drop policy if exists "Visitors can submit leads" on public.crm_leads;
+create policy "Visitors can submit leads"
+  on public.crm_leads
+  for insert
+  to anon, authenticated
+  with check (true);
+
+drop policy if exists "Admins full access to crm_leads" on public.crm_leads;
+create policy "Admins full access to crm_leads"
+  on public.crm_leads
+  for all
+  to authenticated
+  using (public.is_blog_admin())
+  with check (public.is_blog_admin());
+
+-- Chat Sessions: scoped strictly by x-m4m-session header for visitors, full for admins
+drop policy if exists "Visitor scoped chat session create" on public.chat_sessions;
+create policy "Visitor scoped chat session create"
+  on public.chat_sessions
+  for insert
+  to anon, authenticated
+  with check (session_token <> '' and session_token = public.m4m_visitor_token());
+
+drop policy if exists "Visitor scoped chat session read" on public.chat_sessions;
+create policy "Visitor scoped chat session read"
+  on public.chat_sessions
+  for select
+  to anon, authenticated
+  using (session_token <> '' and session_token = public.m4m_visitor_token());
+
+drop policy if exists "Visitor scoped chat session update" on public.chat_sessions;
+create policy "Visitor scoped chat session update"
+  on public.chat_sessions
+  for update
+  to anon, authenticated
+  using (session_token <> '' and session_token = public.m4m_visitor_token())
+  with check (session_token <> '' and session_token = public.m4m_visitor_token());
+
+drop policy if exists "Admins full access to chat_sessions" on public.chat_sessions;
+create policy "Admins full access to chat_sessions"
+  on public.chat_sessions
+  for all
+  to authenticated
+  using (public.is_blog_admin())
+  with check (public.is_blog_admin());
+
+-- Chat Messages: scoped to visitor token (cannot spoof support sender), full for admins
+drop policy if exists "Visitor scoped chat message insert" on public.chat_messages;
+create policy "Visitor scoped chat message insert"
+  on public.chat_messages
+  for insert
+  to anon, authenticated
+  with check (
+    sender in ('visitor', 'bot')
+    and exists (
+      select 1 from public.chat_sessions s
+      where s.id = session_id
+        and s.session_token <> ''
+        and s.session_token = public.m4m_visitor_token()
+    )
+  );
+
+drop policy if exists "Visitor scoped chat message read" on public.chat_messages;
+create policy "Visitor scoped chat message read"
+  on public.chat_messages
+  for select
+  to anon, authenticated
+  using (
+    exists (
+      select 1 from public.chat_sessions s
+      where s.id = session_id
+        and s.session_token <> ''
+        and s.session_token = public.m4m_visitor_token()
+    )
+  );
+
+drop policy if exists "Admins full access to chat_messages" on public.chat_messages;
+create policy "Admins full access to chat_messages"
+  on public.chat_messages
+  for all
+  to authenticated
+  using (public.is_blog_admin())
+  with check (public.is_blog_admin());
+
+-- Support Presence: public read so chatbot shows online indicator; only admins update
+drop policy if exists "Public can read support status" on public.support_status;
+create policy "Public can read support status"
+  on public.support_status
+  for select
+  to public
+  using (true);
+
+drop policy if exists "Admins manage support status" on public.support_status;
+create policy "Admins manage support status"
+  on public.support_status
+  for all
+  to authenticated
+  using (public.is_blog_admin())
+  with check (public.is_blog_admin());
+
+-- ============================================================
+-- CHATBOT KNOWLEDGE & PROFILE SETTINGS (Public read, Admin write)
+-- ============================================================
+
+create table if not exists public.chatbot_knowledge (
+  key text primary key check (key in ('config', 'qa', 'articles', 'macros')),
+  payload jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.chatbot_knowledge enable row level security;
+
+drop policy if exists "Public can read chatbot knowledge" on public.chatbot_knowledge;
+create policy "Public can read chatbot knowledge"
+  on public.chatbot_knowledge
+  for select
+  to public
+  using (true);
+
+drop policy if exists "Admins manage chatbot knowledge" on public.chatbot_knowledge;
+create policy "Admins manage chatbot knowledge"
+  on public.chatbot_knowledge
+  for all
+  to authenticated
+  using (public.is_blog_admin())
+  with check (public.is_blog_admin());
+
+

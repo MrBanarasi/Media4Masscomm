@@ -197,7 +197,7 @@
               <li><strong class="text-white">Visitor-Submitted Information:</strong> Contact details, company details, project inquiries, and career application information that you voluntarily enter and submit through our forms.</li>
               <li><strong class="text-white">Client-Side Preference Storage:</strong> Local browser preference data (such as your selected website display language: English, Hindi, or Tamil).</li>
               <li><strong class="text-white">Hosting &amp; Infrastructure Logs:</strong> Standard technical request metadata (such as IP address, browser type, referring URL, and access timestamps) automatically processed by our static hosting infrastructure (GitHub Pages) and third-party resource hosts when loading pages.</li>
-              <li><strong class="text-white">Internal Editorial &amp; Admin Data (Non-Public):</strong> Authentication credentials/tokens, draft blog articles, and media assets uploaded strictly by authorized staff inside the restricted administrative Workbench (<code class="text-amber-300">asset/workbench.html</code>).</li>
+              <li><strong class="text-white">Internal Editorial &amp; CRM Data (Non-Public):</strong> Authentication credentials/tokens, draft blog articles, lead management records, and media assets accessed strictly by authorized staff inside our restricted internal editorial and CRM dashboards.</li>
             </ul>
           </section>
 
@@ -211,16 +211,16 @@
           <section id="contact-forms" class="scroll-mt-24 bg-zinc-900/50 border gold-border rounded-2xl p-6 sm:p-8 space-y-4">
             <h2 class="font-display text-2xl font-bold gold-gradient-text">4. Contact and Inquiry Forms</h2>
             <p>
-              Our Contact page (<a href="contact.html" class="text-amber-300 underline underline-offset-4">Contact Us</a>) and the periodic quick-inquiry modal displayed on non-form pages request the following details:
+              Our Contact page (<a href="contact.html" class="text-amber-300 underline underline-offset-4">Contact Us</a>), periodic quick-inquiry modal, and on-site interactive assistant widget request the following details:
             </p>
             <ul class="list-disc pl-5 space-y-1.5 text-zinc-300">
               <li>Name (required)</li>
-              <li>Company / Brand Name (optional)</li>
+              <li>Company / Brand Name (optional on contact form, requested in assistant)</li>
               <li>Work Email (required)</li>
               <li>Phone / WhatsApp Number (required)</li>
               <li>Service Category (Event, Exhibition, Site Branding, Out Door Branding, or RWA Activities)</li>
               <li>Target City / Venue (optional)</li>
-              <li>Project Details, Expected Dates &amp; Approximate Scale (required)</li>
+              <li>Project Details, Expected Dates &amp; Approximate Scale (contact form) or conversational support messages (chatbot)</li>
             </ul>
             <p>
               These details are collected solely so our business development and operations teams can evaluate your mandate, prepare custom proposals or 3D concepts, and contact you regarding your inquiry.
@@ -263,7 +263,7 @@
               <strong class="text-white">No Behavioral Analytics or Advertising Cookies:</strong> This website does <strong class="text-white">not</strong> implement Google Analytics, Meta Pixel, advertising retargeting tags, or cross-site behavioral tracking scripts in its source code. (The site includes a standard <code class="text-amber-300">google-site-verification</code> meta tag purely to verify domain ownership in Google Search Console.)
             </p>
             <p>
-              <strong class="text-white">Browser Storage (<code class="text-amber-300">localStorage</code> / <code class="text-amber-300">sessionStorage</code>):</strong> For public visitors, our script stores only a single functional preference key (<code class="text-amber-300">m4m_lang</code>) locally in your browser to remember your selected language. Additional storage keys (<code class="text-amber-300">m4m_wb_auth_session</code>, <code class="text-amber-300">m4m_blog_posts_v1</code>, <code class="text-amber-300">m4m_blog_redirects_v1</code>, <code class="text-amber-300">m4m_supabase_public_cfg_v1</code>) are used exclusively on the restricted internal Workbench page.
+              <strong class="text-white">Browser Storage (<code class="text-amber-300">localStorage</code> / <code class="text-amber-300">sessionStorage</code>):</strong> For public visitors, our script stores functional keys locally in your browser to remember your selected language (<code class="text-amber-300">m4m_lang</code>) and preserve your ongoing interactive assistant chat history/session state (<code class="text-amber-300">m4m_chat_state_v1</code> and related local sync keys). Additional administrative keys are used exclusively inside restricted internal dashboards.
             </p>
             <p>
               <strong class="text-white">Third-Party Embed Cookies:</strong> Interactive third-party embeds loaded on specific pages—such as embedded Google Maps on the Contact page or Instagram Reel embeds—may set cookies or collect telemetry independently under their respective providers’ policies when your browser loads those embeds.
@@ -275,8 +275,8 @@
             <p>Our website integrates or loads assets from the following external services:</p>
             <ul class="list-disc pl-5 space-y-2 text-zinc-300">
               <li><strong class="text-white">GitHub Pages:</strong> Hosts our static HTML, CSS, JavaScript, and media files over HTTPS.</li>
-              <li><strong class="text-white">Google Apps Script:</strong> Receives and processes Contact and Career form submissions.</li>
-              <li><strong class="text-white">Supabase (Editorial Use Only):</strong> Provides database, authentication, storage, and publish triggers exclusively for internal blog authors.</li>
+              <li><strong class="text-white">Google Apps Script:</strong> Receives and processes Contact, Career, and Website Assistant (<code class="text-amber-300">ChatBOT</code>) submissions.</li>
+              <li><strong class="text-white">Supabase (Optional Editorial &amp; CRM Sync):</strong> Provides database, authentication, storage, publish triggers, and (when enabled) live visitor-support chat and lead synchronization for authorized staff.</li>
               <li><strong class="text-white">Google Fonts, Tailwind CDN &amp; cdnjs:</strong> External CDNs delivering typography and frontend styling/PDF utilities to your browser.</li>
               <li><strong class="text-white">Google Maps &amp; Instagram Embeds:</strong> Embedded office location map (<a href="contact.html" class="text-amber-300 underline underline-offset-4">Contact page</a>) and social video reel previews.</li>
               <li><strong class="text-white">Unsplash:</strong> Serves certain external showcase/avatar imagery where referenced by URL.</li>
@@ -286,7 +286,7 @@
           <section id="google-apps-script" class="scroll-mt-24 bg-zinc-900/50 border gold-border rounded-2xl p-6 sm:p-8 space-y-4">
             <h2 class="font-display text-2xl font-bold gold-gradient-text">9. Google Apps Script Form Processing</h2>
             <p>
-              Because our public website is hosted statically on GitHub Pages without a custom backend form server, submissions from our Contact form, Inquiry Popup, and Career Application form are transmitted directly from your browser via an HTTPS <code class="text-amber-300">POST</code> request to a Google Apps Script web endpoint (<code class="text-amber-300">script.google.com</code>).
+              Because our public website is hosted statically on GitHub Pages without a custom backend form server, submissions from our Contact form, Inquiry Popup, Career Application form, and interactive Assistant Chatbot are transmitted directly from your browser via an HTTPS <code class="text-amber-300">POST</code> request to a Google Apps Script web endpoint (<code class="text-amber-300">script.google.com</code>).
             </p>
             <p>
               Google Apps Script receives the submitted <code class="text-amber-300">FormData</code> fields and forwards them into Google Workspace / Google Sheets records managed by Media 4 Masscomm Pvt. Ltd. so our business or HR team can respond. Your use of those forms is also subject to Google’s infrastructure and privacy policies.
@@ -294,19 +294,19 @@
           </section>
 
           <section id="supabase-backend" class="scroll-mt-24 bg-zinc-900/50 border gold-border rounded-2xl p-6 sm:p-8 space-y-4">
-            <h2 class="font-display text-2xl font-bold gold-gradient-text">10. Supabase Database and Authentication (Editorial Use Only)</h2>
+            <h2 class="font-display text-2xl font-bold gold-gradient-text">10. Supabase Database and Authentication (Editorial, CRM &amp; Live Chat)</h2>
             <p>
-              Our editorial publishing dashboard (<code class="text-amber-300">asset/workbench.html</code>, excluded from search indexing) supports optional integration with <strong class="text-white">Supabase</strong> (PostgreSQL database, Supabase Auth, <code class="text-amber-300">blog-images</code> Storage bucket, and a <code class="text-amber-300">trigger-publish</code> Deno Edge Function).
+              Our restricted internal publishing and CRM dashboards (excluded from search indexing) support integration with <strong class="text-white">Supabase</strong> (PostgreSQL database, Supabase Auth, <code class="text-amber-300">blog-images</code> Storage bucket, and a <code class="text-amber-300">trigger-publish</code> Deno Edge Function).
             </p>
             <p>
-              <strong class="text-white">Visitor vs. Editorial Separation:</strong> Public visitor inquiries and job applications submitted through the Contact and Career forms are <strong class="text-white">not</strong> stored in Supabase. Supabase is used strictly by authenticated company editors and administrators to manage blog drafts, redirects, and article cover images before static pages are compiled via GitHub Actions.
+              <strong class="text-white">Visitor vs. Administrative Access:</strong> When public Supabase CRM/chat sync is enabled, only a visitor's own scoped chat session messages (protected by a per-browser session token) and inquiry submissions can be written/read by that visitor for live support continuity. Full lead records, multi-session chat histories, editorial drafts, and publishing tools are restricted strictly to authenticated company administrators via Supabase Auth and Postgres Row-Level Security (RLS).
             </p>
           </section>
 
           <section id="storage-security" class="scroll-mt-24 bg-zinc-900/50 border gold-border rounded-2xl p-6 sm:p-8 space-y-4">
             <h2 class="font-display text-2xl font-bold gold-gradient-text">11. Data Storage and Security</h2>
             <p>
-              Public website delivery via GitHub Pages, form transmissions to Google Apps Script, and internal editorial API calls to Supabase operate over HTTPS connections. Inside our optional Supabase editorial configuration, blog tables and storage mutations rely on authenticated access and Postgres Row-Level Security (RLS), and publishing secrets are kept out of public frontend bundles.
+              Public website delivery via GitHub Pages, form/chatbot transmissions to Google Apps Script, and API calls to Supabase operate over HTTPS connections. Inside our Supabase configuration, blog, lead, and chat tables rely on Postgres Row-Level Security (RLS) policies, and administrative secrets are kept out of public frontend bundles.
             </p>
             <p>
               However, no method of electronic transmission or cloud storage is completely immune from risk, and Media 4 Masscomm Pvt. Ltd. does not claim external compliance certifications or guarantee absolute security. Please avoid submitting unnecessary sensitive financial, government-ID, or confidential personal data inside open inquiry or application notes.

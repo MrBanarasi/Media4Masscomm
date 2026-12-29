@@ -77,6 +77,9 @@ function validateCoreHtmlPages() {
         fail("asset/blog.html: #blogPostsGrid must pre-render crawlable <article> cards at build time");
       }
     }
+    if (/href=["'][^"']*(?:workbench|crm)\.html/i.test(html)) {
+      fail(`${rel}: public pages must NOT link to workbench.html or crm.html`);
+    }
 
     checkLocalLinks(file, html);
   }
@@ -157,6 +160,24 @@ function validateBlogPagesAndData() {
 }
 
 function validateSitemapAndRobots() {
+  const kbPath = path.join(ROOT_DIR, "asset", "js", "bot-knowledge.json");
+  if (!fs.existsSync(kbPath)) {
+    fail("Missing asset/js/bot-knowledge.json");
+  } else {
+    try {
+      const kb = JSON.parse(fs.readFileSync(kbPath, "utf8"));
+      const opsNames = (kb.team || []).map(m => m.name);
+      ["Shikha Sharma", "Abhishek Singh Rawat", "Harsh Singh"].forEach(reqName => {
+        if (!opsNames.includes(reqName)) fail(`bot-knowledge.json missing Operations member: ${reqName}`);
+      });
+      if (!Array.isArray(kb.blogIndex) || !kb.blogIndex.length) {
+        fail("bot-knowledge.json blogIndex must be populated with published blog entries");
+      }
+    } catch (err) {
+      fail(`Invalid JSON in asset/js/bot-knowledge.json: ${err.message}`);
+    }
+  }
+
   const smPath = path.join(ROOT_DIR, "sitemap.xml");
   if (!fs.existsSync(smPath)) {
     fail("Missing sitemap.xml");
@@ -165,6 +186,7 @@ function validateSitemapAndRobots() {
   const sm = fs.readFileSync(smPath, "utf8");
   if (!sm.includes("<urlset") || !sm.includes("</urlset>")) fail("Invalid sitemap.xml structure");
   if (sm.includes("workbench.html")) fail("sitemap.xml must NOT contain workbench.html");
+  if (sm.includes("crm.html")) fail("sitemap.xml must NOT contain crm.html");
 
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   const posts = (globalThis.window.M4M_DEFAULT_BLOGS || []).map(engine.normalizePost);

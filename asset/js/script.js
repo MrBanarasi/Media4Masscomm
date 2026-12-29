@@ -1,6 +1,15 @@
 const M4M_CONFIG = {
   googleScriptUrl: "https://script.google.com/macros/s/AKfycbxef_sQbjmAGjpUcZfWDtZ_knxOy3G8k6fC-tbHzhABOdEiERQqnYMPYPRx_tVKAEo8GA/exec",
 
+  // Optional: Backend/Edge proxy URL if an LLM endpoint is ever wired (keep all secret API keys server-side only)
+  chatbotProxyUrl: "",
+
+  // Optional: Paste Supabase Project URL & Public Anon Key here for cross-device live chat & CRM capture
+  supabasePublic: {
+    url: "",
+    anonKey: ""
+  },
+
   // Social media URLs (automatically applied to footer icons)
   socialLinks: {
     instagram: "https://www.instagram.com/media4masscomm_private_limited",
@@ -1076,7 +1085,6 @@ function getFallbackFooterHtml() {
         <li><a href="contact.html" data-page-link="contact.html" data-i18n="nav_contact" class="hover:text-amber-300 transition">Contact Us</a></li>
         <li><a href="career.html" data-page-link="career.html" data-i18n="nav_career" class="hover:text-amber-300 transition">Career</a></li>
         <li><a href="privacy-policy.html" data-page-link="privacy-policy.html" data-i18n="nav_privacy" class="hover:text-amber-300 transition">Privacy Policy</a></li>
-        <li><a href="workbench.html" data-page-link="workbench.html" data-i18n="nav_workbench" class="hover:text-amber-300 transition">Writer Workbench</a></li>
       </ul>
     </div>
     <div class="lg:col-span-3 space-y-3 text-sm text-zinc-400">
@@ -1225,7 +1233,8 @@ function getCurrentPageName() {
   if (!seg.includes(".")) seg += ".html";
   const knownPages = new Set([
     "index.html", "about.html", "service.html",
-    "work.html", "blog.html", "workbench.html", "team.html", "contact.html", "career.html"
+    "work.html", "blog.html", "workbench.html", "crm.html", "privacy-policy.html",
+    "team.html", "contact.html", "career.html"
   ]);
   return knownPages.has(seg) ? seg : "index.html";
 }
@@ -1628,19 +1637,1260 @@ function initTeamFilters() {
   });
 }
 
-function bindInquiryForm(formEl, submitBtnEl, bannerEl, { loadingText, defaultText, successMessage, onSuccess } = {}) {
+/* ==================== SHARED CRM STORE & CHATBOT SYNC BRIDGE ==================== */
+const M4M_CRM_LEADS_KEY = "m4m_crm_leads_v1";
+const M4M_CHAT_SESSIONS_KEY = "m4m_chat_sessions_v1";
+const M4M_CHAT_MESSAGES_KEY = "m4m_chat_messages_v1";
+const M4M_SUPPORT_STATUS_KEY = "m4m_support_status_v1";
+const M4M_VISITOR_CHAT_ID_KEY = "m4m_visitor_chat_id_v1";
+const M4M_VISITOR_CHAT_TOKEN_KEY = "m4m_visitor_chat_token_v1";
+const M4M_CHATBOT_CONFIG_KEY = "m4m_chatbot_config_v1";
+const M4M_CHATBOT_QA_KEY = "m4m_chatbot_qa_v1";
+const M4M_CHATBOT_QA_INIT_KEY = "m4m_chatbot_qa_init_v1";
+const M4M_CHATBOT_QA_SCHEMA_VER_KEY = "m4m_chatbot_qa_ver_v1";
+const M4M_CHATBOT_QA_SCHEMA_VER = "v3";
+const M4M_CHATBOT_ARTICLES_KEY = "m4m_chatbot_articles_v1";
+const M4M_SUPPORT_MACROS_KEY = "m4m_support_macros_v1";
+
+const M4M_DEFAULT_PREBUILT_QA = [
+  {
+    id: "qa-pre-event-types",
+    question: "What types of events do you manage?",
+    keywords: "types of event, event types, types of events, event categories, kind of events, what events, about event, about events, event management, event ke bare",
+    category: "Event",
+    answerEn: "Media 4 Masscomm executes 6 major categories of turnkey events pan-India:\n• **Corporate Events:** Conferences, leadership summits, town halls, annual days & award nights.\n• **Real Estate Launches:** Property launches, bhumi pujan, allotment days & channel partner meets.\n• **Product Launches & Roadshows:** Interactive demo zones, press previews & dealer meets.\n• **Exhibitions & Trade Shows:** Custom 3D stalls, country/developer pavilions & modular booths.\n• **Site & Outdoor Branding:** Project hoardings, entrance arches, unipoles, pylons & sales galleries.\n• **RWA & BTL Activations:** Society carnivals, festive melas, mall kiosks & engagement activations.\n\nWhich type of event are you planning?",
+    answerHi: "Media 4 Masscomm pan-India 6 major categories ke turnkey events execute karti hai:\n• **Corporate Events:** Conferences, town halls, annual days, dealer meets & award nights.\n• **Real Estate Launches:** Property launch events, bhumi pujan, allotment days & broker meets.\n• **Product Launches & Roadshows:** Live demo zones aur multi-city roadshows.\n• **Exhibitions & Trade Shows:** Custom 3D exhibition stalls aur pavilions.\n• **Site & Outdoor Branding:** Hoardings, arches, unipoles, signage aur sales galleries.\n• **RWA & BTL Activations:** Society carnivals, festive melas aur mall activations.\n\nAap inmein se kis type ka event plan kar rahe hain?",
+    link: "service.html"
+  },
+  {
+    id: "qa-pre-corporate-event",
+    question: "Can you tell me about corporate event management?",
+    keywords: "corporate event, corporate events, conference, summit, town hall, offsite, annual day, gala, dealer meet",
+    category: "Corporate Events",
+    answerEn: "Our **Corporate Event** division handles turnkey end-to-end production so your team has zero multi-vendor stress:\n• **Concept & 3D Designing:** Stage, welcome arches, photo-op zones & registration counters visualized in 3D before build.\n• **AV & Technical Production:** P2.6/P3 LED walls, line-array sound, wireless mics, DMX lighting & show-calling.\n• **Hospitality & Logistics:** Delegate badges, VIP lounges, emcees, artists, gifting & security.\n• **Scale:** Delivered across Gurugram (Sohna Road, Cyber City, Golf Course Rd), Delhi NCR, and 15+ Indian cities.\n\nShare your expected guest count and target date if you'd like an itemized proposal!",
+    answerHi: "Humara **Corporate Event** division complete turnkey execution karta hai taaki aapko alag-alag vendors handle na karne padein:\n• **3D Concept & Design:** Stage, welcome arch, photo booth aur registration desk ka 3D render pehle tayyar hota hai.\n• **AV & Production:** P2.6/P3 LED screens, concert sound, mics, stage lighting aur technical show-calling.\n• **Guest & Hospitality:** Delegate badging, VIP lounge, anchor/emcee, gifting aur on-site manpower.\n\nAgar aap guest count aur date share karein toh main aapko estimated plan aur quote arrange karwa sakta hoon!",
+    link: "service.html"
+  },
+  {
+    id: "qa-pre-designing",
+    question: "Tell me about 3D designing, stall design, and creative visualization",
+    keywords: "designing, design, 3d design, 3d render, creative, concept, visualization, graphics, layout, blueprint, architecture",
+    category: "Designing & 3D",
+    answerEn: "Designing is at the core of our workflow — led by Creative Head **Anuj Vishwakarma** & team:\n• **Photorealistic 3D Renders First:** Before cutting a single board, we design full 3D visuals of your stage, exhibition booth, entry gate, or site branding matched to exact venue measurements.\n• **Graphic & Structural Drawings:** Print-ready Flex/Vinyl/Sunboard artwork, backlit 3D acrylic signage, truss load plans & branding zones.\n• **3D Render vs Actual Accuracy:** Our in-house fabrication team delivers the exact look approved in the 3D render — you can compare real side-by-side results on our portfolio page.",
+    answerHi: "Creative Designing hamare har project ka base hai — jise hamare Creative Head **Anuj Vishwakarma** ki team lead karti hai:\n• **Photorealistic 3D Renders Pehle:** Production shuru hone se pehle aapko stage, stall, gate ya site branding ka exact 3D design dikhaya jata hai.\n• **Print & Structural Drawings:** Signage, backlit acrylic boards, fascia aur truss layouts exact site measurements par bante hain.\n• **Render vs Actual Guarantee:** Jo 3D render aap approve karte hain, hamari team on-site bilkul wahi final finish deliver karti hai.",
+    link: "work.html"
+  },
+  {
+    id: "qa-pre-real-estate",
+    question: "Do you organize real estate project launches and channel partner meets?",
+    keywords: "real estate, property launch, builder, developer, channel partner, broker meet, bhumi pujan, possession, godrej, emaar, sobha",
+    category: "Real Estate",
+    answerEn: "Yes — Real Estate marketing & turnkey execution is our flagship niche! Having partnered with developers like **Godrej Properties, Emaar, Sobha, DLF** and more, we handle:\n• **Project Launch Galas & Channel Partner Meets** (broker registration, AV reveal moments, experience zones)\n• **Bhumi Pujan, Possession Handovers & Allotment Days**\n• **Experience Centers & Sample Flat Branding** alongside developer roadshows and RWA feeders.",
+    answerHi: "Haan bilkul — Real Estate launches hamari specialty hai! Humne **Godrej Properties, Emaar, Sobha, DLF** jaise top developers ke saath execute kiya hai:\n• **Property Launch Events & Channel Partner Meets**\n• **Bhumi Pujan, Allotment Days & Possession Celebrations**\n• **Sales Gallery / Experience Center Branding** aur society roadshows.",
+    link: "work.html"
+  },
+  {
+    id: "qa-pre-exhibition",
+    question: "Tell me about exhibition stall design and fabrication",
+    keywords: "exhibition, stall, booth, pavilion, expo, fabrication, octanorm, wooden stall, trade show",
+    category: "Exhibition",
+    answerEn: "We design, fabricate, install, and dismantle custom **Exhibition Stalls & Pavilions** across India (Pragati Maidan/Bharat Mandapam, Yashobhoomi, India Expo Mart, Jio World Centre & more):\n• Custom wooden/glass/metallic booths, double-decker structures & modular Octanorm setups.\n• Integrated LED walls, backlit product displays, VIP meeting lounges & storage rooms.\n• End-to-end 3D design + pre-fabrication check + overnight on-site handover.",
+    answerHi: "Hum Bharat Mandapam, Yashobhoomi, India Expo Mart aur pan-India trade shows ke liye **Custom Exhibition Stalls & Pavilions** design aur fabricate karte hain:\n• Wooden, modular, glass aur hybrid custom booths with LED screens & VIP lounges.\n• Pehele 3D stall design approval, phir workshop pre-fabrication aur time par on-site handover.",
+    link: "service.html"
+  },
+  {
+    id: "qa-pre-site-branding",
+    question: "What is included in real estate site branding?",
+    keywords: "site branding, hoarding, gantry, entrance arch, pylon, signage, boundary wall, sample flat branding",
+    category: "Site Branding",
+    answerEn: "Our **Site Branding** turnkey service transforms project boundaries and sales offices into high-impact landmarks:\n• Wind-resistant MS-frame perimeter hoardings & backlit box signage\n• Grand project entrance arches, directional totems, flags & safety signage\n• Experience center / sales gallery interior wall graphics, 3D backlit logos & scale-model plinths.",
+    answerHi: "**Site Branding** mein hum real estate sites aur sales offices ki complete branding karte hain:\n• Heavy-duty MS structure project hoardings & glow-sign boards\n• Entrance arches, directional pylons, flags aur construction safety branding\n• Sales gallery ke andar wall graphics, 3D lit logos aur display branding.",
+    link: "service.html"
+  },
+  {
+    id: "qa-pre-outdoor",
+    question: "Tell me about outdoor branding and OOH advertising",
+    keywords: "outdoor, outdoor branding, ooh, billboard, unipole, pole kiosk, gantry, transit branding",
+    category: "Outdoor Branding",
+    answerEn: "Our **Outdoor / OOH Branding** team plans and executes high-visibility campaigns across Gurugram, Sohna Road, Golf Course Extension Road, NH-48, and Delhi NCR:\n• Highways hoardings, unipoles, overhead gantries & street pole kiosks\n• High-durability star-flex printing, overnight mounting, electrical illumination & maintenance audits.",
+    answerHi: "Humari **Outdoor / OOH Branding** team Sohna Road, Golf Course Extn., NH-48 aur Delhi NCR mein high-visibility media execute karti hai:\n• Hoardings, unipoles, road gantries aur pole kiosks\n• Weather-proof printing, lighting setup aur regular maintenance checks.",
+    link: "service.html"
+  },
+  {
+    id: "qa-pre-rwa",
+    question: "What RWA activities and BTL activations do you organize?",
+    keywords: "rwa, society, residential, carnival, mela, btl, activation, roadshow, mall activation, canopy",
+    category: "RWA Activities",
+    answerEn: "We execute engaging hyper-local **RWA & BTL Activations** inside premium gated societies and malls:\n• Weekend residential carnivals, festive melas (Diwali, Holi, New Year, Republic Day)\n• Branded canopies, product sampling kiosks, kids zones, lucky draws & live lead capture.",
+    answerHi: "Hum premium residential societies aur malls mein **RWA Activities & BTL Campaigns** execute karte hain:\n• Society carnivals, festive melas, wellness mornings aur sports engagements\n• Custom promo stalls, kids fun zones, live host engagement aur verified lead generation.",
+    link: "service.html"
+  },
+  {
+    id: "qa-pre-budget",
+    question: "What is the cost or budget required for an event or stall?",
+    keywords: "cost, price, pricing, budget, quote, quotation, charges, rate, estimate, fee, kharcha, paisa, kitna",
+    category: "Pricing",
+    answerEn: "Since every mandate is custom-engineered, exact pricing depends on **scale, venue/city, 3D fabrication complexity, AV/LED wall size, and print area**:\n• Small BTL / RWA activations or modular stalls require modest budgets, while custom wooden exhibition pavilions, full corporate conferences, or luxury property launches are quoted item-by-item in a transparent BOQ.\n• Share your **service type, approximate size/guest count, and city** right here or call **+91 98715 09943** for a fast itemized estimate!",
+    answerHi: "Har event ya branding project ka budget uske **size, city, 3D fabrication design aur AV/LED setup** par depend karta hai.\n• Hum har client ko transparent, item-wise BOQ quotation dete hain (zero hidden charges).\n• Agar aap apni **requirement, city aur approximate guest count ya stall size** batayein, toh hum jald se jald exact estimate bhej sakte hain!",
+    link: "contact.html"
+  },
+  {
+    id: "qa-pre-timeline",
+    question: "How early should we book and what is the production timeline?",
+    keywords: "timeline, lead time, how many days, advance, urgent, booking, duration, kitne din, kab",
+    category: "Planning",
+    answerEn: "Recommended timelines for seamless quality:\n• **RWA Activations / Site Signage:** 5–10 days\n• **Custom Exhibition Stalls / Mid-size Corporate Events:** 10–21 days\n• **Large Property Launches & Multi-City Conferences:** 3–6 weeks\nNeed an urgent turnaround in Delhi NCR? Our Sector 48 Gurugram studio & production unit also supports fast-track execution — call **+91 98715 09943**.",
+    answerHi: "Behtar finishing aur zero stress execution ke liye recommended lead time:\n• **RWA Activity / Site Signage:** 5–10 din\n• **Custom Exhibition Stall / Corporate Event:** 10–21 din\n• **Bade Property Launch / Multi-City Events:** 3–6 hafte\nAgar aapka requirement urgent hai toh **+91 98715 09943** par call karein — Gurugram mein hamari in-house setup fast turnaround support karti hai.",
+    link: "contact.html"
+  },
+  {
+    id: "qa-pre-av",
+    question: "Do you provide stage, LED walls, sound, and lighting?",
+    keywords: "av, audio visual, led wall, sound, speaker, mic, lighting, truss, stage, fabrication",
+    category: "Production & AV",
+    answerEn: "Yes, we provide complete technical **Stage, AV & Lighting** production:\n• High-refresh **P2.6 / P3.9 indoor & outdoor LED walls**, seamless switchers & backup laptops\n• Concert line-array audio, lapel/handheld mics & stage monitors\n• Box trussing, DMX sharpies, warm washes & stage masking synchronized with live show-calling.",
+    answerHi: "Haan! Hum complete technical **Stage, LED Wall, Sound aur Lighting** setup provide karte hain:\n• P2.6 / P3.9 LED walls, backup switchers aur visual playback\n• Line-array sound, wireless mics aur DJ/sound console\n• Truss rigging, DMX lighting aur full stage fabrication.",
+    link: "service.html"
+  },
+  {
+    id: "qa-pre-vendors",
+    question: "How do you manage vendors and on-site execution?",
+    keywords: "vendor, vendors, management, execution, operations, single window, show caller, manpower",
+    category: "Operations",
+    answerEn: "Under Operation Head **Sanjay Singh** and our Senior Operations Managers, you work with **one single-window agency** instead of 8 different contractors. We lock a technical venue recce, structural safety check, minute-by-minute Run-of-Show (ROS), and dedicated on-site production leads through final dismantle.",
+    answerHi: "Hamare Operation Head **Sanjay Singh** aur Operations team ke under aapko 10 alag vendors se deal nahi karna padta. Hum venue recce, structural safety, Run-of-Show timeline aur on-site show management single-window se handle karte hain.",
+    link: "team.html"
+  }
+];
+
+const M4M_DEFAULT_SUPPORT_MACROS = [
+  { id: "mac-greet", label: "Greeting", text: "Hello! Thanks for connecting with Media 4 Masscomm Pvt. Ltd. How can we assist you with your event or branding requirement today?" },
+  { id: "mac-brief", label: "Ask Date & City", text: "Could you share your expected event date, city/venue, and approximate guest count or stall size so we can prepare a tailored proposal?" },
+  { id: "mac-3d", label: "3D Design Note", text: "We provide detailed 3D visualization renders before production begins so you can preview the exact stage, stall, or branding layout." },
+  { id: "mac-office", label: "Office & Phone", text: "You can also reach our Sector 48 Sohna Road, Gurugram team directly at +91 98715 09943 or media4masscomm2023@gmail.com." },
+  { id: "mac-thanks", label: "Callback Confirmed", text: "Thank you! Your inquiry is logged with our senior production team and we will follow up with an estimate shortly." }
+];
+
+const M4M_DEFAULT_CHATBOT_CONFIG = {
+  botName: "Anuj",
+  botRole: "Event & Branding Specialist",
+  avatarPath: "img/chatbots.webp",
+  welcomeEn: "Hello! Welcome to Media 4 Masscomm Pvt. Ltd. I'm Anuj, your Event & Branding Specialist. Feel free to ask me any question about events, designing, exhibitions, branding, or budgets — or share your full name to start a quick consultation.",
+  welcomeHi: "Namaste! Media 4 Masscomm Pvt. Ltd. mein aapka swagat hai. Main Anuj hoon, aapka Event & Branding Specialist. Aap events, 3D designing, exhibition, branding ya budget se juda koi bhi sawaal poochh sakte hain, ya quick quote ke liye apna poora naam batayein.",
+  readBlogs: true,
+  autoHinglish: true
+};
+
+window.M4MCrmBridge = (() => {
+  const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("m4m_crm_sync") : null;
+
+  function readJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed !== null && parsed !== undefined ? parsed : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function writeJson(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (_) {}
+  }
+
+  function broadcast(type, payload = {}) {
+    if (bc) {
+      try {
+        bc.postMessage({ type, ...payload, ts: Date.now() });
+      } catch (_) {}
+    }
+  }
+
+  function getPublicSupabaseConfig() {
+    if (M4M_CONFIG.supabasePublic && M4M_CONFIG.supabasePublic.url && M4M_CONFIG.supabasePublic.anonKey) {
+      return {
+        url: String(M4M_CONFIG.supabasePublic.url).trim().replace(/\/+$/, ""),
+        anonKey: String(M4M_CONFIG.supabasePublic.anonKey).trim()
+      };
+    }
+    const adminCfg = readJson("m4m_supabase_public_cfg_v1", null);
+    if (adminCfg && adminCfg.url && adminCfg.anonKey) {
+      return {
+        url: String(adminCfg.url).trim().replace(/\/+$/, ""),
+        anonKey: String(adminCfg.anonKey).trim()
+      };
+    }
+    return null;
+  }
+
+  async function sbRest(pathAndQuery, { method = "GET", body = null, sessionToken = "", prefer = "" } = {}) {
+    const cfg = getPublicSupabaseConfig();
+    if (!cfg) return null;
+    const headers = {
+      apikey: cfg.anonKey,
+      Authorization: `Bearer ${cfg.anonKey}`,
+      "Content-Type": "application/json"
+    };
+    if (sessionToken) headers["x-m4m-session"] = sessionToken;
+    if (prefer) headers["Prefer"] = prefer;
+
+    try {
+      const res = await fetch(`${cfg.url}/rest/v1/${pathAndQuery}`, {
+        method,
+        headers,
+        body: body ? JSON.stringify(body) : undefined
+      });
+      if (!res.ok) return null;
+      const text = await res.text();
+      return text ? JSON.parse(text) : true;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function getLeads() {
+    const arr = readJson(M4M_CRM_LEADS_KEY, []);
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function saveLeads(list) {
+    writeJson(M4M_CRM_LEADS_KEY, list || []);
+    broadcast("leads_updated");
+  }
+
+  async function recordLead(leadInput) {
+    const nowIso = new Date().toISOString();
+    const lead = {
+      id: leadInput.id || `lead-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      source: leadInput.source || "ChatBOT",
+      status: leadInput.status || "New",
+      name: String(leadInput.name || "").trim(),
+      phone: String(leadInput.phone || "").trim(),
+      email: String(leadInput.email || "").trim(),
+      company: String(leadInput.company || "").trim(),
+      service: String(leadInput.service || "").trim(),
+      city: String(leadInput.city || "").trim(),
+      details: String(leadInput.details || "").trim(),
+      notes: String(leadInput.notes || "").trim(),
+      chatSessionId: String(leadInput.chatSessionId || "").trim(),
+      createdAt: leadInput.createdAt || nowIso,
+      updatedAt: nowIso
+    };
+    const existing = getLeads().filter(l => l.id !== lead.id);
+    saveLeads([lead, ...existing]);
+
+    await sbRest("crm_leads", {
+      method: "POST",
+      prefer: "return=minimal",
+      body: {
+        id: lead.id,
+        source: lead.source,
+        status: lead.status,
+        name: lead.name,
+        phone: lead.phone,
+        email: lead.email,
+        company: lead.company,
+        service: lead.service,
+        city: lead.city,
+        details: lead.details,
+        notes: lead.notes,
+        chat_session_id: lead.chatSessionId
+      }
+    });
+    return lead;
+  }
+
+  function getChatSessions() {
+    const arr = readJson(M4M_CHAT_SESSIONS_KEY, []);
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function saveChatSessions(list) {
+    writeJson(M4M_CHAT_SESSIONS_KEY, list || []);
+    broadcast("chat_updated");
+  }
+
+  function getAllMessagesMap() {
+    const obj = readJson(M4M_CHAT_MESSAGES_KEY, {});
+    return obj && typeof obj === "object" ? obj : {};
+  }
+
+  function getChatMessages(sessionId) {
+    const map = getAllMessagesMap();
+    return Array.isArray(map[sessionId]) ? map[sessionId] : [];
+  }
+
+  function saveChatMessages(sessionId, msgs) {
+    const map = getAllMessagesMap();
+    map[sessionId] = msgs || [];
+    writeJson(M4M_CHAT_MESSAGES_KEY, map);
+    broadcast("chat_updated", { sessionId });
+  }
+
+  function getSupportStatusLocal() {
+    return readJson(M4M_SUPPORT_STATUS_KEY, { is_online: false, agent_name: "M4M Support Team" });
+  }
+
+  function setSupportStatusLocal(status) {
+    writeJson(M4M_SUPPORT_STATUS_KEY, {
+      is_online: Boolean(status.is_online),
+      agent_name: status.agent_name || "M4M Support Team",
+      updated_at: new Date().toISOString()
+    });
+    broadcast("support_status");
+  }
+
+  async function fetchSupportStatusLive() {
+    const remote = await sbRest("support_status?id=eq.global&select=*");
+    if (Array.isArray(remote) && remote[0]) {
+      setSupportStatusLocal(remote[0]);
+      return remote[0];
+    }
+    return getSupportStatusLocal();
+  }
+
+  function getChatbotConfig() {
+    const saved = readJson(M4M_CHATBOT_CONFIG_KEY, {});
+    return { ...M4M_DEFAULT_CHATBOT_CONFIG, ...(saved && typeof saved === "object" ? saved : {}) };
+  }
+
+  function saveChatbotConfig(cfg) {
+    const next = { ...M4M_DEFAULT_CHATBOT_CONFIG, ...(cfg || {}) };
+    writeJson(M4M_CHATBOT_CONFIG_KEY, next);
+    broadcast("chatbot_knowledge");
+    return next;
+  }
+
+  function getChatbotQa() {
+    try {
+      const initialized = localStorage.getItem(M4M_CHATBOT_QA_INIT_KEY);
+      const schemaVer = localStorage.getItem(M4M_CHATBOT_QA_SCHEMA_VER_KEY);
+      const saved = readJson(M4M_CHATBOT_QA_KEY, null);
+      if (Array.isArray(saved) && (saved.length > 0 || initialized === "1")) {
+        if (schemaVer !== M4M_CHATBOT_QA_SCHEMA_VER) {
+          // Refresh built-in qa-pre-* presets while preserving any admin-added custom Q&As
+          const customOnly = saved.filter(q => q && !String(q.id || "").startsWith("qa-pre-"));
+          const merged = [...customOnly, ...M4M_DEFAULT_PREBUILT_QA];
+          writeJson(M4M_CHATBOT_QA_KEY, merged);
+          localStorage.setItem(M4M_CHATBOT_QA_SCHEMA_VER_KEY, M4M_CHATBOT_QA_SCHEMA_VER);
+          return merged;
+        }
+        return saved;
+      }
+      // First-time seed with pre-built Q&A replies so CRM & Anuj work out-of-the-box
+      writeJson(M4M_CHATBOT_QA_KEY, M4M_DEFAULT_PREBUILT_QA);
+      localStorage.setItem(M4M_CHATBOT_QA_INIT_KEY, "1");
+      localStorage.setItem(M4M_CHATBOT_QA_SCHEMA_VER_KEY, M4M_CHATBOT_QA_SCHEMA_VER);
+      return [...M4M_DEFAULT_PREBUILT_QA];
+    } catch (_) {
+      return [...M4M_DEFAULT_PREBUILT_QA];
+    }
+  }
+
+  function saveChatbotQa(list) {
+    const clean = Array.isArray(list) ? list : [];
+    writeJson(M4M_CHATBOT_QA_KEY, clean);
+    try { localStorage.setItem(M4M_CHATBOT_QA_INIT_KEY, "1"); } catch (_) {}
+    broadcast("chatbot_knowledge");
+    return clean;
+  }
+
+  function resetChatbotQaDefaults() {
+    writeJson(M4M_CHATBOT_QA_KEY, M4M_DEFAULT_PREBUILT_QA);
+    try { localStorage.setItem(M4M_CHATBOT_QA_INIT_KEY, "1"); } catch (_) {}
+    broadcast("chatbot_knowledge");
+    return [...M4M_DEFAULT_PREBUILT_QA];
+  }
+
+  function getSupportMacros() {
+    const saved = readJson(M4M_SUPPORT_MACROS_KEY, null);
+    if (Array.isArray(saved) && saved.length) return saved;
+    writeJson(M4M_SUPPORT_MACROS_KEY, M4M_DEFAULT_SUPPORT_MACROS);
+    return [...M4M_DEFAULT_SUPPORT_MACROS];
+  }
+
+  function saveSupportMacros(list) {
+    const clean = Array.isArray(list) ? list : [];
+    writeJson(M4M_SUPPORT_MACROS_KEY, clean);
+    broadcast("chatbot_knowledge");
+    return clean;
+  }
+
+  function getChatbotArticles() {
+    const arr = readJson(M4M_CHATBOT_ARTICLES_KEY, []);
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function saveChatbotArticles(list) {
+    const clean = Array.isArray(list) ? list : [];
+    writeJson(M4M_CHATBOT_ARTICLES_KEY, clean);
+    broadcast("chatbot_knowledge");
+    return clean;
+  }
+
+  async function fetchChatbotKnowledgeLive() {
+    const rows = await sbRest("chatbot_knowledge?select=key,payload");
+    if (!Array.isArray(rows) || !rows.length) return null;
+    rows.forEach(r => {
+      if (r.key === "config" && r.payload && typeof r.payload === "object") {
+        writeJson(M4M_CHATBOT_CONFIG_KEY, { ...M4M_DEFAULT_CHATBOT_CONFIG, ...r.payload });
+      } else if (r.key === "qa" && Array.isArray(r.payload)) {
+        writeJson(M4M_CHATBOT_QA_KEY, r.payload);
+        try { localStorage.setItem(M4M_CHATBOT_QA_INIT_KEY, "1"); } catch (_) {}
+      } else if (r.key === "articles" && Array.isArray(r.payload)) {
+        writeJson(M4M_CHATBOT_ARTICLES_KEY, r.payload);
+      } else if (r.key === "macros" && Array.isArray(r.payload)) {
+        writeJson(M4M_SUPPORT_MACROS_KEY, r.payload);
+      }
+    });
+    return {
+      config: getChatbotConfig(),
+      qa: getChatbotQa(),
+      articles: getChatbotArticles(),
+      macros: getSupportMacros()
+    };
+  }
+
+  function subscribe(handler) {
+    if (bc) {
+      bc.addEventListener("message", (e) => handler(e.data || {}));
+    }
+    window.addEventListener("storage", (e) => {
+      if ([
+        M4M_CRM_LEADS_KEY,
+        M4M_CHAT_SESSIONS_KEY,
+        M4M_CHAT_MESSAGES_KEY,
+        M4M_SUPPORT_STATUS_KEY,
+        M4M_CHATBOT_CONFIG_KEY,
+        M4M_CHATBOT_QA_KEY,
+        M4M_CHATBOT_ARTICLES_KEY,
+        M4M_SUPPORT_MACROS_KEY
+      ].includes(e.key)) {
+        handler({ type: "storage", key: e.key });
+      }
+    });
+  }
+
+  return {
+    getPublicSupabaseConfig,
+    sbRest,
+    getLeads,
+    saveLeads,
+    recordLead,
+    getChatSessions,
+    saveChatSessions,
+    getChatMessages,
+    saveChatMessages,
+    getSupportStatusLocal,
+    setSupportStatusLocal,
+    fetchSupportStatusLive,
+    getChatbotConfig,
+    saveChatbotConfig,
+    getChatbotQa,
+    saveChatbotQa,
+    resetChatbotQaDefaults,
+    getSupportMacros,
+    saveSupportMacros,
+    getChatbotArticles,
+    saveChatbotArticles,
+    fetchChatbotKnowledgeLive,
+    subscribe
+  };
+})();
+
+/* ==================== ANUJ AI KNOWLEDGE & BLOG-READING ENGINE ==================== */
+window.M4MChatbotEngine = (() => {
+  let blogLoadPromise = null;
+  let kbLoadPromise = null;
+  let cachedBotKnowledge = null;
+
+  const STOPWORDS = new Set([
+    "a", "about", "an", "and", "are", "as", "at", "be", "by", "can", "could", "did", "do", "does",
+    "for", "from", "give", "have", "he", "help", "her", "his", "how", "i", "in", "is", "it",
+    "know", "me", "more", "my", "need", "of", "on", "or", "our", "please", "she", "tell", "that",
+    "the", "their", "this", "to", "us", "want", "we", "what", "when", "where", "which", "who",
+    "why", "will", "with", "would", "you", "your",
+    "aur", "batao", "bataye", "bataiye", "bare", "baare", "bhai", "chahiye", "hai", "hain", "ho",
+    "hum", "hume", "iske", "ka", "kaise", "kar", "kare", "karein", "karna", "karo", "ke", "ki",
+    "ko", "kuch", "kya", "mein", "mai", "mujhe", "mjhe", "nahi", "par", "pe", "se", "sir", "toh",
+    "uska", "uske", "unka", "unke", "ya", "yahan", "janna", "jaanna", "jaankari", "jankari"
+  ]);
+
+  const HINGLISH_MARKERS = /\b(namaste|namaskar|kaise|kaisa|kaisi|haal|kya|kyu|kyon|kyunki|kaun|kon|kab|kahan|kaha|kitna|kitne|kitni|krna|karna|karein|karo|karu|karun|kisse|kis|karwaye|karwana|karwa|karne|chahiye|chahie|batao|bataye|bataiye|btaye|btaiye|samjhao|samjha|janna|jaanna|jaankari|jankari|samajh|mujhe|mjhe|mera|meri|mere|hamara|hamari|aap|aapka|aapki|tum|tu|hum|bhai|yaar|haan|han|nahi|nhi|hoga|hogi|honge|mein|mai|bare|baare|wala|wali|wale|kharcha|lagta|lagti|lagte|paisa|paise|rupay|kaam|shukriya|dhanyavaad|accha|achha|theek|thik|sab|koi|kuch|yahan|wahan|idhar|udhar|sirf|jaldi|zaroor|madad|puchna|poochhna|milega|milta|chalte|chahte|dikhao|bhejo|bhej|badhiya|unke|unka|uska|uske|baat)\b/i;
+  const HINGLISH_PHRASES = /\b(ke\s+bare\s+me|kya\s+hai|kitna\s+kharcha|kaise\s+kare|bata\s+do|bata\s+dijiye|karna\s+hai|chahiye\s+tha|se\s+baat|ke\s+liye|kya\s+haal|kaise\s+ho|kaun\s+hai|kon\s+hai|kya\s+karte)\b/i;
+  const DEVANAGARI_RE = /[\u0900-\u097F]/;
+  const OFF_TOPIC_RE = /\b(weather|forecast|temperature|cricket|ipl|football|movie|film|song|recipe|cook|biryani|python|javascript|java|c\+\+|html|css|sql|bitcoin|crypto|stock\s*market|politics|election|horoscope|astrology|homework|algebra|calculus|joke|shayari|poem)\b/i;
+
+  const SYNONYMS = [
+    [["kharcha", "paisa", "paise", "rate", "charges", "rupay", "kitna", "budget", "pricing", "cost", "fee", "quote", "quotation"], ["cost", "budget", "pricing", "quote", "estimate"]],
+    [["kaise", "tarika", "steps", "checklist", "process", "plan", "planning", "guide"], ["plan", "steps", "guide", "checklist", "process"]],
+    [["event", "events", "function"], ["event", "events"]],
+    [["corporate", "conference", "seminar", "summit", "gala", "annual", "dealer", "channel"], ["corporate", "conference", "planning"]],
+    [["exhibition", "stall", "booth", "expo", "pavilion", "fabrication", "truss", "stand"], ["exhibition", "stall", "booth", "fabrication"]],
+    [["site", "branding", "hoarding", "signage", "board", "gantry", "arch", "acrylic", "facade", "totem", "totems"], ["site", "branding", "hoarding", "signage", "totems"]],
+    [["outdoor", "ooh", "unipole", "billboard", "kiosk", "banner", "pole", "transit"], ["outdoor", "hoarding", "signage", "ooh"]],
+    [["rwa", "society", "apartment", "flat", "carnival", "mela", "btl", "mall", "roadshow", "activation"], ["rwa", "activation", "btl", "society", "roadshow"]],
+    [["real", "estate", "property", "builder", "developer", "project", "rera", "tower", "possession", "godrej", "emaar", "sobha", "dlf"], ["real", "estate", "property", "launch", "developer"]],
+    [["gurugram", "gurgaon", "ncr", "delhi", "noida", "faridabad", "sohna", "vipul"], ["gurugram", "gurgaon", "ncr", "sohna"]],
+    [["address", "location", "office", "where", "kahan", "kaha", "map", "sector"], ["office", "address", "location", "gurugram", "sector"]],
+    [["contact", "phone", "call", "number", "whatsapp", "email", "mail"], ["contact", "phone", "email", "call"]],
+    [["team", "founder", "ceo", "director", "sunil", "shubham", "archana", "anuj", "sachin", "sanjay", "abhishek", "shikha", "harsh", "manager", "head"], ["team", "director", "manager", "operations"]],
+    [["designing", "design", "3d", "render", "creative", "concept", "graphics", "mockup"], ["design", "3d", "render", "creative"]],
+    [["tool", "tools", "ai", "software", "vendor", "vendors", "av", "led", "sound", "light"], ["tools", "vendor", "av", "led"]]
+  ];
+
+  function buildFallbackKnowledgeFromConfig() {
+    const td = (typeof M4M_CONFIG !== "undefined" && M4M_CONFIG.teamData) ? M4M_CONFIG.teamData : {};
+    const flatten = [];
+    (td.directors || []).forEach(m => flatten.push({
+      name: m.name, tier: "Directors", role: m.roleDefault, department: m.expDefault, bio: m.bioDefault
+    }));
+    (td.heads || []).forEach(m => flatten.push({
+      name: m.name, tier: "Department Heads", role: m.roleDefault, department: m.deptDefault, bio: m.bioDefault
+    }));
+    (td.operations || []).forEach(m => flatten.push({
+      name: m.name, tier: "Operations Management Team", role: m.roleDefault, department: m.deptDefault, bio: m.bioDefault
+    }));
+    return {
+      company: {
+        name: "Media 4 Masscomm Pvt. Ltd.",
+        legalName: "Media 4 Masscomm Private Limited",
+        shortName: "M4M",
+        website: "https://mrbanarasi.github.io/Media4Masscomm/",
+        headquarters: "Vipul Business Park, Unit 101 & 1103, Sohna - Gurgaon Rd, opposite Raheja Mall, Central Park II, Sector 48, Gurugram, Haryana 122018",
+        phone: "+91 98715 09943",
+        email: "media4masscomm2023@gmail.com",
+        scale: "400+ events executed across 15+ cities"
+      },
+      team: flatten,
+      blogIndex: []
+    };
+  }
+
+  function ensureBotKnowledgeLoaded() {
+    if (cachedBotKnowledge) return Promise.resolve(cachedBotKnowledge);
+    if (kbLoadPromise) return kbLoadPromise;
+    kbLoadPromise = (async () => {
+      const fallback = buildFallbackKnowledgeFromConfig();
+      if (typeof fetch === "function") {
+        try {
+          const prefix = typeof getAssetPrefix === "function" ? getAssetPrefix() : "asset/";
+          const res = await fetch(`${prefix}js/bot-knowledge.json`, { cache: "no-cache" });
+          if (res && res.ok) {
+            const json = await res.json();
+            if (json && typeof json === "object") {
+              cachedBotKnowledge = {
+                ...fallback,
+                ...json,
+                team: Array.isArray(json.team) && json.team.length ? json.team : fallback.team,
+                blogIndex: Array.isArray(json.blogIndex) ? json.blogIndex : []
+              };
+              return cachedBotKnowledge;
+            }
+          }
+        } catch (_) {}
+      }
+      cachedBotKnowledge = fallback;
+      return cachedBotKnowledge;
+    })();
+    return kbLoadPromise;
+  }
+
+  function normalizeUserQuery(text) {
+    return String(text || "")
+      .trim()
+      .replace(/\btell\s+be\b/gi, "tell me")
+      .replace(/\byou\s+geuse\b/gi, "you guys")
+      .replace(/\bartical(s)?\b/gi, "article$1")
+      .replace(/\bexibition(s)?\b/gi, "exhibition$1")
+      .replace(/\bdesgin(ing)?\b/gi, "design$1")
+      .replace(/\bdesiging\b/gi, "designing")
+      .replace(/\bbuget\b/gi, "budget")
+      .replace(/\bcorporte\b/gi, "corporate")
+      .replace(/\bevnt(s)?\b/gi, "event$1");
+  }
+
+  function detectLanguage(text, prevLang = "en", autoHinglish = true) {
+    if (!autoHinglish) return "en";
+    const raw = String(text || "").trim();
+    if (!raw) return prevLang || "en";
+    if (DEVANAGARI_RE.test(raw) || HINGLISH_MARKERS.test(raw) || HINGLISH_PHRASES.test(raw)) {
+      return "hi";
+    }
+    const words = raw.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
+    if (words.length <= 2 && /^(hi|hy|hlo|hey|ok|okay|yes|no|more|next|thanks|tnx|hello|ji|hn|hmm)$/i.test(words[0] || "")) {
+      return prevLang || "en";
+    }
+    return "en";
+  }
+
+  function tokenize(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9\u0900-\u097F\s]/g, " ")
+      .split(/\s+/)
+      .filter(w => w.length > 1 && !STOPWORDS.has(w));
+  }
+
+  function expandTokens(text) {
+    const base = tokenize(text);
+    const expanded = new Set(base);
+    base.forEach(tok => {
+      SYNONYMS.forEach(([triggers, adds]) => {
+        if (triggers.includes(tok)) adds.forEach(a => expanded.add(a));
+      });
+    });
+    return [...expanded];
+  }
+
+  function ensureBlogsLoaded() {
+    if (Array.isArray(window.M4M_DEFAULT_BLOGS) && window.M4M_DEFAULT_BLOGS.length) {
+      return Promise.resolve(window.M4M_DEFAULT_BLOGS);
+    }
+    if (blogLoadPromise) return blogLoadPromise;
+    blogLoadPromise = new Promise((resolve) => {
+      const prefix = typeof getAssetPrefix === "function" ? getAssetPrefix() : "asset/";
+      const script = document.createElement("script");
+      script.src = `${prefix}js/blog-data.js`;
+      script.async = true;
+      script.onload = () => resolve(Array.isArray(window.M4M_DEFAULT_BLOGS) ? window.M4M_DEFAULT_BLOGS : []);
+      script.onerror = () => resolve([]);
+      document.head.appendChild(script);
+    });
+    return blogLoadPromise;
+  }
+
+  function resolveHref(relFromAssetRoot) {
+    const clean = String(relFromAssetRoot || "").trim();
+    if (!clean) return "#";
+    if (/^https?:\/\//i.test(clean)) return clean;
+    const prefix = typeof getAssetPrefix === "function" ? getAssetPrefix() : "asset/";
+    if (clean === "index.html" || clean === "../index.html") {
+      if (prefix === "") return "../index.html";
+      if (prefix === "../../") return "../../../index.html";
+      return "index.html";
+    }
+    const stripped = clean.replace(/^(\.\.\/)+/, "").replace(/^asset\//, "");
+    return `${prefix}${stripped}`;
+  }
+
+  function cleanMarkdownText(md) {
+    return String(md || "")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/^[#>]+\s*/gm, "")
+      .replace(/[*_`]/g, "")
+      .replace(/\s+\n/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  }
+
+  function isBoilerplateLine(text) {
+    return /Strong outcomes rarely happen by accident|Across 650\+ enterprise deliverables delivered|Connecting Strategy to Turnkey Delivery|eliminates coordination friction|Browse more guides inside our Event|Related Reading from Team M4M|A 30-minute physical recce saves 10 hours/i.test(text);
+  }
+
+  function stripSectionHeadingPrefix(block) {
+    const lines = String(block || "").split("\n").map(l => l.trim()).filter(Boolean);
+    if (lines.length > 1 && (/^(?:#{1,4}\s*|\d+\.\s+)/.test(lines[0]) || (lines[0].length < 70 && !/[.!?]$/.test(lines[0])))) {
+      return lines.slice(1).join(" ");
+    }
+    return lines.join(" ").replace(/^\s*\d+\.\s+[^.:]+[.:]?\s+/, "");
+  }
+
+  function extractDirectAnswerFromContent(content, queryTokens, maxChars = 270) {
+    const raw = String(content || "").trim();
+    if (!raw) return "";
+
+    // 1. Check FAQ pairs inside article first (most direct question-answer structure!)
+    const faqSectionMatch = raw.match(/##\s+FAQ[\s\S]*$/i);
+    if (faqSectionMatch) {
+      const faqPairs = faqSectionMatch[0].split(/###\s+/).slice(1);
+      let bestFaq = null;
+      let bestFaqScore = 0;
+      faqPairs.forEach(pair => {
+        const low = pair.toLowerCase();
+        let sc = 0;
+        queryTokens.forEach(t => { if (low.includes(t)) sc += 4; });
+        if (sc > bestFaqScore) {
+          bestFaqScore = sc;
+          bestFaq = pair;
+        }
+      });
+      if (bestFaq && bestFaqScore >= 8) {
+        const lines = bestFaq.split("\n").map(l => l.trim()).filter(Boolean);
+        const answerBody = cleanMarkdownText(lines.slice(1).join(" "));
+        if (answerBody.length > 30) {
+          if (answerBody.length <= maxChars) return answerBody;
+          const sliced = answerBody.slice(0, maxChars);
+          const lastDot = sliced.lastIndexOf(". ");
+          return lastDot > 90 ? sliced.slice(0, lastDot + 1) : sliced.replace(/\s+\S*$/, "") + "...";
+        }
+      }
+    }
+
+    // 2. Score practical blocks (strip raw numbered headings so we never dump "3. Experience Center...")
+    const blocks = raw
+      .split(/\n{2,}/)
+      .map(b => b.trim())
+      .filter(b => b && !b.startsWith("| ---") && !isBoilerplateLine(b));
+
+    let bestBlock = "";
+    let bestScore = -1;
+    blocks.forEach(b => {
+      if (/^#{1,3}\s+(Related Reading|4\.\s+Connecting Strategy|FAQ)/i.test(b)) return;
+      const bodyOnly = stripSectionHeadingPrefix(b);
+      if (bodyOnly.length < 45) return;
+      const lower = bodyOnly.toLowerCase();
+      let score = 0;
+      queryTokens.forEach(t => { if (lower.includes(t)) score += 3.5; });
+      if (/^- |\*\*/m.test(b)) score += 1.5;
+      if (score > bestScore) {
+        bestScore = score;
+        bestBlock = bodyOnly;
+      }
+    });
+
+    const chosen = cleanMarkdownText(bestBlock || stripSectionHeadingPrefix(blocks[0] || ""));
+    if (chosen.length <= maxChars) return chosen;
+    const sliced = chosen.slice(0, maxChars);
+    const lastDot = sliced.lastIndexOf(". ");
+    return lastDot > 90 ? sliced.slice(0, lastDot + 1) : sliced.replace(/\s+\S*$/, "") + "...";
+  }
+
+  function collectPreviousTopicTokens(previousMessages, visitorProfile) {
+    const tokens = [];
+    const recent = (Array.isArray(previousMessages) ? previousMessages : []).slice(-8);
+    recent.forEach(m => {
+      if (m && m.sender === "visitor" && m.message) {
+        tokenize(normalizeUserQuery(m.message)).forEach(t => tokens.push(t));
+      }
+    });
+    if (visitorProfile && visitorProfile.Service) {
+      tokenize(visitorProfile.Service).forEach(t => tokens.push(t));
+    }
+    return [...new Set(tokens)];
+  }
+
+  function findTeamMemberReply(lowerText, kb, previousMessages, lang) {
+    const members = Array.isArray(kb && kb.team) ? kb.team : [];
+    if (!members.length) return null;
+
+    const scoreMember = (m, queryStr) => {
+      const cleanName = m.name.toLowerCase().replace(/^mr\.\s+/i, "").trim();
+      const parts = cleanName.split(/\s+/).filter(p => p.length > 2);
+      const roleLow = `${m.role || ""} ${m.department || ""} ${m.bio || ""}`.toLowerCase();
+      let sc = 0;
+      if (queryStr.includes(cleanName)) sc += 30;
+      parts.forEach(part => {
+        if (part === "singh") return; // Shared surname alone shouldn't disambiguate
+        if (new RegExp(`\\b${part}\\b`, "i").test(queryStr)) {
+          // Guard against "anuj" greeting/bot-name collisions unless Anuj Vishwakarma / Creative Head is meant
+          if (part === "anuj" && !/\b(vishwakarma|creative\s*head|head|designer|studio|anuj\s+sir)\b/i.test(queryStr)) {
+            return;
+          }
+          sc += 18;
+        }
+      });
+      // Match specific role / domain responsibilities grounded in bot-knowledge.json
+      const roleTriggers = [
+        [/\b(rwa\s+activation\s+schedules?|live\s+show\s+logistics|hospitality\s+execution|events?\s*&?\s*client\s+coordination)\b/i, "Shikha Sharma"],
+        [/\b(grand\s+allotment|multi-vendor\s+exhibition|senior\s+operations?\s+lead|sr\.?\s*operation\s*manager)\b/i, "Abhishek Singh Rawat"],
+        [/\b(architectural\s+led\s+signage|outdoor\s+totems|site\s+branding\s*&?\s*fabrication|production\s+quality\s+checks)\b/i, "Harsh Singh"]
+      ];
+      roleTriggers.forEach(([re, targetName]) => {
+        if (re.test(queryStr) && m.name === targetName) sc += 20;
+      });
+      return sc;
+    };
+
+    let bestMember = null;
+    let bestScore = 0;
+    members.forEach(m => {
+      const sc = scoreMember(m, lowerText);
+      if (sc > bestScore) {
+        bestScore = sc;
+        bestMember = m;
+      }
+    });
+
+    // Follow-up pronoun continuity across last 6-8 messages (e.g. "what does she handle?" after Shikha)
+    if (!bestMember && /\b(she|he|her|his|their|unka|unke|uska|uske|role|department|handle|manage|kya\s+karte)\b/i.test(lowerText)) {
+      const recent = (Array.isArray(previousMessages) ? previousMessages : []).slice(-8).reverse();
+      for (const msg of recent) {
+        const txt = String((msg && msg.message) || "").toLowerCase();
+        for (const m of members) {
+          if (scoreMember(m, txt) >= 15) {
+            bestMember = m;
+            bestScore = 16;
+            break;
+          }
+        }
+        if (bestMember) break;
+      }
+    }
+
+    if (bestMember && bestScore >= 15) {
+      const teamLink = resolveHref("team.html");
+      const reply = lang === "hi"
+        ? `**${bestMember.name}** Media 4 Masscomm Pvt. Ltd. mein **${bestMember.role}** (${bestMember.department}) hain.\n\n• **Responsibilities:** ${bestMember.bio}\n\n👥 [Poori Leadership & Operations Team Dekhein](${teamLink})`
+        : `**${bestMember.name}** serves as **${bestMember.role}** (${bestMember.department}) at Media 4 Masscomm Pvt. Ltd.\n\n• **Focus & Responsibilities:** ${bestMember.bio}\n\n👥 [Meet Our Full Team](${teamLink})`;
+      return { reply, lang, sourceType: "team_grounding", sourceTitle: bestMember.name };
+    }
+
+    // Follow-up Team Routing based on last 2-4 conversation turns ("which person", "who should I contact", "kisse baat karun")
+    if (/\b(which\s+person|who\s+should\s+i\s+(contact|talk|speak|reach|connect|ask)|whom\s+(should|to)\s+(contact|talk)|who\s+(handles?|manages?|is\s+the\s+contact|looks\s+after)|contact\s+person|kis\s*se\s*(baat|contact|poochh)|kisse\s*(baat|contact|poochh)|kis\s*ko\s*(contact|call)|kaun\s*(handle|dekhta|dekhega|manage))\b/i.test(lowerText)) {
+      const recentTurns = (Array.isArray(previousMessages) ? previousMessages : []).slice(-4).map(m => ((m && m.message) || "").toLowerCase()).reverse();
+      const orderedTurns = [lowerText, ...recentTurns];
+      const byName = (fullName) => members.find(m => m.name === fullName);
+      const shikha = byName("Shikha Sharma");
+      const abhishek = byName("Abhishek Singh Rawat");
+      const harsh = byName("Harsh Singh");
+
+      const siteRe = /\b(flex|vinyl|sunboard|site\s*branding|fabrication|led\s*signage|signage|hoarding|hoardings|outdoor|unipole|totem|totems|gantry|arch|branding)\b/i;
+      const flagshipRe = /\b(flagship|grand\s+allotment|multi-vendor|exhibition|stall|booth|pavilion|corporate\s+event|conference|summit)\b/i;
+      const eventRwaRe = /\b(event|events|logistics|rwa|activation|carnival|mela|client\s+coordination|hospitality)\b/i;
+
+      let matchedDomain = "";
+      let matchedTurnText = "";
+      for (const turnTxt of orderedTurns) {
+        if (siteRe.test(turnTxt)) { matchedDomain = "site"; matchedTurnText = turnTxt; break; }
+        if (flagshipRe.test(turnTxt)) { matchedDomain = "flagship"; matchedTurnText = turnTxt; break; }
+        if (eventRwaRe.test(turnTxt)) { matchedDomain = "event"; matchedTurnText = turnTxt; break; }
+      }
+
+      if (matchedDomain === "site" && harsh) {
+        const reply = lang === "hi"
+          ? `Site branding, fabrication, LED signage ya outdoor hoardings ke liye aap **${harsh.name}** (*${harsh.role} — ${harsh.department}*) se connect karein: ${harsh.bio}\n\nSeedhe connect karne ke liye neeche **Talk to Live Support** par click karein.`
+          : `For site branding, fabrication, LED signage, or outdoor hoardings, contact **${harsh.name}** (*${harsh.role} — ${harsh.department}*): ${harsh.bio}\n\nClick **Talk to Live Support** below to connect directly with our team.`;
+        return { reply, lang, sourceType: "team_routing", sourceTitle: harsh.name };
+      }
+
+      if ((matchedDomain === "event" || matchedDomain === "flagship") && (shikha || abhishek)) {
+        const primary = matchedDomain === "flagship" && !/\b(rwa|logistics|hospitality|coordination)\b/i.test(matchedTurnText) ? abhishek : shikha;
+        const secondary = primary === shikha ? abhishek : shikha;
+        const reply = lang === "hi"
+          ? `Events, logistics, RWA activations ya client coordination ke liye **${primary.name}** (*${primary.role} — ${primary.department}*) ya **${secondary.name}** (*${secondary.role} — ${secondary.department}*) best point of contact hain.\n\nAbhi connect karne ke liye **Talk to Live Support** par click karein.`
+          : `For events, logistics, RWA activations, or client coordination, you should reach out to **${primary.name}** (*${primary.role} — ${primary.department}*) or **${secondary.name}** (*${secondary.role} — ${secondary.department}*).\n\nClick **Talk to Live Support** below to connect right away.`;
+        return { reply, lang, sourceType: "team_routing", sourceTitle: `${primary.name} / ${secondary.name}` };
+      }
+
+      if (shikha && abhishek && harsh) {
+        const reply = lang === "hi"
+          ? `Events & RWA coordination ke liye **${shikha.name}** ya **${abhishek.name}** (*Senior Operations*), aur site branding/hoardings/LED fabrication ke liye **${harsh.name}** ko contact karein.\n\nTurant madad ke liye **Talk to Live Support** par click karein.`
+          : `Reach **${shikha.name}** or **${abhishek.name}** for events, RWA activations & coordination, or **${harsh.name}** for site branding, fabrication, LED signage & hoardings.\n\nClick **Talk to Live Support** below to get connected.`;
+        return { reply, lang, sourceType: "team_routing", sourceTitle: "Operations Managers Routing" };
+      }
+    }
+
+    // Whole team / Operations Managers overview query
+    if (/\b(operations?\s+management|operation\s+managers?|operations?\s+team|team\s+members|leadership\s+team|our\s+team|team\s+list)\b/i.test(lowerText)) {
+      const opsList = members
+        .filter(m => /operation/i.test(`${m.tier} ${m.role}`))
+        .map(m => `• **${m.name}** — *${m.role}* (${m.department}): ${m.bio}`)
+        .join("\n");
+      const headsList = members
+        .filter(m => m.tier === "Directors" || m.tier === "Department Heads")
+        .map(m => `• **${m.name}** — *${m.role}*`)
+        .join("\n");
+      const teamLink = resolveHref("team.html");
+      const reply = lang === "hi"
+        ? `**Media 4 Masscomm Pvt. Ltd. Leadership & Operations Team:**\n${headsList}\n\n**Operations Management Team:**\n${opsList}\n\n👥 [Full Team Profile Dekhein](${teamLink})`
+        : `Here is our grounded **Leadership & Operations Management Team** at Media 4 Masscomm Pvt. Ltd.:\n${headsList}\n\n**Operations Management Team:**\n${opsList}\n\n👥 [View Full Team Directory](${teamLink})`;
+      return { reply, lang, sourceType: "team_grounding", sourceTitle: "Operations & Leadership Team" };
+    }
+
+    // Unlisted person check: Never invent names or roles!
+    const personMatch = lowerText.match(/(?:who\s+is|do\s+you\s+know(?:\s+about)?|about|know)\s+([a-z]{3,}(?:\s+[a-z]{2,})?)|^([a-z]{3,}(?:\s+[a-z]{2,})?)\s+(?:kaun|kon)\s+(?:hai|hain)/i);
+    const queriedSubject = ((personMatch && (personMatch[1] || personMatch[2])) || "").trim();
+    const nonPersonWords = /\b(event|events|corporate|exhibition|stall|design|designing|site|branding|outdoor|rwa|company|media|masscomm|m4m|gurugram|gurgaon|office|team|price|cost|blog|article|services?|vendor|allotment|grand)\b/i;
+    if (queriedSubject && !nonPersonWords.test(queriedSubject) && !/anuj/i.test(queriedSubject)) {
+      const contactLink = resolveHref("contact.html");
+      const reply = lang === "hi"
+        ? `Mere paas maujooda Media 4 Masscomm Pvt. Ltd. team directory mein **${queriedSubject}** ke baare mein koi record available nahi hai. Main galat jaankari guess nahi karunga — aap **Talk to Live Support** par click karein ya **+91 98715 09943** par call karke team se confirm kar sakte hain.\n\n👥 [Official Team Directory](${resolveHref("team.html")}) • 📞 [Contact Us](${contactLink})`
+        : `I don't have any record for **${queriedSubject}** in Media 4 Masscomm Pvt. Ltd.'s available team directory, and I don't want to guess or invent details. Please click **Talk to Live Support** or reach our Gurugram desk at **+91 98715 09943** for confirmation.\n\n👥 [Official Team Directory](${resolveHref("team.html")}) • 📞 [Contact Us](${contactLink})`;
+      return { reply, lang, sourceType: "missing_fact_guard", sourceTitle: "Unlisted Person Guard" };
+    }
+
+    return null;
+  }
+
+  function collectPreviouslySuggestedSlugs(previousMessages) {
+    const slugs = new Set();
+    (Array.isArray(previousMessages) ? previousMessages : []).forEach(m => {
+      if (m && m.sender === "bot" && m.message) {
+        const matches = m.message.match(/blog\/([a-z0-9-]+)\//gi) || [];
+        matches.forEach(x => slugs.add(x.replace(/^blog\/|\/$/gi, "")));
+      }
+    });
+    return slugs;
+  }
+
+  function scoreRecord(tokens, titleText, metaText, bodyText) {
+    if (!tokens.length) return 0;
+    const tLow = String(titleText || "").toLowerCase();
+    const mLow = String(metaText || "").toLowerCase();
+    const bLow = String(bodyText || "").toLowerCase();
+    let score = 0;
+    tokens.forEach(tok => {
+      if (tLow.includes(tok)) score += 6;
+      if (mLow.includes(tok)) score += 4;
+      if (bLow.includes(tok)) score += 1.5;
+    });
+    return score;
+  }
+
+  function detectSmallTalkIntent(trimmedLower, botName, userName, lang, previousMessages, visitorProfile) {
+    // 1. How are you / well-being / casual check-in
+    if (/^(how\s+(are|r)\s+(you|u)(\s+doing|\s+today)?|how'?s\s+(it\s+going|everything|life)|what'?s\s+up|wassup|sup|all\s+good|kaise\s+(ho|hain|h|hen)|kaisa\s+hai|kya\s+haal(\s+hai|\s+chal)?|sab\s+(theek|thik|badhiya)|or\s+batao|aur\s+batao)[?!.\s]*$/i.test(trimmedLower)) {
+      const reply = lang === "hi"
+        ? `Main bilkul badhiya hoon${userName}, poochhne ke liye shukriya! 😊 Aap kaise hain? Batayein aaj main aapki kis event, designing, exhibition, ya branding requirement mein madad kar sakta hoon?`
+        : `I'm doing great${userName}, thank you for asking! 😊 How are you doing today? Feel free to ask me anything about events, 3D designing, exhibitions, branding, or pricing!`;
+      return { reply, lang, sourceType: "smalltalk", sourceTitle: "How Are You" };
+    }
+
+    // 2. Who are you / Bot identity
+    if (/^(who\s+are\s+you|what\s+is\s+your\s+name|your\s+name|tell\s+me\s+about\s+yourself|are\s+you\s+(a\s+bot|human|ai)|aap\s+kaun(\s+ho|\s+hain)?|tum\s+kaun(\s+ho)?|tera\s+naam(\s+kya\s+hai)?)[?!.\s]*$/i.test(trimmedLower)) {
+      const reply = lang === "hi"
+        ? `Main **${botName}** hoon — **Media 4 Masscomm Pvt. Ltd.** (Sector 48, Gurugram) ka AI Event & Branding Assistant! Main aapko events, 3D designing, exhibition stalls, budgets aur live consultation mein help karta hoon, aur zaroorat padne par humari live team se connect bhi karwa sakta hoon.`
+        : `I'm **${botName}**, the Event & Branding Assistant at **Media 4 Masscomm Pvt. Ltd.** (Gurugram). I help answer questions about corporate & real estate events, 3D designing, exhibition stalls, branding, budgets, and can connect you directly with our team!`;
+      return { reply, lang, sourceType: "smalltalk", sourceTitle: "Bot Identity" };
+    }
+
+    // 3. What can you do / Help
+    if (/^(help|what\s+can\s+you\s+do|how\s+can\s+you\s+help(\s+me)?|what\s+do\s+you\s+know|kya\s+kar\s+sakte\s+ho|madad(\s+karo|\s+chahiye)?)[?!.\s]*$/i.test(trimmedLower)) {
+      const reply = lang === "hi"
+        ? `Main aapki in cheezon mein madad kar sakta hoon:\n• **Event Types & Planning:** Corporate events, property launches, dealer meets aur RWA carnivals.\n• **3D Designing & Exhibitions:** Custom stalls, stages aur branding concepts.\n• **Cost & Timelines:** Estimated budget range aur lead time.\n• **Quick Quote / Live Team Connect:** Aapki details Sector 48 Gurugram team tak pahunchana.\n\nBas apna sawaal poochhein!`
+        : `Here is how I can help you right now:\n• **Event Types & Planning:** Corporate summits, real estate launches, exhibitions & RWA carnivals.\n• **3D Designing & Fabrication:** Stage concepts, custom booths, hoardings & signage.\n• **Budgets & Timelines:** Production guidance and turnkey quotations.\n• **Live Team Connect:** Book a call or chat live with our Gurugram team.\n\nGo ahead and ask me any question!`;
+      return { reply, lang, sourceType: "smalltalk", sourceTitle: "Capabilities & Help" };
+    }
+
+    // 4. Plain greetings
+    if (/^(hi|hy|hlo|hello|hey|namaste|namaskar|good\s+morning|good\s+afternoon|good\s+evening|hi\s+anuj|hello\s+anuj|hy\s+anuj)[!,.\s]*$/i.test(trimmedLower)) {
+      const reply = lang === "hi"
+        ? `Hello${userName}! Main ${botName} hoon 😊. Aap event types, corporate events, 3D designing, exhibition stalls, pricing ya Media 4 Masscomm ke baare mein kuch bhi poochh sakte hain!`
+        : `Hello${userName}! I'm ${botName} 😊. How can I assist you today? Ask me anything about corporate events, real estate launches, 3D designing, exhibition stalls, branding, or pricing!`;
+      return { reply, lang, sourceType: "greeting", sourceTitle: "Greeting" };
+    }
+
+    // 5. Thanks / Bye / Acknowledgement
+    if (/^(thanks|thank\s+you|tnx|shukriya|dhanyavaad|thx|ok|okay|theek\s+hai|thik\s+hai|great|awesome|cool|nice|got\s+it|alright|bye|goodbye|see\s+you|good\s+night)[!,.\s]*$/i.test(trimmedLower)) {
+      const isBye = /\b(bye|goodbye|see you|good night)\b/i.test(trimmedLower);
+      const reply = isBye
+        ? (lang === "hi"
+          ? `Goodbye${userName}! 😊 Jab bhi kisi event ya branding project ke liye madad chahiye ho, hum yahan hain. Have a wonderful day!`
+          : `Goodbye${userName}! 😊 Reach out anytime on **+91 98715 09943** or right here whenever you're planning your next project!`)
+        : (lang === "hi"
+          ? `Bilkul${userName}! Aapka swagat hai 🙏. Koi aur sawaal ho (jaise **types of events, 3D designing, budget ya timelines**) toh zaroor poochhein!`
+          : `You're welcome${userName}! 🙏 Let me know if you'd like to ask anything else about **events, 3D designing, exhibitions, or pricing**, or request a quick quote.`);
+      return { reply, lang, sourceType: "courtesy", sourceTitle: isBye ? "Goodbye" : "Thanks" };
+    }
+
+    return null;
+  }
+
+  function detectDirectIntent(lower, lang) {
+    // A. Event categories / "how many types of event" (English & Hinglish)
+    if (/\b(event|events)\b/i.test(lower) && /\b(type|types|kind|kinds|category|categories|kitne|kaun\s*kaun|tarah|hote)\b/i.test(lower)) {
+      const srvLink = resolveHref("service.html");
+      const reply = lang === "hi"
+        ? `Media 4 Masscomm Pvt. Ltd. mainly 5 event & branding categories execute karti hai:\n• **Corporate Events:** Conferences, town halls, annual days & dealer meets\n• **Real Estate Launches:** Property launches, bhumi pujan & allotment days\n• **Exhibitions:** Custom 3D stalls, pavilions & trade show booths\n• **Site & Outdoor Branding:** Flex, vinyl, hoardings, unipoles & LED signage\n• **RWA & BTL Activities:** Society carnivals, festive melas & roadshows\n\n🔗 [All Services](${srvLink})`
+        : `Media 4 Masscomm Pvt. Ltd. executes 5 core event & branding categories pan-India:\n• **Corporate Events:** Conferences, town halls, annual days & dealer meets\n• **Real Estate Launches:** Property launches, bhumi pujan & allotment days\n• **Exhibitions:** Custom 3D stalls, pavilions & trade show booths\n• **Site & Outdoor Branding:** Flex, vinyl, hoardings, unipoles & LED signage\n• **RWA & BTL Activities:** Society carnivals, festive melas & roadshows\n\n🔗 [Explore Services](${srvLink})`;
+      return { reply, lang, sourceType: "direct_categories", sourceTitle: "Event & Service Categories" };
+    }
+
+    // B. Capability / Yes-No questions ("can you do flex branding?", "do you do vinyl/hoarding?")
+    const isYesNoCap = /\b(can\s+(you|u)|do\s+(you|u)|are\s+(you|u)|does\s+m4m|will\s+(you|u)|kya\s+aap|karte\s+ho|kar\s+sakte|hota\s+hai|milta\s+hai|available\s+hai)\b/i.test(lower);
+    if (isYesNoCap) {
+      if (/\b(flex|vinyl|sunboard|hoarding|signage|unipole|billboard|kiosk|totem|gantry|arch|backlit|acrylic|ooh|site\s*branding|outdoor|branding|banner)\b/i.test(lower)) {
+        const reply = lang === "hi"
+          ? `**Haan, bilkul!** Hum turnkey **flex, vinyl, sunboard, hoarding, MS-frame signage aur outdoor/site branding** karte hain.\n• Artwork layout, weather-proof printing, backlighting aur overnight site installation sab ek hi team handle karti hai (Delhi NCR & pan-India).`
+          : `**Yes, we do!** We handle complete turnkey **flex, vinyl, sunboard, hoarding, backlit signage, and site/outdoor branding**.\n• From artwork adaptation and durable printing to MS framing and overnight installation across Delhi NCR & pan-India.`;
+        return { reply, lang, sourceType: "direct_capability", sourceTitle: "Branding & Print Capability" };
+      }
+      if (/\b(exhibition|stall|booth|pavilion|octanorm|expo|fabrication)\b/i.test(lower)) {
+        const reply = lang === "hi"
+          ? `**Haan!** Hum custom **3D exhibition stalls, modular Octanorm booths aur pavilions** design aur fabricate karte hain.\n• Workshop pre-fabrication se lekar LED integration aur on-site handover tak end-to-end execution milti hai.`
+          : `**Yes, we do!** We design and fabricate custom **3D wooden, modular Octanorm, and hybrid exhibition stalls & pavilions** pan-India.\n• Includes 3D renders, workshop build, integrated AV/LED walls, and on-time venue handover.`;
+        return { reply, lang, sourceType: "direct_capability", sourceTitle: "Exhibition Capability" };
+      }
+      if (/\b(rwa|society|carnival|mela|btl|roadshow|mall|canopy|activation)\b/i.test(lower)) {
+        const reply = lang === "hi"
+          ? `**Haan!** Hum residential societies aur malls mein **RWA carnivals, festive melas, BTL roadshows aur brand activations** organize karte hain.`
+          : `**Yes, we do!** We execute **RWA society carnivals, festive melas, BTL roadshows, and mall activations** with turnkey permissions, kiosks, and engagement teams.`;
+        return { reply, lang, sourceType: "direct_capability", sourceTitle: "RWA & BTL Capability" };
+      }
+      if (/\b(3d|design|designing|render|stage|led|av|sound|lighting|corporate|event|launch|allotment)\b/i.test(lower)) {
+        const reply = lang === "hi"
+          ? `**Haan!** Hum **corporate events, property launches, 3D designing, stage fabrication, P2.6/P3 LED walls aur AV lighting** turnkey basis par manage karte hain.`
+          : `**Yes, we do!** We deliver turnkey **corporate events, property launches, 3D stage/stall designing, P2.6 LED walls, sound, and show lighting** across India.`;
+        return { reply, lang, sourceType: "direct_capability", sourceTitle: "Event & 3D AV Capability" };
+      }
+      if (/\b(wedding|shadi|shaadi|catering|food|visiting\s*card|website|software|app\s*dev|mehendi|makeup|ticket|flight)\b/i.test(lower)) {
+        const reply = lang === "hi"
+          ? `**Nahi**, yeh hamari core service mein nahi aata. Media 4 Masscomm sirf **Corporate/Real Estate Events, Exhibitions, Flex/Site/Outdoor Branding aur RWA Activations** par kaam karti hai.\n• Koi special commercial requirement ho toh **Talk to Live Support** par poochh sakte hain.`
+          : `**No, that isn't part of our core services.** Media 4 Masscomm focuses specifically on **B2B & Real Estate Events, Exhibitions, Flex/Site/Outdoor Branding, and RWA Activations**.\n• Click **Talk to Live Support** if you'd like to check a custom commercial mandate.`;
+        return { reply, lang, sourceType: "direct_capability", sourceTitle: "Unsupported Capability Boundary" };
+      }
+    }
+
+    return null;
+  }
+
+  async function generateReply(userText, options = {}) {
+    const bridge = window.M4MCrmBridge;
+    const cfg = bridge ? bridge.getChatbotConfig() : { botName: "Anuj", readBlogs: true, autoHinglish: true };
+    const previousMessages = (Array.isArray(options.previousMessages) ? options.previousMessages : []).slice(-8);
+    const visitorProfile = options.visitorProfile || {};
+    const prevLang = options.prevLang || "en";
+
+    const kb = await ensureBotKnowledgeLoaded();
+    const normalizedText = normalizeUserQuery(userText);
+    const lang = detectLanguage(normalizedText, prevLang, cfg.autoHinglish !== false);
+    const botName = cfg.botName || "Anuj";
+    const userName = visitorProfile.Name ? ` ${visitorProfile.Name}` : "";
+    const lower = normalizedText.toLowerCase();
+
+    // 1. Natural Conversational Intents FIRST
+    const smallTalk = detectSmallTalkIntent(lower, botName, userName, lang, previousMessages, visitorProfile);
+    if (smallTalk) return smallTalk;
+
+    // 1B. Event-Only Scope Guard
+    const hasM4mSignal = /\b(event|exhibition|stall|branding|flex|vinyl|hoarding|outdoor|rwa|design|corporate|launch|allotment|site|gurugram|team|media\s*4|m4m|shikha|abhishek|harsh)\b/i.test(lower);
+    if (OFF_TOPIC_RE.test(lower) && !hasM4mSignal) {
+      const reply = lang === "hi"
+        ? `Main sirf **Media 4 Masscomm Pvt. Ltd.** ke events, real estate launches, 3D designing, exhibition stalls, site/outdoor branding, RWA activations aur team se jude sawaalon mein madad karta hoon.`
+        : `I focus strictly on **Media 4 Masscomm Pvt. Ltd.** — events, real estate launches, 3D designing, exhibition stalls, site/outdoor branding, RWA activations, and our team.`;
+      return { reply, lang, sourceType: "scope_guard", sourceTitle: "Event-Only Domain Guard" };
+    }
+
+    // 1C. Grounded Team Lookup FIRST
+    const teamMatch = findTeamMemberReply(lower, kb, previousMessages, lang);
+    if (teamMatch) return teamMatch;
+
+    // 1D. Direct Capability (Yes/No) & Event Categories Intents BEFORE Q&A/Blogs
+    const directIntent = detectDirectIntent(lower, lang);
+    if (directIntent) return directIntent;
+
+    // Build search tokens cleanly (ONLY blend prior turns when visitor explicitly asks a follow-up)
+    const directTokens = expandTokens(normalizedText);
+    const isFollowUp = directTokens.length === 0 || /^(more|details|aur batao|tell me more|explain|example|continue|price\??|cost\??|kharcha\??)$/i.test(lower);
+    const prevTokens = collectPreviousTopicTokens(previousMessages, visitorProfile);
+    const searchTokens = isFollowUp ? [...new Set([...directTokens, ...prevTokens])] : directTokens;
+    const usedSlugs = collectPreviouslySuggestedSlugs(previousMessages);
+
+    // 2. Search Pre-Built & CRM-Trained Custom Q&A (checks phrase triggers + real query-word coverage)
+    const baseTokens = tokenize(normalizedText);
+    const customQa = bridge ? bridge.getChatbotQa() : [];
+    let bestQa = null;
+    let bestQaScore = 0;
+    let bestQaQualified = false;
+    customQa.forEach(item => {
+      const qHay = `${item.question || ""} ${item.keywords || ""} ${item.category || ""}`.toLowerCase();
+      let score = scoreRecord(searchTokens, item.question, item.keywords || item.category, `${item.answerEn || ""} ${item.answerHi || ""}`);
+      const qText = String(item.question || "").toLowerCase();
+      let phraseHit = false;
+      if (qText && lower.length > 3 && (qText.includes(lower) || lower.includes(qText))) {
+        score += 14;
+        phraseHit = true;
+      }
+
+      const kwList = String(item.keywords || "")
+        .toLowerCase()
+        .split(",")
+        .map(k => k.trim())
+        .filter(Boolean);
+      kwList.forEach(kw => {
+        if (kw.length > 2 && (kw.includes(" ") || kw === lower) && lower.includes(kw)) {
+          score += 14;
+          phraseHit = true;
+        }
+      });
+
+      const matchedBase = baseTokens.filter(t => qHay.includes(t) || qHay.includes(t.replace(/s$/, ""))).length;
+      const coverage = baseTokens.length ? (matchedBase / baseTokens.length) : 0;
+      const qualified = phraseHit || coverage >= 0.55 || isFollowUp;
+
+      if (qualified && score > bestQaScore) {
+        bestQaScore = score;
+        bestQa = item;
+        bestQaQualified = true;
+      }
+    });
+
+    if (bestQa && bestQaQualified && bestQaScore >= 10) {
+      let body = (lang === "hi" && bestQa.answerHi) ? bestQa.answerHi : (bestQa.answerEn || bestQa.answerHi || "");
+      if (bestQa.link) {
+        const href = resolveHref(bestQa.link);
+        body += lang === "hi" ? `\n\n🔗 [Zyada Details Dekhein](${href})` : `\n\n🔗 [View Details](${href})`;
+      }
+      return { reply: body, lang, sourceType: "crm_qa", sourceTitle: bestQa.question };
+    }
+
+    // 3. Direct company specifics (office, contact, leadership, portfolio)
+    if (/\b(address|location|office|kahan|kaha|map|direction|sector\s*48|vipul)\b/i.test(lower)) {
+      const reply = lang === "hi"
+        ? `Hamara Head Office **Vipul Business Park, Unit 101 & 1103, Sector 48, Sohna Road, Gurugram, Haryana 122018** (Raheja Mall ke opposite) mein hai.\n📞 Phone / WhatsApp: **+91 98715 09943**\n📧 Email: **media4masscomm2023@gmail.com**\n\n📍 [Contact & Map Page](${resolveHref("contact.html")})`
+        : `Our headquarters is at **Vipul Business Park, Unit 101 & 1103, Sector 48, Sohna Road, Gurugram, Haryana 122018** (opposite Raheja Mall).\n📞 Phone / WhatsApp: **+91 98715 09943**\n📧 Email: **media4masscomm2023@gmail.com**\n\n📍 [Contact & Directions](${resolveHref("contact.html")})`;
+      return { reply, lang, sourceType: "company_info", sourceTitle: "Office Location & Contact" };
+    }
+
+    if (/\b(phone|number|call|whatsapp|email|mail|contact)\b/i.test(lower) && directTokens.length <= 5) {
+      const reply = lang === "hi"
+        ? `Aap hamari team se seedhe connect kar sakte hain:\n📞 **+91 98715 09943**\n📧 **media4masscomm2023@gmail.com**\n\n🔗 [Contact Page](${resolveHref("contact.html")})`
+        : `You can reach Media 4 Masscomm directly via:\n📞 **+91 98715 09943**\n📧 **media4masscomm2023@gmail.com**\n\n🔗 [Open Contact Page](${resolveHref("contact.html")})`;
+      return { reply, lang, sourceType: "company_info", sourceTitle: "Contact Details" };
+    }
+
+    if (/\b(team|founder|owner|ceo|director)\b/i.test(lower)) {
+      const members = Array.isArray(kb && kb.team) ? kb.team : [];
+      const summaryLines = members.map(m => `• **${m.name}** — ${m.role} (${m.department})`).join("\n");
+      const reply = lang === "hi"
+        ? `Media 4 Masscomm Pvt. Ltd. ki team:\n${summaryLines}\n\n👥 [Poori Team Directory Dekhein](${resolveHref("team.html")})`
+        : `Here is the **Media 4 Masscomm Pvt. Ltd.** team:\n${summaryLines}\n\n👥 [Meet Our Full Team](${resolveHref("team.html")})`;
+      return { reply, lang, sourceType: "team_grounding", sourceTitle: "Full Team Overview" };
+    }
+
+    if (/\b(client|clients|portfolio|projects|previous\s+work|godrej|emaar|sobha|dlf)\b/i.test(lower)) {
+      const reply = lang === "hi"
+        ? `Humne **400+ events aur brand activations**, **15+ cities** mein execute kiye hain — jinmein **Godrej Properties, Emaar, Sobha, DLF** jaise leading brands shamil hain.\n\n🖼️ [Our Work & 3D Render vs Actual](${resolveHref("work.html")})`
+        : `We have executed **400+ events & brand activations across 15+ cities** for leading developers and enterprises including **Godrej Properties, Emaar, Sobha, DLF**, and more.\n\n🖼️ [Explore Our Work](${resolveHref("work.html")})`;
+      return { reply, lang, sourceType: "company_info", sourceTitle: "Client Portfolio" };
+    }
+
+    // 4. Search CRM-Trained Custom Articles (admin-trained priority boost)
+    const customArticles = bridge ? bridge.getChatbotArticles() : [];
+    let bestArticle = null;
+    let bestArticleScore = 0;
+    customArticles.forEach(art => {
+      const directArtScore = scoreRecord(directTokens, art.title, `${art.category || ""} ${art.keywords || ""}`, art.content || "");
+      const expandedArtScore = scoreRecord(searchTokens, art.title, `${art.category || ""} ${art.keywords || ""}`, art.content || "");
+      const sc = Math.max(directArtScore * 1.6, expandedArtScore * 1.35);
+      if (sc > bestArticleScore) {
+        bestArticleScore = sc;
+        bestArticle = art;
+      }
+    });
+
+    // 5. Search Published Website Blogs (uses bot-knowledge.json blogIndex + full blog-data.js)
+    let bestBlog = null;
+    let bestBlogScore = 0;
+    if (cfg.readBlogs !== false && searchTokens.length > 0) {
+      await ensureBlogsLoaded();
+      let blogs = [];
+      try {
+        const savedPosts = localStorage.getItem(M4M_BLOG_STORAGE_KEY);
+        if (savedPosts) blogs = JSON.parse(savedPosts);
+      } catch (_) {}
+      if (!Array.isArray(blogs) || !blogs.length) {
+        blogs = Array.isArray(window.M4M_DEFAULT_BLOGS) ? window.M4M_DEFAULT_BLOGS : [];
+      }
+      // Fallback to lightweight bot-knowledge.json blogIndex if blog-data.js unavailable
+      if (!blogs.length && Array.isArray(kb && kb.blogIndex) && kb.blogIndex.length) {
+        blogs = kb.blogIndex.map(b => ({ ...b, status: "published", content: b.excerpt || "" }));
+      }
+
+      const scoredBlogs = blogs
+        .filter(b => b && b.status !== "draft")
+        .map(b => {
+          let sc = scoreRecord(
+            searchTokens,
+            b.title,
+            `${b.category || ""} ${b.focusKeyword || ""} ${b.secondaryKeywords || ""}`,
+            `${b.excerpt || ""} ${b.content || ""}`
+          );
+          if (usedSlugs.has(b.slug)) sc = sc * 0.45;
+          const titleKeyLow = `${b.title || ""} ${b.focusKeyword || ""}`.toLowerCase();
+          const topicTokenMatch = baseTokens.some(t => titleKeyLow.includes(t));
+          return { post: b, score: sc, topicTokenMatch };
+        })
+        .sort((a, b) => b.score - a.score);
+
+      // Strict blog match gate: avoid dumping unrelated blog paragraphs
+      if (scoredBlogs[0] && scoredBlogs[0].score >= 12 && scoredBlogs[0].topicTokenMatch) {
+        bestBlog = scoredBlogs[0].post;
+        bestBlogScore = scoredBlogs[0].score;
+      }
+    }
+
+    if (bestArticle && bestArticleScore >= 8 && bestArticleScore >= bestBlogScore) {
+      const answerText = extractDirectAnswerFromContent(bestArticle.content, searchTokens, 270);
+      const linkPart = bestArticle.url ? `\n\n🔗 [Reference: ${bestArticle.title}](${resolveHref(bestArticle.url)})` : "";
+      const prefix = lang === "hi" ? `Is baare mein zaroori points:\n\n` : "";
+      return { reply: `${prefix}${answerText}${linkPart}`, lang, sourceType: "crm_article", sourceTitle: bestArticle.title };
+    }
+
+    if (bestBlog) {
+      const blogHref = resolveHref(`blog/${bestBlog.slug}/`);
+      const answerText = extractDirectAnswerFromContent(bestBlog.content || bestBlog.excerpt, searchTokens, 260);
+      const titleLow = `${bestBlog.title || ""} ${bestBlog.focusKeyword || ""}`.toLowerCase();
+      const matchedInTitle = baseTokens.filter(t => titleLow.includes(t)).length;
+      const attachLink = matchedInTitle >= 1 && bestBlogScore >= 13;
+      const readMoreLine = attachLink
+        ? (lang === "hi" ? `\n\n📖 Related read: [${bestBlog.title}](${blogHref})` : `\n\n📖 Related read: [${bestBlog.title}](${blogHref})`)
+        : "";
+      return {
+        reply: `${answerText}${readMoreLine}`,
+        lang,
+        sourceType: "blog",
+        sourceTitle: bestBlog.title,
+        sourceUrl: attachLink ? blogHref : ""
+      };
+    }
+
+    // 6. Clean Short Fallback (1-2 concise lines + Talk to Live Support CTA)
+    const reply = lang === "hi"
+      ? `Is sawaal ki exact detail abhi mere paas available nahi hai${userName}.\nKripya neeche **Talk to Live Support** par click karein ya **+91 98715 09943** par team se seedhe baat karein.`
+      : `I don't have that exact detail right now${userName}, so I wouldn't want to guess.\nPlease click **Talk to Live Support** below or call **+91 98715 09943** to connect directly with our team.`;
+    return { reply, lang, sourceType: "missing_fact_guard", sourceTitle: "Short Fallback & Live Support CTA" };
+  }
+
+  return {
+    detectLanguage,
+    generateReply,
+    ensureBlogsLoaded,
+    ensureBotKnowledgeLoaded,
+    resolveHref
+  };
+})();
+
+function bindInquiryForm(formEl, submitBtnEl, bannerEl, { loadingText, defaultText, successMessage, sourceLabel = "Contact", onSuccess } = {}) {
   if (!formEl) return;
   const scriptURL = M4M_CONFIG.googleScriptUrl;
 
   formEl.addEventListener("submit", (e) => {
     e.preventDefault();
+    const fd = new FormData(formEl);
+    const snapshot = Object.fromEntries(fd.entries());
+
+    // Skip completely empty / blank form submissions
+    const hasNonEmptyField = Object.entries(snapshot).some(
+      ([k, v]) => k !== "sheetName" && String(v || "").trim().length > 0
+    );
+    if (!hasNonEmptyField) return;
+
     if (submitBtnEl) {
       submitBtnEl.disabled = true;
       submitBtnEl.innerText = loadingText || "Sending...";
     }
 
-    fetch(scriptURL, { method: "POST", body: new FormData(formEl) })
+    fetch(scriptURL, { method: "POST", body: fd })
       .then(() => {
+        if (window.M4MCrmBridge) {
+          const isCareer = sourceLabel === "Career" || snapshot.sheetName === "Career";
+          window.M4MCrmBridge.recordLead({
+            source: isCareer ? "Career" : "Contact",
+            status: "New",
+            name: snapshot.Name || snapshot["Full Name"] || "",
+            phone: snapshot.Phone || snapshot["Phone Number"] || "",
+            email: snapshot.Email || "",
+            company: snapshot.Company || "",
+            service: snapshot.Service || snapshot.Position || "",
+            city: snapshot.City || "",
+            details: snapshot.Details || snapshot.Notes || (snapshot["Portfolio Link"] ? `Portfolio: ${snapshot["Portfolio Link"]}` : "")
+          });
+        }
         if (bannerEl) bannerEl.classList.remove("hidden");
         alert(successMessage || "Thank you! Media 4 Masscomm team will contact you shortly.");
         formEl.reset();
@@ -1682,6 +2932,7 @@ function initForms() {
       {
         loadingText: "Submitting...",
         defaultText: "Apply Now",
+        sourceLabel: "Career",
         successMessage: "Application submitted! Our HR team will review your profile."
       }
     );
@@ -1701,8 +2952,8 @@ function initForms() {
 function initContactPopup() {
   const page = getCurrentPageName();
 
-  // Contact, Career, and Workbench pages should not be interrupted by the inquiry modal
-  if (page === "contact.html" || page === "career.html" || page === "workbench.html" || document.getElementById("inquiryPopupModal")) return;
+  // Contact, Career, Workbench, and CRM pages should not be interrupted by the inquiry modal
+  if (page === "contact.html" || page === "career.html" || page === "workbench.html" || page === "crm.html" || document.getElementById("inquiryPopupModal")) return;
 
   const modal = document.createElement("div");
   modal.id = "inquiryPopupModal";
@@ -1785,6 +3036,11 @@ function initContactPopup() {
 
   const openPopup = () => {
     if (submitted) return;
+    const chatBox = document.getElementById("m4mChatBox");
+    if (chatBox && chatBox.classList.contains("m4m-chat-open")) {
+      scheduleNextPopup(30000);
+      return;
+    }
     clearTimeout(reopenTimer);
     modal.classList.remove("hidden");
     modal.classList.add("flex");
@@ -3098,7 +4354,728 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Apply language after dynamic sections & partials are mounted
   initLanguageSwitcher();
 
+  // Mount conversational Chatbot & live support bridge on public pages
+  initChatbotWidget();
+
   // Initialize scroll fade-in observer after dynamic cards are rendered
   initScrollFade();
 });
+
+/* ==================== ADVANCED CONVERSATIONAL CHATBOT + LIVE SUPPORT ==================== */
+function initChatbotWidget() {
+  const page = getCurrentPageName();
+  if (page === "workbench.html" || page === "crm.html" || document.getElementById("m4mChatToggle")) return;
+
+  const bridge = window.M4MCrmBridge;
+  const aiEngine = window.M4MChatbotEngine;
+  if (!bridge || !aiEngine) return;
+
+  const getAvatarSrc = () => {
+    const cfg = bridge.getChatbotConfig();
+    const raw = String(cfg.avatarPath || "img/chatbots.webp").trim().replace(/^(\.\.\/)+/, "").replace(/^asset\//, "");
+    return `${getAssetPrefix()}${raw}`;
+  };
+
+  const STEPS = [
+    {
+      key: "Name",
+      placeholderEn: "Type your name or ask any question...",
+      placeholderHi: "Apna naam likhein ya koi sawaal poochhein...",
+      questionEn: () => bridge.getChatbotConfig().welcomeEn,
+      questionHi: () => bridge.getChatbotConfig().welcomeHi,
+      chipsEn: ["About Our Services", "Event Planning Guide"],
+      chipsHi: ["Services ke baare me", "Event Planning Guide"]
+    },
+    {
+      key: "Phone",
+      placeholderEn: "Phone / WhatsApp number (10+ digits)...",
+      placeholderHi: "Phone ya WhatsApp number (10+ digits)...",
+      questionEn: (ans) => `Great, ${ans.Name}! 👋 Please share your phone or WhatsApp number so our team can connect with you:`,
+      questionHi: (ans) => `Bahut badhiya, ${ans.Name}! 👋 Hamari team aapse connect kar sake, iske liye apna phone ya WhatsApp number share karein:`,
+      validateEn: (val) => val.replace(/\D/g, "").length >= 10 ? null : "Please enter a valid phone or WhatsApp number with at least 10 digits (or ask me a question directly!).",
+      validateHi: (val) => val.replace(/\D/g, "").length >= 10 ? null : "Kripya kam se kam 10 digits ka valid phone ya WhatsApp number dalein (ya seedhe apna sawaal poochhein!).",
+      chipsEn: [],
+      chipsHi: []
+    },
+    {
+      key: "Service",
+      placeholderEn: "Select or type a service...",
+      placeholderHi: "Service select karein ya type karein...",
+      questionEn: (ans) => `Thank you, ${ans.Name}! Which Media 4 Masscomm service are you looking for? Choose below or type your requirement:`,
+      questionHi: (ans) => `Shukriya ${ans.Name}! Aapko Media 4 Masscomm ki kaunsi service chahiye? Neeche choose karein ya likhein:`,
+      chipsEn: ["Event", "Exhibition", "Site Branding", "Out Door Branding", "RWA Activities"],
+      chipsHi: ["Event", "Exhibition", "Site Branding", "Out Door Branding", "RWA Activities"]
+    },
+    {
+      key: "Company",
+      placeholderEn: "Company or brand name...",
+      placeholderHi: "Company ya brand ka naam...",
+      questionEn: (ans) => `Awesome! We execute turnkey ${ans.Service} end-to-end. What is your company or brand name?`,
+      questionHi: (ans) => `Badhiya! Hum turnkey ${ans.Service} end-to-end execute karte hain. Aapki company ya brand ka naam kya hai?`,
+      chipsEn: [],
+      chipsHi: []
+    },
+    {
+      key: "Email",
+      placeholderEn: "Work email ID (e.g. name@company.com)...",
+      placeholderHi: "Email ID (jaise name@company.com)...",
+      questionEn: () => "What is your email address? We can share 3D renders and customized proposals there:",
+      questionHi: () => "Aapka email ID kya hai? Is par hum 3D concepts aur proposal bhej sakte hain:",
+      validateEn: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) ? null : "Please enter a valid email address (for example: name@company.com).",
+      validateHi: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) ? null : "Kripya ek valid email ID dalein (jaise name@company.com).",
+      chipsEn: [],
+      chipsHi: []
+    },
+    {
+      key: "City",
+      placeholderEn: "Enter city (e.g. Gurugram, Delhi NCR)...",
+      placeholderHi: "City likhein (jaise Gurugram, Delhi NCR)...",
+      questionEn: (ans) => `Final step! In which city are you planning this ${ans.Service} project?`,
+      questionHi: (ans) => `Last step! Yeh ${ans.Service} project aap kis city mein plan kar rahe hain?`,
+      chipsEn: ["Gurugram", "Delhi NCR", "Mumbai", "Bengaluru", "Pune", "Other City"],
+      chipsHi: ["Gurugram", "Delhi NCR", "Mumbai", "Bengaluru", "Pune", "Other City"]
+    }
+  ];
+
+  const getOrCreateSessionIds = () => {
+    let sid = localStorage.getItem(M4M_VISITOR_CHAT_ID_KEY);
+    let tok = localStorage.getItem(M4M_VISITOR_CHAT_TOKEN_KEY);
+    if (!sid) {
+      sid = `chat-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      localStorage.setItem(M4M_VISITOR_CHAT_ID_KEY, sid);
+    }
+    if (!tok) {
+      tok = (crypto && crypto.randomUUID) ? crypto.randomUUID() : `tok-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
+      localStorage.setItem(M4M_VISITOR_CHAT_TOKEN_KEY, tok);
+    }
+    return { sessionId: sid, sessionToken: tok };
+  };
+
+  let { sessionId, sessionToken } = getOrCreateSessionIds();
+
+  const STATE_KEY = "m4m_chatbot_flow_v1";
+  const loadFlowState = () => {
+    try {
+      const raw = localStorage.getItem(STATE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.sessionId === sessionId) {
+          return { lang: "en", sessionStatus: "active", aiPausedForHuman: false, ...parsed };
+        }
+      }
+    } catch (_) {}
+    return { sessionId, stepIndex: 0, completed: false, lang: "en", sessionStatus: "active", aiPausedForHuman: false, answers: { sheetName: "ChatBOT" } };
+  };
+  let flow = loadFlowState();
+  const saveFlowState = () => {
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(flow)); } catch (_) {}
+  };
+
+  const botCfg = bridge.getChatbotConfig();
+  const avatarUrl = getAvatarSrc();
+
+  // Mount DOM Widget
+  const toggleBtn = document.createElement("button");
+  toggleBtn.id = "m4mChatToggle";
+  toggleBtn.type = "button";
+  toggleBtn.className = "m4m-chat-toggle";
+  toggleBtn.setAttribute("aria-label", `Chat with ${botCfg.botName || "Anuj"}`);
+  toggleBtn.innerHTML = `<img id="m4mToggleAvatar" src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(botCfg.botName || "Anuj")}" class="m4m-chat-toggle-avatar" /><span id="m4mChatOnlineDot" class="m4m-chat-dot hidden"></span><span id="m4mToggleLabel">Chat with ${escapeHtml(botCfg.botName || "Anuj")}</span>`;
+
+  const chatBox = document.createElement("div");
+  chatBox.id = "m4mChatBox";
+  chatBox.className = "m4m-chat-box";
+  chatBox.setAttribute("role", "dialog");
+  chatBox.setAttribute("aria-label", `${botCfg.botName || "Anuj"} — Media 4 Masscomm Assistant`);
+  chatBox.innerHTML = `
+    <div class="px-4 py-3 bg-zinc-900 border-b gold-border flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img id="m4mHeaderAvatar" src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(botCfg.botName || "Anuj")}" class="w-11 h-11 rounded-full object-contain shrink-0 bg-transparent" />
+        <div class="min-w-0">
+          <div id="m4mHeaderBotName" class="font-display text-sm font-bold text-amber-300 truncate">${escapeHtml(botCfg.botName || "Anuj")}</div>
+          <div id="m4mChatPresenceText" class="text-[11px] text-zinc-400 truncate">${escapeHtml(botCfg.botRole || "Event & Branding Specialist")}</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="m4mChatResetBtn" title="Start New Chat" class="px-2.5 py-1 rounded-lg border gold-border text-[11px] text-amber-300 hover:bg-amber-400 hover:text-black transition">New ↺</button>
+        <button type="button" id="m4mChatCloseBtn" aria-label="Close chat" class="w-7 h-7 rounded-lg border gold-border text-amber-300 hover:bg-amber-400 hover:text-black transition font-bold text-xs flex items-center justify-center">✕</button>
+      </div>
+    </div>
+    <div id="m4mChatMessages" class="m4m-chat-messages"></div>
+    <div id="m4mChatChips" class="px-3 pb-2 flex flex-wrap gap-1.5"></div>
+    <form id="m4mChatForm" class="p-2.5 border-t gold-border bg-black/80 flex items-center gap-2">
+      <input type="text" id="m4mChatInput" autocomplete="off" placeholder="Ask anything or type your reply..." required
+        class="flex-1 bg-zinc-900 border gold-border rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400" />
+      <button type="submit" id="m4mChatSendBtn"
+        class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-bold text-xs hover:brightness-110 transition shrink-0">
+        Send
+      </button>
+    </form>
+  `;
+
+  document.body.appendChild(toggleBtn);
+  document.body.appendChild(chatBox);
+
+  const messagesEl = document.getElementById("m4mChatMessages");
+  const chipsEl = document.getElementById("m4mChatChips");
+  const chatForm = document.getElementById("m4mChatForm");
+  const userInput = document.getElementById("m4mChatInput");
+  const presenceText = document.getElementById("m4mChatPresenceText");
+  const onlineDot = document.getElementById("m4mChatOnlineDot");
+  const headerBotName = document.getElementById("m4mHeaderBotName");
+  const toggleLabel = document.getElementById("m4mToggleLabel");
+  const toggleAvatar = document.getElementById("m4mToggleAvatar");
+  const headerAvatar = document.getElementById("m4mHeaderAvatar");
+  const closeBtn = document.getElementById("m4mChatCloseBtn");
+  const resetBtn = document.getElementById("m4mChatResetBtn");
+
+  let typingEl = null;
+  let submitting = false;
+  let pollTimer = null;
+
+  const formatClock = (iso) => {
+    try {
+      return new Date(iso || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    } catch (_) {
+      return "";
+    }
+  };
+
+  const formatChatRichHtml = (rawText) => {
+    let html = escapeHtml(rawText || "");
+    // Safe markdown links: [label](url)
+    html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+      const cleanUrl = url.replace(/&amp;/g, "&").trim();
+      if (!/^(https?:\/\/|\/|[a-z0-9._/-]+(?:#[a-z0-9_-]+)?)$/i.test(cleanUrl)) {
+        return label;
+      }
+      const isExt = /^https?:\/\//i.test(cleanUrl);
+      return `<a href="${cleanUrl}"${isExt ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`;
+    });
+    html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    html = html.replace(/\n/g, "<br>");
+    return html;
+  };
+
+  const syncProfileUi = () => {
+    const cfg = bridge.getChatbotConfig();
+    const imgSrc = getAvatarSrc();
+    if (headerBotName) headerBotName.textContent = cfg.botName || "Anuj";
+    if (toggleLabel) toggleLabel.textContent = `Chat with ${cfg.botName || "Anuj"}`;
+    if (toggleAvatar) toggleAvatar.src = imgSrc;
+    if (headerAvatar) headerAvatar.src = imgSrc;
+  };
+
+  const syncSessionToStores = async (statusOverride) => {
+    const nowIso = new Date().toISOString();
+    const msgs = bridge.getChatMessages(sessionId);
+    const last = msgs.length ? msgs[msgs.length - 1] : null;
+    const ans = flow.answers || {};
+    const sessions = bridge.getChatSessions();
+    const prev = sessions.find(s => s.id === sessionId);
+    const effectiveStatus = statusOverride || (prev && prev.status) || flow.sessionStatus || "active";
+    flow.sessionStatus = effectiveStatus;
+    saveFlowState();
+
+    const record = {
+      id: sessionId,
+      sessionToken,
+      visitorName: ans.Name || (prev && prev.visitorName) || "Website Visitor",
+      visitorPhone: ans.Phone || (prev && prev.visitorPhone) || "",
+      visitorEmail: ans.Email || (prev && prev.visitorEmail) || "",
+      visitorCompany: ans.Company || (prev && prev.visitorCompany) || "",
+      visitorCity: ans.City || (prev && prev.visitorCity) || "",
+      service: ans.Service || (prev && prev.service) || "",
+      status: effectiveStatus,
+      unreadAdmin: last && last.sender === "visitor" ? ((prev && prev.unreadAdmin) || 0) + 1 : 0,
+      lastMessage: last ? last.message : "",
+      lastMessageAt: last ? last.createdAt : nowIso,
+      createdAt: (prev && prev.createdAt) || nowIso
+    };
+
+    const nextList = [record, ...sessions.filter(s => s.id !== sessionId)];
+    bridge.saveChatSessions(nextList);
+
+    await bridge.sbRest("chat_sessions", {
+      method: "POST",
+      sessionToken,
+      prefer: "resolution=merge-duplicates,return=minimal",
+      body: {
+        id: record.id,
+        session_token: sessionToken,
+        visitor_name: record.visitorName,
+        visitor_phone: record.visitorPhone,
+        visitor_email: record.visitorEmail,
+        visitor_company: record.visitorCompany,
+        visitor_city: record.visitorCity,
+        service: record.service,
+        status: record.status,
+        unread_admin: record.unreadAdmin,
+        last_message: record.lastMessage,
+        last_message_at: record.lastMessageAt,
+        updated_at: nowIso
+      }
+    });
+  };
+
+  const appendMessage = async (text, sender, senderName = "") => {
+    const cfg = bridge.getChatbotConfig();
+    const msg = {
+      id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      sessionId,
+      sender,
+      senderName: senderName || (sender === "support" ? "Support Team" : sender === "visitor" ? (flow.answers.Name || "Visitor") : (cfg.botName || "Anuj")),
+      message: text,
+      createdAt: new Date().toISOString()
+    };
+    const existing = bridge.getChatMessages(sessionId);
+    bridge.saveChatMessages(sessionId, [...existing, msg]);
+    renderMessages();
+
+    if (sender === "visitor" || sender === "bot") {
+      await syncSessionToStores();
+      await bridge.sbRest("chat_messages", {
+        method: "POST",
+        sessionToken,
+        prefer: "return=minimal",
+        body: {
+          id: msg.id,
+          session_id: sessionId,
+          sender: msg.sender,
+          sender_name: msg.senderName,
+          message: msg.message,
+          created_at: msg.createdAt
+        }
+      });
+    }
+    return msg;
+  };
+
+  const renderMessages = () => {
+    const msgs = bridge.getChatMessages(sessionId);
+    const imgSrc = getAvatarSrc();
+    const cfg = bridge.getChatbotConfig();
+    const botLabelName = cfg.botName || "Anuj";
+
+    messagesEl.innerHTML = msgs.map(m => {
+      if (m.sender === "visitor") {
+        return `<div class="m4m-msg-row m4m-msg-row-user"><div class="m4m-msg m4m-msg-user"><div>${escapeHtml(m.message)}</div><span class="m4m-msg-meta">${escapeHtml(formatClock(m.createdAt))}</span></div></div>`;
+      }
+      const cls = m.sender === "support" ? "m4m-msg m4m-msg-support" : "m4m-msg m4m-msg-bot";
+      const label = m.sender === "support"
+        ? `${escapeHtml(m.senderName || "Support Team")} • `
+        : `${escapeHtml(botLabelName)} • `;
+      const formatted = formatChatRichHtml(m.message);
+      return `<div class="m4m-msg-row m4m-msg-row-bot"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(botLabelName)}" class="m4m-msg-avatar" /><div class="${cls}"><div>${formatted}</div><span class="m4m-msg-meta">${label}${escapeHtml(formatClock(m.createdAt))}</span></div></div>`;
+    }).join("");
+    if (typingEl && typingEl.parentNode === messagesEl) messagesEl.appendChild(typingEl);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  };
+
+  const showTyping = (ms = 380) => new Promise(resolve => {
+    const imgSrc = getAvatarSrc();
+    if (!typingEl) {
+      typingEl = document.createElement("div");
+      typingEl.className = "m4m-msg-row m4m-msg-row-bot";
+      typingEl.innerHTML = `<img src="${escapeHtml(imgSrc)}" alt="Anuj" class="m4m-msg-avatar" /><div class="m4m-msg m4m-msg-bot m4m-typing"><span></span><span></span><span></span></div>`;
+    }
+    messagesEl.appendChild(typingEl);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    setTimeout(() => {
+      if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl);
+      resolve();
+    }, ms);
+  });
+
+  const refreshPresenceUi = async () => {
+    syncProfileUi();
+    const cfg = bridge.getChatbotConfig();
+    const status = await bridge.fetchSupportStatusLive();
+    const online = Boolean(status && status.is_online);
+    if (onlineDot) onlineDot.classList.toggle("hidden", !online);
+    if (presenceText) {
+      presenceText.innerHTML = online
+        ? `<span class="text-emerald-400 font-semibold">● Online</span> • ${escapeHtml(cfg.botRole || "Event & Branding Specialist")}`
+        : `${escapeHtml(cfg.botRole || "Event & Branding Specialist")} • Always Available`;
+    }
+    return online;
+  };
+
+  const getLang = () => flow.lang === "hi" ? "hi" : "en";
+
+  const renderChips = () => {
+    chipsEl.innerHTML = "";
+    const status = bridge.getSupportStatusLocal();
+    const lang = getLang();
+    let chipsList = [];
+
+    if (!flow.completed && flow.stepIndex < STEPS.length) {
+      const step = STEPS[flow.stepIndex];
+      chipsList = [...((lang === "hi" ? step.chipsHi : step.chipsEn) || step.chipsEn || [])];
+      if (flow.stepIndex === 0 && status && status.is_online) {
+        chipsList.push(lang === "hi" ? "Talk to Live Support 🟢" : "Talk to Live Support 🟢");
+      }
+    } else {
+      chipsList = [
+        flow.aiPausedForHuman ? `Ask ${bridge.getChatbotConfig().botName || "Anuj"} AI` : "Talk to Live Support 💬",
+        "Event Planning Guide",
+        "Explore Services",
+        "New Chat ↺"
+      ];
+    }
+
+    chipsList.forEach(label => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "px-3 py-1.5 rounded-full border gold-border bg-zinc-900 text-amber-300 text-xs font-medium hover:bg-amber-400 hover:text-black transition";
+      btn.textContent = label;
+      btn.addEventListener("click", () => {
+        if (label === "New Chat ↺") {
+          startNewConversation();
+          return;
+        }
+        if (label === "Explore Services") {
+          window.location.href = `${getAssetPrefix()}service.html`;
+          return;
+        }
+        if (label.startsWith("Ask ")) {
+          flow.aiPausedForHuman = false;
+          saveFlowState();
+          renderChips();
+          appendMessage(lang === "hi" ? "Anuj AI assistant wapas active hai! Apna sawaal poochhein." : "Anuj AI assistant is back! Go ahead and ask your question.", "bot");
+          return;
+        }
+        if (label === "Talk to Live Support 🟢" || label === "Talk to Live Support 💬") {
+          requestLiveSupportHandoff();
+          return;
+        }
+        handleUserInputText(label);
+      });
+      chipsEl.appendChild(btn);
+    });
+  };
+
+  const askCurrentStep = async () => {
+    if (flow.stepIndex >= STEPS.length) return;
+    const step = STEPS[flow.stepIndex];
+    const lang = getLang();
+    userInput.placeholder = (lang === "hi" ? step.placeholderHi : step.placeholderEn) || "Ask anything or type your reply...";
+    await showTyping(300);
+    const qText = (lang === "hi" && step.questionHi) ? step.questionHi(flow.answers) : step.questionEn(flow.answers);
+    await appendMessage(qText, "bot");
+    renderChips();
+  };
+
+  const requestLiveSupportHandoff = async () => {
+    const lang = getLang();
+    const askText = lang === "hi" ? "Mujhe live support team se baat karni hai." : "I'd like to speak with the live support team.";
+    await appendMessage(askText, "visitor");
+    await syncSessionToStores("waiting_support");
+    await showTyping(280);
+    const sup = bridge.getSupportStatusLocal();
+    const reply = sup && sup.is_online
+      ? (lang === "hi"
+        ? `Aapki request priority par live support queue mein bhej di gayi hai! **${sup.agent_name || "Hamari support team"}** yahin chat par join karegi. Tab tak aap mujhse bhi koi sawaal poochh sakte hain.`
+        : `Your chat has been prioritized for **${sup.agent_name || "our live support team"}**! They can reply right here anytime. Meanwhile, feel free to ask me any question too.`)
+      : (lang === "hi"
+        ? "Hamari live team abhi offline hai, lekin maine aapka message CRM queue mein save kar diya hai. Aap apna number share kar sakte hain ya mujhse koi bhi sawaal poochh sakte hain!"
+        : "Our human support team is currently offline, so I've logged your request for priority callback. Meanwhile, you can share your phone number or ask me anything right here!");
+    await appendMessage(reply, "bot");
+    renderChips();
+  };
+
+  const looksLikeQuestionOrSmallTalk = (value, stepKey) => {
+    const lower = String(value || "").trim().toLowerCase();
+    if (!lower) return false;
+    if (lower.includes("?")) return true;
+    if (/^(hi|hy|hlo|hello|hey|namaste|namaskar|sup|wassup|can\s+you|do\s+you|are\s+you|good morning|good afternoon|good evening|thanks|thank you|shukriya|bye|goodbye|how r u|how are u|kaise ho|kya haal)\b/i.test(lower)) return true;
+    if (/\b(what|how|why|when|where|which|who|whom|tell|explain|know|cost|price|pricing|budget|guide|blog|article|services|about|work|portfolio|team|client|clients|office|address|details|info|designing|design|corporate|exhibition|flex|vinyl|hoarding|types|event|events|shikha|abhishek|harsh|sunil|shubham|archana|sachin|sanjay|kya|kaise|kaun|kon|kisse|kitna|kitne|batao|bataye|bataiye|janna|jaanna|jaankari|jankari|kharcha|bare|baare|samjhao|chahiye|baat)\b/i.test(lower)) {
+      if (stepKey === "Service" && lower.split(/\s+/).length <= 3) return false;
+      return true;
+    }
+    if ((stepKey === "Name" || stepKey === "City") && lower.split(/\s+/).length >= 5) return true;
+    return false;
+  };
+
+  const answerVisitorQuery = async (text) => {
+    const msgs = bridge.getChatMessages(sessionId);
+    const res = await aiEngine.generateReply(text, {
+      previousMessages: msgs.slice(0, -1).slice(-8),
+      visitorProfile: flow.answers,
+      prevLang: flow.lang
+    });
+    if (res && res.lang) {
+      flow.lang = res.lang;
+      saveFlowState();
+    }
+    await showTyping(420);
+    await appendMessage(res.reply, "bot");
+    return res;
+  };
+
+  const submitToGoogleSheetAndCrm = async () => {
+    submitting = true;
+    userInput.disabled = true;
+    chipsEl.innerHTML = "";
+    const lang = getLang();
+
+    const now = new Date();
+    const dateStr = now.toLocaleDateString("en-GB");
+    const timeStr = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+
+    // Strict Google Sheet schema ONLY: no chat transcripts, URLs, session IDs, or debug metadata
+    const payloadObj = {
+      sheetName: "ChatBOT",
+      Date: dateStr,
+      Time: timeStr,
+      Name: String(flow.answers.Name || "").trim(),
+      Phone: String(flow.answers.Phone || "").trim(),
+      Service: String(flow.answers.Service || "").trim(),
+      Company: String(flow.answers.Company || "").trim(),
+      Email: String(flow.answers.Email || "").trim(),
+      City: String(flow.answers.City || "").trim()
+    };
+
+    if (!payloadObj.Name || !payloadObj.Phone) {
+      submitting = false;
+      userInput.disabled = false;
+      return;
+    }
+
+    await showTyping(340);
+    await appendMessage(
+      lang === "hi"
+        ? `Dhanyavaad ${flow.answers.Name}! Main aapki ${flow.answers.Service} details save kar raha hoon...`
+        : `Thank you, ${flow.answers.Name}! Saving your ${flow.answers.Service} inquiry now...`,
+      "bot"
+    );
+
+    const formBody = new URLSearchParams();
+    Object.entries(payloadObj).forEach(([k, v]) => formBody.append(k, v));
+
+    try {
+      await fetch(M4M_CONFIG.googleScriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: formBody.toString()
+      });
+    } catch (_) {}
+
+    await bridge.recordLead({
+      source: "ChatBOT",
+      status: "New",
+      name: payloadObj.Name,
+      phone: payloadObj.Phone,
+      email: payloadObj.Email,
+      company: payloadObj.Company,
+      service: payloadObj.Service,
+      city: payloadObj.City,
+      details: `ChatBOT Inquiry from ${payloadObj.City || "Website"}`,
+      chatSessionId: sessionId
+    });
+
+    flow.completed = true;
+    saveFlowState();
+    await syncSessionToStores("active");
+
+    const sup = bridge.getSupportStatusLocal();
+    const doneMsg = lang === "hi"
+      ? (sup && sup.is_online
+        ? `✅ Aapki enquiry submit ho gayi hai, ${flow.answers.Name}! Support team online hai — aur aap yahin mujhse events, budgets, ya kisi bhi blog topic par sawaal poochhna jaari rakh sakte hain.`
+        : `✅ Aapki enquiry submit ho gayi hai, ${flow.answers.Name}! Hamari Sector 48 Gurugram team jald hi ${flow.answers.Phone} par aapse contact karegi.\n\nTab tak aap mujhse **events, exhibition, site branding, pricing, ya hamare 100+ blogs** ke baare mein koi bhi sawaal yahin poochh sakte hain!`)
+      : (sup && sup.is_online
+        ? `✅ Your inquiry has been submitted, ${flow.answers.Name}! Our support team is online, and you can also continue asking me anything about **events, exhibitions, branding, or our blog guides** right here.`
+        : `✅ Your inquiry has been submitted, ${flow.answers.Name}! Our Sector 48 Gurugram team will reach out to you on ${flow.answers.Phone} shortly.\n\nIn the meantime, feel free to ask me any question about **events, exhibitions, site branding, RWA activations, or our 100+ blogs** right here!`);
+
+    await appendMessage(doneMsg, "bot");
+    userInput.disabled = false;
+    userInput.placeholder = lang === "hi" ? "Koi bhi sawaal poochhein ya message likhein..." : "Ask any question or send a message...";
+    submitting = false;
+    renderChips();
+  };
+
+  const handleUserInputText = async (rawValue) => {
+    if (submitting) return;
+    const value = String(rawValue || "").trim();
+    if (!value) return;
+
+    userInput.value = "";
+
+    // Always detect language preference dynamically from user input
+    const cfg = bridge.getChatbotConfig();
+    flow.lang = aiEngine.detectLanguage(value, flow.lang, cfg.autoHinglish !== false);
+    saveFlowState();
+
+    // Post-completion OR free Q&A chat: Anuj ALWAYS answers using blogs, articles, Q&A, and previous messages!
+    if (flow.completed || flow.stepIndex >= STEPS.length) {
+      await appendMessage(value, "visitor");
+      const sup = bridge.getSupportStatusLocal();
+      if (flow.aiPausedForHuman && sup && sup.is_online) {
+        await syncSessionToStores("live_support");
+        return;
+      }
+      await syncSessionToStores("active");
+      await answerVisitorQuery(value);
+      renderChips();
+      return;
+    }
+
+    const step = STEPS[flow.stepIndex];
+
+    // If user asks a real question / greets instead of answering the lead step, answer like a smart assistant!
+    if (looksLikeQuestionOrSmallTalk(value, step.key)) {
+      await appendMessage(value, "visitor");
+      await answerVisitorQuery(value);
+      const nudge = flow.lang === "hi"
+        ? (step.key === "Name"
+          ? "Agar aap quick quote ya consultation chahte hain, toh apna **poora naam** bhi share kar sakte hain (ya koi aur sawaal poochhein)!"
+          : `Whenever ready, aap apna **${step.key}** share karein taaki hum aapki consultation continue kar sakein.`)
+        : (step.key === "Name"
+          ? "Whenever you're ready for a custom quote, just share your **full name** — or ask me another question!"
+          : `Whenever you're ready, share your **${step.key}** to continue your quick consultation — or keep asking questions!`);
+      await appendMessage(nudge, "bot");
+      renderChips();
+      return;
+    }
+
+    const validator = flow.lang === "hi" && typeof step.validateHi === "function" ? step.validateHi : step.validateEn;
+    if (typeof validator === "function") {
+      const err = validator(value);
+      if (err) {
+        await appendMessage(value, "visitor");
+        await showTyping(240);
+        await appendMessage(err, "bot");
+        return;
+      }
+    }
+
+    flow.answers[step.key] = value;
+    await appendMessage(value, "visitor");
+    flow.stepIndex++;
+    saveFlowState();
+    await syncSessionToStores("active");
+
+    if (flow.stepIndex < STEPS.length) {
+      await askCurrentStep();
+    } else {
+      await submitToGoogleSheetAndCrm();
+    }
+  };
+
+  const startNewConversation = async () => {
+    sessionId = `chat-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    localStorage.setItem(M4M_VISITOR_CHAT_ID_KEY, sessionId);
+    flow = { sessionId, stepIndex: 0, completed: false, lang: "en", sessionStatus: "active", aiPausedForHuman: false, answers: { sheetName: "ChatBOT" } };
+    saveFlowState();
+    renderMessages();
+    renderChips();
+    await askCurrentStep();
+  };
+
+  const syncRemoteMessages = async () => {
+    if (!bridge.getPublicSupabaseConfig()) return;
+    const remote = await bridge.sbRest(
+      `chat_messages?session_id=eq.${encodeURIComponent(sessionId)}&order=created_at.asc`,
+      { sessionToken }
+    );
+    if (Array.isArray(remote) && remote.length) {
+      const normalized = remote.map(r => ({
+        id: r.id,
+        sessionId: r.session_id,
+        sender: r.sender,
+        senderName: r.sender_name,
+        message: r.message,
+        createdAt: r.created_at
+      }));
+      const cur = bridge.getChatMessages(sessionId);
+      if (normalized.length !== cur.length) {
+        const latestSupport = [...normalized].reverse().find(m => m.sender === "support");
+        if (latestSupport && !cur.some(c => c.id === latestSupport.id)) {
+          flow.aiPausedForHuman = true;
+          flow.sessionStatus = "live_support";
+          saveFlowState();
+        }
+        bridge.saveChatMessages(sessionId, normalized);
+        renderMessages();
+        renderChips();
+      }
+    }
+  };
+
+  const startPolling = () => {
+    clearInterval(pollTimer);
+    pollTimer = setInterval(async () => {
+      if (!chatBox.classList.contains("m4m-chat-open")) return;
+      await refreshPresenceUi();
+      await bridge.fetchChatbotKnowledgeLive();
+      await syncRemoteMessages();
+    }, 3500);
+  };
+
+  toggleBtn.addEventListener("click", async () => {
+    const opening = !chatBox.classList.contains("m4m-chat-open");
+    chatBox.classList.toggle("m4m-chat-open");
+    if (opening) {
+      await Promise.all([
+        refreshPresenceUi(),
+        bridge.fetchChatbotKnowledgeLive(),
+        aiEngine.ensureBotKnowledgeLoaded(),
+        aiEngine.ensureBlogsLoaded()
+      ]);
+      renderMessages();
+      renderChips();
+      if (bridge.getChatMessages(sessionId).length === 0) {
+        await askCurrentStep();
+      } else {
+        await syncRemoteMessages();
+      }
+      startPolling();
+      userInput.focus();
+    } else {
+      clearInterval(pollTimer);
+    }
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      chatBox.classList.remove("m4m-chat-open");
+      clearInterval(pollTimer);
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", startNewConversation);
+  }
+
+  chatForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    handleUserInputText(userInput.value);
+  });
+
+  // Real-time sync when CRM Support replies or updates Chatbot training
+  bridge.subscribe((evt) => {
+    if (evt && evt.type === "support_status") {
+      refreshPresenceUi();
+      renderChips();
+    }
+    if (evt && evt.type === "chatbot_knowledge") {
+      syncProfileUi();
+      refreshPresenceUi();
+    }
+    if (!evt || evt.type === "chat_updated" || evt.type === "storage") {
+      const latestMsgs = bridge.getChatMessages(sessionId);
+      const last = latestMsgs.length ? latestMsgs[latestMsgs.length - 1] : null;
+      if (last && last.sender === "support") {
+        flow.aiPausedForHuman = true;
+        saveFlowState();
+        renderChips();
+      }
+      renderMessages();
+    }
+  });
+
+  bridge.fetchChatbotKnowledgeLive().then(syncProfileUi);
+  refreshPresenceUi();
+}
 

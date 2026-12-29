@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M4M Private CRM | Leads, Live Support Chat &amp; Blog Manager</title>
+  <meta name="description" content="Internal Media 4 Masscomm Pvt. Ltd. CRM dashboard for lead pipeline tracking, live visitor support chat, chat history, and blog management." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#CFB27A" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="202x202" href="img/favicon.png" />
+  <link rel="shortcut icon" type="image/x-icon" href="img/favicon.ico" />
+  <link rel="apple-touch-icon" href="img/favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            amber: {
+              200: '#f0dfc0',
+              300: '#e2cca0',
+              400: '#cfb27a',
+              500: '#bfa065',
+              600: '#9e814b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body id="top" class="bg-black text-zinc-100 antialiased selection:bg-amber-400 selection:text-black min-h-screen">
+
+  <!-- Minimal Internal Top Bar (No Public Site Indexing) -->
+  <header class="sticky top-0 z-40 bg-black/90 backdrop-blur-md border-b gold-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="img/logo.webp" alt="Media 4 Masscomm" class="h-10 w-auto object-contain shrink-0" />
+        <div class="min-w-0">
+          <div class="font-display text-sm sm:text-base font-bold gold-gradient-text truncate">M4M Private CRM</div>
+          <div class="text-[11px] text-zinc-400 hidden sm:block">Leads Pipeline • Live Support Chat • Blog Operations</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="../index.html" class="px-3.5 py-1.5 rounded-full border gold-border text-xs text-amber-300 hover:bg-amber-400 hover:text-black transition">
+          Public Site ↗
+        </a>
+        <button type="button" id="crmLogoutBtn" class="hidden px-3.5 py-1.5 rounded-full border border-red-400/50 text-xs text-red-300 hover:bg-red-500/20 transition">
+          Lock CRM
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ==================== 1. CRM LOGIN GATE ==================== -->
+    <section id="crmLoginSection" class="py-10">
+      <div class="max-w-md mx-auto bg-zinc-900/80 border gold-border rounded-2xl p-7 sm:p-8 gold-glow space-y-5">
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-full border gold-border bg-amber-400/10 text-amber-300 flex items-center justify-center mx-auto mb-3 font-display font-bold text-lg">
+            CRM
+          </div>
+          <h1 class="font-display text-2xl font-bold gold-gradient-text">M4M Command Center</h1>
+          <p class="text-zinc-400 text-xs mt-1">Leads, Live Visitor Support &amp; Editorial Control</p>
+        </div>
+
+        <div id="crmAuthNoticeBox" class="p-3 rounded-xl bg-amber-400/10 border border-amber-400/30 text-amber-200/90 text-[11px] leading-relaxed">
+          <strong>Local Mode Notice:</strong> Without Supabase connected, CRM reads browser storage only (same browser). Connect Supabase below for live cross-device Support Chat &amp; cloud Leads/Blog sync.
+        </div>
+
+        <div id="crmLoginError" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-400/40 text-red-300 text-xs">
+          Invalid credentials. Please try again.
+        </div>
+
+        <form id="crmLoginForm" class="space-y-4">
+          <div>
+            <label id="crmUserLabel" for="crmUsername" class="block text-xs uppercase tracking-wider text-zinc-400 mb-1.5">Username</label>
+            <input type="text" id="crmUsername" required autocomplete="username" placeholder="Enter admin username or email"
+              class="w-full bg-black/75 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div>
+            <label for="crmPassword" class="block text-xs uppercase tracking-wider text-zinc-400 mb-1.5">Password</label>
+            <input type="password" id="crmPassword" required autocomplete="current-password" placeholder="Enter password"
+              class="w-full bg-black/75 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <button type="submit" id="crmLoginSubmitBtn"
+            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-sm hover:brightness-110 transition">
+            Unlock CRM Dashboard
+          </button>
+        </form>
+
+        <details class="bg-black/50 border border-zinc-800 rounded-xl p-4">
+          <summary class="text-xs font-semibold text-amber-300 cursor-pointer">
+            Connect Supabase (Required for Live Visitor Chat &amp; Multi-Device CRM)
+          </summary>
+          <div class="mt-3 space-y-2.5">
+            <input type="url" id="crmSbUrl" placeholder="https://your-project.supabase.co"
+              class="w-full bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+            <input type="text" id="crmSbAnonKey" placeholder="Supabase Public Anon Key (never service_role)"
+              class="w-full bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+            <div class="flex gap-2">
+              <button type="button" id="crmSbSaveBtn"
+                class="flex-1 py-2 rounded-lg bg-amber-400 text-black font-semibold text-xs hover:brightness-110 transition">
+                Save Connection
+              </button>
+              <button type="button" id="crmSbClearBtn"
+                class="px-3 py-2 rounded-lg border border-zinc-700 text-zinc-300 text-xs hover:border-red-400 hover:text-red-300 transition">
+                Disconnect
+              </button>
+            </div>
+            <p id="crmSbStatus" class="text-[11px] text-zinc-400 hidden"></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== 2. UNLOCKED CRM WORKSPACE ==================== -->
+    <section id="crmDashboard" class="hidden space-y-6">
+
+      <!-- Top Presence & Tab Strip -->
+      <div class="bg-zinc-900/75 border gold-border rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 gold-glow">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-crm-tab="leads"
+            class="crm-tab-btn px-4 py-2 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-xs sm:text-sm">
+            📋 Leads &amp; Status
+          </button>
+          <button type="button" data-crm-tab="chat"
+            class="crm-tab-btn px-4 py-2 rounded-xl border gold-border text-amber-300 font-semibold text-xs sm:text-sm hover:bg-amber-400/10 transition">
+            💬 Live Support &amp; Chat History <span id="crmWaitingBadge" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-emerald-500 text-black text-[10px] font-bold">0</span>
+          </button>
+          <button type="button" data-crm-tab="blogs"
+            class="crm-tab-btn px-4 py-2 rounded-xl border gold-border text-amber-300 font-semibold text-xs sm:text-sm hover:bg-amber-400/10 transition">
+            ✍️ Blog Manager
+          </button>
+          <button type="button" data-crm-tab="chatbot"
+            class="crm-tab-btn px-4 py-2 rounded-xl border gold-border text-amber-300 font-semibold text-xs sm:text-sm hover:bg-amber-400/10 transition">
+            🤖 Chatbot Settings &amp; Training
+          </button>
+        </div>
+
+        <!-- Support Team Online Toggle -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input type="text" id="crmAgentName" value="M4M Support Team" placeholder="Support Agent Name"
+            class="bg-black/75 border gold-border rounded-lg px-3 py-1.5 text-xs text-white w-40 focus:outline-none focus:border-amber-400" />
+          <button type="button" id="crmToggleOnlineBtn"
+            class="px-4 py-2 rounded-xl border border-zinc-600 bg-zinc-950 text-zinc-300 text-xs font-semibold transition">
+            ⚫ Support Offline (Click to Go Live)
+          </button>
+          <button type="button" id="crmRefreshBtn" title="Refresh Leads & Chats"
+            class="px-3 py-2 rounded-xl border gold-border text-amber-300 text-xs hover:bg-amber-400 hover:text-black transition">
+            Sync ↻
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-zinc-900/65 border gold-border rounded-2xl p-4 sm:p-5">
+          <div class="text-xs text-zinc-400 uppercase tracking-wider">Total Captured Leads</div>
+          <div id="kpiTotalLeads" class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text mt-1">0</div>
+          <div id="kpiLeadSources" class="text-[11px] text-zinc-500 mt-1">ChatBOT / Contact / Career</div>
+        </div>
+        <div class="bg-zinc-900/65 border gold-border rounded-2xl p-4 sm:p-5">
+          <div class="text-xs text-zinc-400 uppercase tracking-wider">New Inquiries</div>
+          <div id="kpiNewLeads" class="font-display text-2xl sm:text-3xl font-bold text-amber-300 mt-1">0</div>
+          <div class="text-[11px] text-zinc-500 mt-1">Pending first follow-up</div>
+        </div>
+        <div class="bg-zinc-900/65 border gold-border rounded-2xl p-4 sm:p-5">
+          <div class="text-xs text-zinc-400 uppercase tracking-wider">Saved Chat Threads</div>
+          <div id="kpiTotalChats" class="font-display text-2xl sm:text-3xl font-bold text-emerald-400 mt-1">0</div>
+          <div id="kpiWaitingChats" class="text-[11px] text-zinc-500 mt-1">0 waiting for support</div>
+        </div>
+        <div class="bg-zinc-900/65 border gold-border rounded-2xl p-4 sm:p-5">
+          <div class="text-xs text-zinc-400 uppercase tracking-wider">Published Blogs</div>
+          <div id="kpiTotalBlogs" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">0</div>
+          <div id="kpiDraftBlogs" class="text-[11px] text-zinc-500 mt-1">0 drafts</div>
+        </div>
+      </div>
+
+      <!-- Status Feedback Banner -->
+      <div id="crmStatusBanner" class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs"></div>
+
+      <!-- ==================== TAB 1: LEADS & STATUS ==================== -->
+      <div id="crmTabLeads" class="crm-tab-panel space-y-4">
+        <div class="bg-zinc-900/70 border gold-border rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <input type="search" id="crmLeadSearch" placeholder="Search name, phone, email, company, city..."
+                class="bg-black/75 border gold-border rounded-xl px-4 py-2 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 w-full sm:w-64" />
+              <select id="crmSourceFilter"
+                class="bg-black/75 border gold-border rounded-xl px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-amber-400">
+                <option value="all">All Sources</option>
+                <option value="ChatBOT">ChatBOT</option>
+                <option value="Contact">Contact Form</option>
+                <option value="Career">Career Form</option>
+                <option value="Manual">Manual</option>
+              </select>
+              <select id="crmStatusFilter"
+                class="bg-black/75 border gold-border rounded-xl px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-amber-400">
+                <option value="all">All Statuses</option>
+                <option value="New">New</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Qualified">Qualified</option>
+                <option value="Proposal Sent">Proposal Sent</option>
+                <option value="Won">Won</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="crmAddLeadBtn"
+                class="px-4 py-2 rounded-xl bg-amber-400 text-black font-semibold text-xs hover:brightness-110 transition">
+                + Add Lead
+              </button>
+              <button type="button" id="crmExportCsvBtn"
+                class="px-4 py-2 rounded-xl border gold-border text-amber-300 font-semibold text-xs hover:bg-amber-400 hover:text-black transition">
+                Export CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b gold-border text-amber-300 uppercase text-[11px] tracking-wider">
+                  <th class="py-3 px-3">Date &amp; Source</th>
+                  <th class="py-3 px-3">Lead &amp; Company</th>
+                  <th class="py-3 px-3">Phone &amp; Email</th>
+                  <th class="py-3 px-3">Service &amp; City</th>
+                  <th class="py-3 px-3">Status</th>
+                  <th class="py-3 px-3">Internal Notes</th>
+                  <th class="py-3 px-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="crmLeadsTbody" class="divide-y divide-zinc-800/80"></tbody>
+            </table>
+          </div>
+          <p id="crmLeadsEmpty" class="hidden text-center py-10 text-zinc-400 text-xs">
+            No leads found matching your filters yet. Submissions from the Chatbot, Contact form, and Career page appear here automatically.
+          </p>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 2: LIVE SUPPORT & CHAT HISTORY ==================== -->
+      <div id="crmTabChat" class="crm-tab-panel hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+          <!-- Left: Conversation Threads -->
+          <div class="lg:col-span-4 bg-zinc-900/70 border gold-border rounded-2xl p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-display text-base font-bold gold-gradient-text">Visitor Conversations</h2>
+              <select id="crmChatFilter" class="bg-black/75 border gold-border rounded-lg px-2.5 py-1 text-xs text-zinc-300">
+                <option value="all">All Chats</option>
+                <option value="waiting_support">Needs Reply</option>
+                <option value="live_support">Live Support</option>
+              </select>
+            </div>
+            <div id="crmChatSessionList" class="space-y-2 max-h-[520px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Right: Live Message Thread + Reply Composer -->
+          <div class="lg:col-span-8 bg-zinc-900/70 border gold-border rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[540px]">
+            <div id="crmChatHeader" class="pb-3 border-b gold-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 id="crmActiveChatName" class="font-display text-lg font-bold text-white">Select a conversation</h3>
+                <p id="crmActiveChatMeta" class="text-xs text-zinc-400 mt-0.5">Visitor contact info and inquiry details will appear here.</p>
+              </div>
+              <div id="crmActiveChatControls" class="hidden flex items-center gap-2">
+                <button type="button" id="crmMarkResolvedBtn" class="px-3 py-1.5 rounded-lg border gold-border text-xs text-amber-300 hover:bg-amber-400 hover:text-black transition">
+                  Mark Closed
+                </button>
+              </div>
+            </div>
+
+            <div id="crmChatHistoryBox" class="flex-1 my-4 p-4 rounded-xl bg-black/70 border border-zinc-800 space-y-3 max-h-[380px] overflow-y-auto flex flex-col">
+              <p class="text-zinc-500 text-xs text-center my-auto">Select any chat thread on the left to read full saved chat history or reply live.</p>
+            </div>
+
+            <!-- Support Pre-Reply Quick Templates -->
+            <div id="crmChatMacrosBar" class="mb-2.5 flex flex-wrap items-center gap-1.5"></div>
+
+            <form id="crmReplyForm" class="flex items-center gap-2.5">
+              <input type="text" id="crmReplyInput" disabled placeholder="Select a conversation to reply live..."
+                class="flex-1 bg-black/80 border gold-border rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400" />
+              <button type="submit" id="crmReplySendBtn" disabled
+                class="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-xs sm:text-sm hover:brightness-110 transition disabled:opacity-40">
+                Send Live Reply
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 3: BLOG MANAGER ==================== -->
+      <div id="crmTabBlogs" class="crm-tab-panel hidden space-y-4">
+        <div class="bg-zinc-900/70 border gold-border rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <input type="search" id="crmBlogSearch" placeholder="Search 100+ blogs by title or category..."
+                class="bg-black/75 border gold-border rounded-xl px-4 py-2 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 w-full sm:w-64" />
+              <select id="crmBlogStatusFilter" class="bg-black/75 border gold-border rounded-xl px-3 py-2 text-xs text-zinc-300">
+                <option value="all">All Posts</option>
+                <option value="published">Published</option>
+                <option value="draft">Drafts</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="workbench.html"
+                class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-xs hover:brightness-110 transition">
+                + Write / Edit Full SEO Blog in Workbench ↗
+              </a>
+              <button type="button" id="crmRebuildBtn"
+                class="px-4 py-2 rounded-xl border border-emerald-400/50 text-emerald-300 text-xs font-semibold hover:bg-emerald-500/20 transition">
+                Trigger Live Rebuild
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b gold-border text-amber-300 uppercase text-[11px] tracking-wider">
+                  <th class="py-3 px-3">Date &amp; Status</th>
+                  <th class="py-3 px-3">Article Title &amp; Slug</th>
+                  <th class="py-3 px-3">Category</th>
+                  <th class="py-3 px-3">Author</th>
+                  <th class="py-3 px-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="crmBlogsTbody" class="divide-y divide-zinc-800/80"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 4: CHATBOT SETTINGS & TRAINING ==================== -->
+      <div id="crmTabChatbot" class="crm-tab-panel hidden space-y-5">
+
+        <!-- 4A. Bot Profile & Behavior Settings + Live Simulator -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <form id="crmBotConfigForm" class="lg:col-span-7 bg-zinc-900/70 border gold-border rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <img id="crmBotAvatarPreview" src="img/chatbots.webp" alt="Anuj" class="w-14 h-14 rounded-full object-contain bg-transparent" />
+                <div>
+                  <h2 class="font-display text-lg font-bold gold-gradient-text">Chatbot Identity &amp; Language Settings</h2>
+                  <p class="text-[11px] text-zinc-400">Replies in English first; switches automatically to Hinglish when visitor uses Hinglish.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div>
+                <label for="crmBotNameInput" class="block text-zinc-400 mb-1">Bot Name</label>
+                <input type="text" id="crmBotNameInput" value="Anuj" required class="w-full bg-black/80 border gold-border rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400" />
+              </div>
+              <div>
+                <label for="crmBotRoleInput" class="block text-zinc-400 mb-1">Role / Title</label>
+                <input type="text" id="crmBotRoleInput" value="Event &amp; Branding Specialist" class="w-full bg-black/80 border gold-border rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400" />
+              </div>
+              <div>
+                <label for="crmBotAvatarInput" class="block text-zinc-400 mb-1">Profile Image Path</label>
+                <input type="text" id="crmBotAvatarInput" value="img/chatbots.webp" class="w-full bg-black/80 border gold-border rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label for="crmBotWelcomeEn" class="block text-zinc-400 mb-1">Default Welcome (English First)</label>
+                <textarea id="crmBotWelcomeEn" rows="3" class="w-full bg-black/80 border gold-border rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400"></textarea>
+              </div>
+              <div>
+                <label for="crmBotWelcomeHi" class="block text-zinc-400 mb-1">Hinglish Welcome Message</label>
+                <textarea id="crmBotWelcomeHi" rows="3" class="w-full bg-black/80 border gold-border rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400"></textarea>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-5 text-xs text-zinc-300">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="crmBotReadBlogsChk" checked class="accent-amber-400" />
+                <span>Read &amp; answer from all <strong id="crmIndexedBlogsCount" class="text-amber-300">100</strong> Website Blogs</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="crmBotAutoHinglishChk" checked class="accent-amber-400" />
+                <span>Auto-detect Hinglish queries &amp; reply in Hinglish</span>
+              </label>
+            </div>
+
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-xs hover:brightness-110 transition">
+              Save Chatbot Profile &amp; Settings
+            </button>
+          </form>
+
+          <!-- Live Query Simulator -->
+          <div class="lg:col-span-5 bg-zinc-900/70 border gold-border rounded-2xl p-5 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <h3 class="font-display text-base font-bold gold-gradient-text">Test Anuj Bot Live</h3>
+              <p class="text-[11px] text-zinc-400">Test English or Hinglish queries against your Blogs, Trained Q&amp;As, and Imported Articles before saving.</p>
+              <form id="crmBotSimForm" class="flex gap-2 pt-1">
+                <input type="text" id="crmBotSimInput" placeholder="e.g. mujhe event ke bare me janna hai"
+                  class="flex-1 bg-black/80 border gold-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-amber-400 text-black font-semibold text-xs hover:brightness-110 transition">
+                  Test
+                </button>
+              </form>
+            </div>
+            <div id="crmBotSimMeta" class="hidden text-[11px] text-amber-300 font-medium"></div>
+            <div id="crmBotSimOutput" class="flex-1 min-h-[140px] max-h-[210px] overflow-y-auto p-3.5 rounded-xl bg-black/75 border border-zinc-800 text-xs text-zinc-300 leading-relaxed whitespace-pre-wrap">Ask a sample question above to preview Anuj's exact response, language detection, and matched knowledge source...</div>
+          </div>
+        </div>
+
+        <!-- 4B. Q&A Training (One-by-One + Excel / CSV Import) -->
+        <div class="bg-zinc-900/70 border gold-border rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-display text-base font-bold gold-gradient-text">Q&amp;A Knowledge Training (<span id="crmQaCount">0</span> Pairs)</h3>
+              <p class="text-[11px] text-zinc-400">Add Question &amp; Answer one by one or bulk import Excel (<code>.xlsx</code>, <code>.xls</code>) / <code>.csv</code> sheets.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-semibold cursor-pointer hover:bg-emerald-500/30 transition">
+                📥 Import Excel / CSV
+                <input type="file" id="crmQaFileInput" accept=".xlsx,.xls,.csv,.tsv" class="hidden" />
+              </label>
+              <button type="button" id="crmDownloadQaTemplateBtn" class="px-3.5 py-2 rounded-xl border gold-border text-amber-300 text-xs font-semibold hover:bg-amber-400 hover:text-black transition">
+                Sample CSV Template
+              </button>
+              <button type="button" id="crmExportQaCsvBtn" class="px-3.5 py-2 rounded-xl border border-zinc-700 text-zinc-300 text-xs hover:border-amber-400 transition">
+                Export Q&amp;As CSV
+              </button>
+              <button type="button" id="crmResetQaDefaultsBtn" class="px-3.5 py-2 rounded-xl border border-zinc-700 text-zinc-300 text-xs hover:border-amber-400 transition">
+                Restore Default Q&amp;As
+              </button>
+            </div>
+          </div>
+
+          <form id="crmQaForm" class="p-4 rounded-xl bg-black/60 border border-zinc-800 space-y-3 text-xs">
+            <input type="hidden" id="crmQaEditId" value="" />
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+              <div class="md:col-span-2">
+                <input type="text" id="crmQaQuestion" required placeholder="Question / Intent (e.g. What is the cost of exhibition stall fabrication?)"
+                  class="w-full bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-white" />
+              </div>
+              <div>
+                <input type="text" id="crmQaKeywords" placeholder="Keywords (cost, stall, booth, kharcha)"
+                  class="w-full bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-white" />
+              </div>
+              <div>
+                <input type="text" id="crmQaCategory" value="General" placeholder="Category (Event, Exhibition, Pricing...)"
+                  class="w-full bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-white" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <textarea id="crmQaAnswerEn" rows="2" required placeholder="Answer in English (Required)"
+                class="w-full bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-white"></textarea>
+              <textarea id="crmQaAnswerHi" rows="2" placeholder="Answer in Hinglish (Optional — used when visitor asks in Hinglish)"
+                class="w-full bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-white"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <input type="text" id="crmQaLink" placeholder="Optional Related Link (e.g. service.html or blog/how-to-plan-an-event-ultimate-event-planning-guide/)"
+                class="flex-1 min-w-[240px] bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-white" />
+              <div class="flex items-center gap-2">
+                <button type="button" id="crmQaCancelEditBtn" class="hidden px-3 py-2 rounded-lg border border-zinc-700 text-zinc-300">Cancel Edit</button>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-amber-400 text-black font-semibold hover:brightness-110 transition">
+                  + Save Q&amp;A Pair
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="overflow-x-auto max-h-[320px] overflow-y-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b gold-border text-amber-300 uppercase text-[10px] tracking-wider">
+                  <th class="py-2.5 px-3">Question &amp; Keywords</th>
+                  <th class="py-2.5 px-3">English Answer</th>
+                  <th class="py-2.5 px-3">Hinglish Answer</th>
+                  <th class="py-2.5 px-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="crmQaTbody" class="divide-y divide-zinc-800/80"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4C. Custom Training Articles Importer -->
+        <div class="bg-zinc-900/70 border gold-border rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-display text-base font-bold gold-gradient-text">Trained Articles &amp; Knowledge Docs (<span id="crmArticlesCount">0</span> Custom + <span id="crmBlogsAutoCount">100</span> Website Blogs)</h3>
+              <p class="text-[11px] text-zinc-400">Add extra SOPs, company docs, case studies, or import articles via <code>.xlsx</code>, <code>.csv</code>, <code>.txt</code>, or <code>.md</code>.</p>
+            </div>
+            <label class="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-semibold cursor-pointer hover:bg-emerald-500/30 transition w-fit">
+              📄 Import Articles (Excel / CSV / TXT / MD)
+              <input type="file" id="crmArticleFileInput" accept=".xlsx,.xls,.csv,.txt,.md" class="hidden" />
+            </label>
+          </div>
+
+          <form id="crmArticleForm" class="p-4 rounded-xl bg-black/60 border border-zinc-800 space-y-3 text-xs">
+            <input type="hidden" id="crmArticleEditId" value="" />
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <input type="text" id="crmArticleTitle" required placeholder="Article / Guide Title"
+                class="bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-white" />
+              <input type="text" id="crmArticleKeywords" placeholder="Tags / Keywords"
+                class="bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-white" />
+              <input type="text" id="crmArticleUrl" placeholder="Optional Link (e.g. work.html)"
+                class="bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-white" />
+            </div>
+            <textarea id="crmArticleContent" rows="4" required placeholder="Paste article content, process steps, pricing guidelines, or FAQs for Anuj to read..."
+              class="w-full bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-white"></textarea>
+            <div class="flex justify-end gap-2">
+              <button type="button" id="crmArticleCancelEditBtn" class="hidden px-3 py-2 rounded-lg border border-zinc-700 text-zinc-300">Cancel Edit</button>
+              <button type="submit" class="px-4 py-2 rounded-lg bg-amber-400 text-black font-semibold hover:brightness-110 transition">
+                + Save Training Article
+              </button>
+            </div>
+          </form>
+
+          <div id="crmArticlesList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- 4D. Support Team Pre-Reply Message Macros -->
+        <div class="bg-zinc-900/70 border gold-border rounded-2xl p-5 space-y-4">
+          <div>
+            <h3 class="font-display text-base font-bold gold-gradient-text">Live Support Pre-Reply Message Templates (<span id="crmMacrosCount">0</span>)</h3>
+            <p class="text-[11px] text-zinc-400">One-click canned reply messages shown inside the Live Support Chat box for quick team responses.</p>
+          </div>
+          <form id="crmMacroForm" class="p-4 rounded-xl bg-black/60 border border-zinc-800 space-y-3 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <input type="text" id="crmMacroLabel" required placeholder="Short Button Label (e.g. Ask Venue & Date)"
+                class="bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-white" />
+              <input type="text" id="crmMacroText" required placeholder="Full pre-reply message text..."
+                class="md:col-span-2 bg-zinc-950 border gold-border rounded-lg px-3 py-2 text-white" />
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-4 py-2 rounded-lg bg-amber-400 text-black font-semibold hover:brightness-110 transition">
+                + Add Pre-Reply Message
+              </button>
+            </div>
+          </form>
+          <div id="crmMacrosList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Optional Public Snippet Helper when Supabase Connected -->
+      <div id="crmPublicSnippetBox" class="hidden bg-zinc-900/65 border gold-border rounded-2xl p-4 sm:p-5 text-xs space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-semibold text-amber-300">Cross-Device Live Support &amp; Lead Capture Snippet (for <code>asset/js/script.js</code>)</span>
+          <button type="button" id="crmCopySnippetBtn" class="px-3 py-1 rounded-lg bg-amber-400 text-black font-semibold hover:brightness-110">
+            Copy Config Snippet
+          </button>
+        </div>
+        <pre id="crmSnippetPre" class="p-3 rounded-xl bg-black/80 border border-zinc-800 text-zinc-300 overflow-x-auto"></pre>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Manual Add Lead Modal -->
+  <div id="crmAddLeadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="w-full max-w-lg bg-zinc-950 border gold-border rounded-2xl p-6 gold-glow space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-xl font-bold gold-gradient-text">Add New Lead</h3>
+        <button type="button" id="crmCloseAddModalBtn" class="text-amber-300 hover:text-amber-200 font-bold">✕</button>
+      </div>
+      <form id="crmAddLeadForm" class="space-y-3 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="text" name="name" required placeholder="Full Name" class="bg-black border gold-border rounded-xl px-3.5 py-2.5 text-white" />
+          <input type="tel" name="phone" required placeholder="Phone / WhatsApp" class="bg-black border gold-border rounded-xl px-3.5 py-2.5 text-white" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="email" name="email" placeholder="Email Address" class="bg-black border gold-border rounded-xl px-3.5 py-2.5 text-white" />
+          <input type="text" name="company" placeholder="Company / Brand" class="bg-black border gold-border rounded-xl px-3.5 py-2.5 text-white" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <select name="service" class="bg-black border gold-border rounded-xl px-3.5 py-2.5 text-zinc-200">
+            <option value="Event">Event</option>
+            <option value="Exhibition">Exhibition</option>
+            <option value="Site Branding">Site Branding</option>
+            <option value="Out Door Branding">Out Door Branding</option>
+            <option value="RWA Activities">RWA Activities</option>
+          </select>
+          <input type="text" name="city" placeholder="City" class="bg-black border gold-border rounded-xl px-3.5 py-2.5 text-white" />
+        </div>
+        <textarea name="notes" rows="2" placeholder="Initial discussion notes..." class="w-full bg-black border gold-border rounded-xl px-3.5 py-2.5 text-white"></textarea>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold">
+          Save Lead to CRM
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.full.min.js" defer></script>
+  <script src="js/blog-engine.js" defer></script>
+  <script src="js/blog-data.js" defer></script>
+  <script src="js/workbench-supabase.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/crm.js" defer></script>
+</body>
+
+</html>
+

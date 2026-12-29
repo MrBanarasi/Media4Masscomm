@@ -409,11 +409,31 @@
     const kwParts = [post.focusKeyword, post.secondaryKeywords].filter(Boolean);
     const keywordsMeta = kwParts.join(", ");
 
-    const related = (allPosts || [])
-      .map(normalizePost)
-      .filter(p => p.status === "published" && p.slug !== post.slug)
-      .sort((a, b) => (a.category === post.category ? -1 : 1) - (b.category === post.category ? -1 : 1))
-      .slice(0, 3);
+    const allPublished = (allPosts || []).map(normalizePost).filter(p => p.status === "published");
+    const myGlobalIdx = allPublished.findIndex(p => p.slug === post.slug);
+    const sameCat = allPublished.filter(p => p.category === post.category);
+    const myCatIdx = sameCat.findIndex(p => p.slug === post.slug);
+
+    const relatedCandidates = [];
+    if (sameCat.length > 1 && myCatIdx !== -1) {
+      relatedCandidates.push(sameCat[(myCatIdx + 1) % sameCat.length]);
+      if (sameCat.length > 2) relatedCandidates.push(sameCat[(myCatIdx + 2) % sameCat.length]);
+    }
+    if (allPublished.length > 1 && myGlobalIdx !== -1) {
+      for (let offset = 1; offset < allPublished.length && relatedCandidates.length < 5; offset++) {
+        relatedCandidates.push(allPublished[(myGlobalIdx + offset) % allPublished.length]);
+      }
+    }
+
+    const seenRel = new Set([post.slug]);
+    const related = [];
+    for (const cand of relatedCandidates) {
+      if (cand && !seenRel.has(cand.slug)) {
+        seenRel.add(cand.slug);
+        related.push(cand);
+        if (related.length === 3) break;
+      }
+    }
 
     const relatedHtml = related.map(r => `
       <article class="bg-zinc-900/75 border gold-border rounded-2xl overflow-hidden flex flex-col justify-between hover:border-amber-400 transition">
@@ -709,7 +729,7 @@ ${keywordsMeta ? `  <meta name="keywords" content="${escapeHtml(keywordsMeta)}" 
   }
 
   function generateRobotsTxt() {
-    return `User-agent: *\nAllow: /\nDisallow: /asset/workbench.html\n\nSitemap: ${SITE_BASE_URL}/sitemap.xml\n`;
+    return `User-agent: *\nAllow: /\nDisallow: /asset/workbench.html\nDisallow: /asset/crm.html\n\nSitemap: ${SITE_BASE_URL}/sitemap.xml\n`;
   }
 
   // Pure-JS CRC32 + Uncompressed ZIP Archive Builder (zero external dependencies)

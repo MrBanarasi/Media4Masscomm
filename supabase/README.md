@@ -22,5 +22,6 @@
 5. Deploy the Edge Function (`supabase functions deploy trigger-publish`) and set its server secrets:
    - `GITHUB_PUBLISH_PAT` = Fine-grained GitHub PAT (`Contents: Read & Write` on `mrbanarasi/Media4Masscomm`)
    - `GITHUB_REPO` = `mrbanarasi/Media4Masscomm`
-6. Open `asset/workbench.html` → expand **Optional Supabase Backend** → paste your **Supabase URL** and **public Anon Key** (safe for browser JS when RLS is enabled) → sign in with your Supabase admin email & password!
+6. Open the hidden CRM & Blog panel directly at `asset/crm.html` (or `asset/workbench.html`, neither linked in public navigation) → expand **Optional Supabase Backend** → paste your **Supabase URL** and **public Anon Key** (safe for browser JS when RLS is enabled) → sign in with your Supabase admin email & password!
+7. To enable **cross-device Live Support Chat & CRM Lead Sync** for all website visitors on GitHub Pages, copy your **Supabase Project URL** and **public Anon Key** into `M4M_CONFIG.supabasePublic` inside `asset/js/script.js`.
 

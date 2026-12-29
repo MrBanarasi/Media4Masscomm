@@ -210,6 +210,281 @@
     return data;
   }
 
+  // ---- Visitor Public Client (scoped by x-m4m-session header) ----
+  async function getVisitorClient(pubCfg, sessionToken) {
+    const cfg = pubCfg && pubCfg.url && pubCfg.anonKey ? pubCfg : getConfig();
+    if (!cfg) return null;
+    const mod = await import("https://esm.sh/@supabase/supabase-js@2");
+    return mod.createClient(cfg.url, cfg.anonKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: {
+        headers: sessionToken ? { "x-m4m-session": sessionToken } : {}
+      }
+    });
+  }
+
+  async function publicReadSupportStatus(pubCfg) {
+    try {
+      const client = await getVisitorClient(pubCfg, "");
+      if (!client) return null;
+      const { data, error } = await client.from("support_status").select("*").eq("id", "global").maybeSingle();
+      if (error) return null;
+      return data || null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function publicSubmitLead(pubCfg, lead) {
+    try {
+      const client = await getVisitorClient(pubCfg, "");
+      if (!client) return false;
+      const { error } = await client.from("crm_leads").insert({
+        id: lead.id,
+        source: lead.source || "ChatBOT",
+        status: lead.status || "New",
+        name: lead.name || "",
+        phone: lead.phone || "",
+        email: lead.email || "",
+        company: lead.company || "",
+        service: lead.service || "",
+        city: lead.city || "",
+        details: lead.details || "",
+        notes: lead.notes || "",
+        chat_session_id: lead.chatSessionId || ""
+      });
+      return !error;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function publicUpsertChatSession(pubCfg, session, sessionToken) {
+    try {
+      const client = await getVisitorClient(pubCfg, sessionToken);
+      if (!client) return false;
+      const { error } = await client.from("chat_sessions").upsert({
+        id: session.id,
+        session_token: sessionToken,
+        visitor_name: session.visitorName || "Website Visitor",
+        visitor_phone: session.visitorPhone || "",
+        visitor_email: session.visitorEmail || "",
+        visitor_company: session.visitorCompany || "",
+        visitor_city: session.visitorCity || "",
+        service: session.service || "",
+        status: session.status || "active",
+        unread_admin: Number(session.unreadAdmin || 0),
+        last_message: session.lastMessage || "",
+        last_message_at: session.lastMessageAt || new Date().toISOString(),
+        updated_at: new Date().toISOString()
+      }, { onConflict: "id" });
+      return !error;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function publicInsertChatMessage(pubCfg, msg, sessionToken) {
+    try {
+      const client = await getVisitorClient(pubCfg, sessionToken);
+      if (!client) return false;
+      const { error } = await client.from("chat_messages").insert({
+        id: msg.id,
+        session_id: msg.sessionId,
+        sender: msg.sender,
+        sender_name: msg.senderName || "",
+        message: msg.message,
+        created_at: msg.createdAt || new Date().toISOString()
+      });
+      return !error;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function publicFetchChatMessages(pubCfg, sessionId, sessionToken) {
+    try {
+      const client = await getVisitorClient(pubCfg, sessionToken);
+      if (!client) return null;
+      const { data, error } = await client
+        .from("chat_messages")
+        .select("*")
+        .eq("session_id", sessionId)
+        .order("created_at", { ascending: true });
+      if (error) return null;
+      return (data || []).map(r => ({
+        id: r.id,
+        sessionId: r.session_id,
+        sender: r.sender,
+        senderName: r.sender_name,
+        message: r.message,
+        createdAt: r.created_at
+      }));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  // ---- Admin CRM Operations (JWT + RLS blog_admins) ----
+  async function fetchLeads() {
+    const client = await getClient();
+    const { data, error } = await client.from("crm_leads").select("*").order("created_at", { ascending: false });
+    if (error) throw new Error(error.message);
+    return (data || []).map(r => ({
+      id: r.id,
+      source: r.source,
+      status: r.status,
+      name: r.name,
+      phone: r.phone,
+      email: r.email,
+      company: r.company,
+      service: r.service,
+      city: r.city,
+      details: r.details,
+      notes: r.notes,
+      chatSessionId: r.chat_session_id,
+      createdAt: r.created_at,
+      updatedAt: r.updated_at
+    }));
+  }
+
+  async function upsertLead(lead) {
+    const client = await getClient();
+    const { error } = await client.from("crm_leads").upsert({
+      id: lead.id,
+      source: lead.source || "Manual",
+      status: lead.status || "New",
+      name: lead.name || "",
+      phone: lead.phone || "",
+      email: lead.email || "",
+      company: lead.company || "",
+      service: lead.service || "",
+      city: lead.city || "",
+      details: lead.details || "",
+      notes: lead.notes || "",
+      chat_session_id: lead.chatSessionId || "",
+      updated_at: new Date().toISOString()
+    }, { onConflict: "id" });
+    if (error) throw new Error(error.message);
+  }
+
+  async function deleteLead(id) {
+    const client = await getClient();
+    const { error } = await client.from("crm_leads").delete().eq("id", id);
+    if (error) throw new Error(error.message);
+  }
+
+  async function fetchChatSessions() {
+    const client = await getClient();
+    const { data, error } = await client
+      .from("chat_sessions")
+      .select("*")
+      .order("last_message_at", { ascending: false });
+    if (error) throw new Error(error.message);
+    return (data || []).map(r => ({
+      id: r.id,
+      visitorName: r.visitor_name,
+      visitorPhone: r.visitor_phone,
+      visitorEmail: r.visitor_email,
+      visitorCompany: r.visitor_company,
+      visitorCity: r.visitor_city,
+      service: r.service,
+      status: r.status,
+      unreadAdmin: r.unread_admin,
+      lastMessage: r.last_message,
+      lastMessageAt: r.last_message_at,
+      createdAt: r.created_at
+    }));
+  }
+
+  async function fetchChatMessagesAdmin(sessionId) {
+    const client = await getClient();
+    const { data, error } = await client
+      .from("chat_messages")
+      .select("*")
+      .eq("session_id", sessionId)
+      .order("created_at", { ascending: true });
+    if (error) throw new Error(error.message);
+    return (data || []).map(r => ({
+      id: r.id,
+      sessionId: r.session_id,
+      sender: r.sender,
+      senderName: r.sender_name,
+      message: r.message,
+      createdAt: r.created_at
+    }));
+  }
+
+  async function sendSupportReply(sessionId, text, agentName) {
+    const client = await getClient();
+    const msgId = `msg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const now = new Date().toISOString();
+    const { error: mErr } = await client.from("chat_messages").insert({
+      id: msgId,
+      session_id: sessionId,
+      sender: "support",
+      sender_name: agentName || "M4M Support Team",
+      message: text,
+      created_at: now
+    });
+    if (mErr) throw new Error(mErr.message);
+
+    const { error: sErr } = await client.from("chat_sessions").update({
+      status: "live_support",
+      unread_admin: 0,
+      last_message: text,
+      last_message_at: now,
+      updated_at: now
+    }).eq("id", sessionId);
+    if (sErr) throw new Error(sErr.message);
+  }
+
+  async function updateChatSessionAdmin(sessionId, patch) {
+    const client = await getClient();
+    const { error } = await client.from("chat_sessions").update({
+      ...patch,
+      updated_at: new Date().toISOString()
+    }).eq("id", sessionId);
+    if (error) throw new Error(error.message);
+  }
+
+  async function getSupportStatusAdmin() {
+    const client = await getClient();
+    const { data, error } = await client.from("support_status").select("*").eq("id", "global").maybeSingle();
+    if (error) throw new Error(error.message);
+    return data || { id: "global", is_online: false, agent_name: "M4M Support Team" };
+  }
+
+  async function setSupportStatus(isOnline, agentName) {
+    const client = await getClient();
+    const { error } = await client.from("support_status").upsert({
+      id: "global",
+      is_online: Boolean(isOnline),
+      agent_name: agentName || "M4M Support Team",
+      updated_at: new Date().toISOString()
+    }, { onConflict: "id" });
+    if (error) throw new Error(error.message);
+  }
+
+  async function fetchChatbotKnowledgeAdmin() {
+    const client = await getClient();
+    const { data, error } = await client.from("chatbot_knowledge").select("key, payload, updated_at");
+    if (error) throw new Error(error.message);
+    const out = {};
+    (data || []).forEach(r => { out[r.key] = r.payload; });
+    return out;
+  }
+
+  async function upsertChatbotKnowledgeAdmin(key, payload) {
+    const client = await getClient();
+    const { error } = await client.from("chatbot_knowledge").upsert({
+      key,
+      payload,
+      updated_at: new Date().toISOString()
+    }, { onConflict: "key" });
+    if (error) throw new Error(error.message);
+  }
+
   root.M4MSupabaseAdapter = {
     getConfig,
     saveConfig,
@@ -223,7 +498,23 @@
     deletePost,
     seedPosts,
     uploadImage,
-    triggerRebuild
+    triggerRebuild,
+    publicReadSupportStatus,
+    publicSubmitLead,
+    publicUpsertChatSession,
+    publicInsertChatMessage,
+    publicFetchChatMessages,
+    fetchLeads,
+    upsertLead,
+    deleteLead,
+    fetchChatSessions,
+    fetchChatMessagesAdmin,
+    sendSupportReply,
+    updateChatSessionAdmin,
+    getSupportStatusAdmin,
+    setSupportStatus,
+    fetchChatbotKnowledgeAdmin,
+    upsertChatbotKnowledgeAdmin
   };
 })(window);
 

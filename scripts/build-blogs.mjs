@@ -157,6 +157,23 @@ function injectPreRenderedBlogCards(fileRel, startMarker, endMarker, cardsHtml) 
   return true;
 }
 
+function syncBotKnowledgeBlogIndex(publicPosts) {
+  const kbPath = path.join(ROOT_DIR, "asset", "js", "bot-knowledge.json");
+  if (!fs.existsSync(kbPath)) return false;
+  const kb = JSON.parse(fs.readFileSync(kbPath, "utf8"));
+  kb.updatedAt = new Date().toISOString().slice(0, 10);
+  kb.blogIndex = publicPosts.map(p => ({
+    title: p.title,
+    slug: p.slug,
+    url: `blog/${p.slug}/`,
+    category: p.category || "Event Planning",
+    focusKeyword: p.focusKeyword || "",
+    excerpt: p.excerpt || ""
+  }));
+  fs.writeFileSync(kbPath, `${JSON.stringify(kb, null, 2)}\n`, "utf8");
+  return kb.blogIndex.length;
+}
+
 async function main() {
   const supabaseUrl = (process.env.SUPABASE_URL || "").trim();
   const supabaseKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || "").trim();
@@ -204,8 +221,9 @@ async function main() {
   }
 
   const pruned = removeStaleBlogDirs(activeBlogSlugs);
+  const indexedCount = syncBotKnowledgeBlogIndex(publicPosts);
   console.log(
-    `[build-blogs] Generated ${activeBlogSlugs.size} static HTML blog/redirect page(s), updated blog-data.js (${publicPosts.length} published), sitemap.xml, robots.txt. Pruned ${pruned} stale folder(s).`
+    `[build-blogs] Generated ${activeBlogSlugs.size} static HTML blog/redirect page(s), updated blog-data.js (${publicPosts.length} published), bot-knowledge.json (${indexedCount} blogs), sitemap.xml, robots.txt. Pruned ${pruned} stale folder(s).`
   );
 }
 
