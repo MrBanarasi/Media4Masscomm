@@ -338,4 +338,41 @@ create policy "Admins full access to crm_contacts"
   using (public.is_blog_admin())
   with check (public.is_blog_admin());
 
+-- ============================================================
+-- CRM APPOINTMENTS & SCHEDULE (Admin only)
+-- ============================================================
+
+create table if not exists public.crm_appointments (
+  id text primary key,
+  title text not null default '',
+  client_name text not null default '',
+  phone text not null default '',
+  email text not null default '',
+  company text not null default '',
+  meeting_type text not null default 'Site Recce',
+  appointment_date text not null default '',
+  appointment_time text not null default '',
+  assigned_to text not null default 'Shikha Sharma',
+  location_or_link text not null default '',
+  status text not null default 'Scheduled' check (status in ('Scheduled', 'Completed', 'Rescheduled', 'Cancelled')),
+  lead_id text not null default '',
+  notes text not null default '',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists idx_crm_appointments_date
+  on public.crm_appointments (appointment_date asc, appointment_time asc);
+
+alter table public.crm_appointments enable row level security;
+
+drop policy if exists "Admins full access to crm_appointments" on public.crm_appointments;
+create policy "Admins full access to crm_appointments"
+  on public.crm_appointments
+  for all
+  to authenticated
+  using (public.is_blog_admin())
+  with check (public.is_blog_admin());
+
+
 

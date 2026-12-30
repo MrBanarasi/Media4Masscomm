@@ -417,88 +417,32 @@ const M4M_CONFIG = {
 
   testimonials: [
     {
-      name: "Rajesh Malhotra",
-      designation: "VP – Marketing",
+      name: "Dhruv",
+      initials: "D",
       company: "Godrej Properties",
-      photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80",
-      quote: "Media 4 Masscomm executed our Grand Allotment Day and Channel Partner Meet with zero flaws. Their 3D visualization matched the final stage 100%."
+      photo: "",
+      quote: "Fantastic job guys! Truly a great partnership! Shubham Varshney, Sunil Negi and team!"
     },
     {
-      name: "Ananya Deshmukh",
-      designation: "Head – Brand Experience",
-      company: "Sobha Realty",
-      photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80",
-      quote: "From perimeter site branding to backlit architectural signage across Gurugram and Bengaluru, their fabrication finish and speed are unmatched."
+      name: "Sonam Saxena",
+      initials: "SS",
+      company: "Godrej Properties",
+      photo: "",
+      quote: "A big thank you to the entire M4M team for an extraordinary job! Catering to over 20,000 people so seamlessly is no small achievement. From valet parking and setup to managing the entire event flow, everything was handled brilliantly. Exactly the same we planned!! Special thanks to the artists who went beyond their working hours to support us. A big kudos to Sanjay and Abhishek for being exceptionally hardworking, along with Shubham Varshney, Sunil, Archana and Anuj. Great work, team! Truly appreciate all the effort and dedication."
     },
     {
-      name: "Vikramaditya Nair",
-      designation: "National Events Manager",
-      company: "Vredestein Tyres",
-      photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80",
-      quote: "Their Anamorphic LED installation and exhibition booth drew the highest footfall at our national launch showcase."
+      name: "Atal Mishra",
+      initials: "AM",
+      company: "Godrej Properties",
+      photo: "",
+      quote: "Fantastic role each of you have played in this bigger than mega allotment weekend of GGR. You're now part of the history of Godrej Properties, which hopefully won't be broken for a while. All of you were extremely agile, always accommodating of the changes, and mindful of the grandness of the event. Thank you so much all of you."
     },
     {
-      name: "Priya Kapoor",
-      designation: "Associate Director – Marcom",
-      company: "Emaar India",
-      photo: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80",
-      quote: "Every luxury launch setup felt bespoke and disciplined. M4M’s production team handled tight hotel timelines effortlessly."
-    },
-    {
-      name: "Sandeep Kulkarni",
-      designation: "GM – Regional Marketing",
-      company: "Brigade Group",
-      photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80",
-      quote: "Their multi-city coordination for our South and NCR roadshows gave us consistent branding standards at every venue."
-    },
-    {
-      name: "Meera Krishnan",
-      designation: "Lead – Experiential & BTL",
-      company: "BPTP",
-      photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
-      quote: "Our residential RWA carnivals and site activations achieved record family engagement and qualified walk-ins."
-    },
-    {
-      name: "Arjun Khanna",
-      designation: "DGM – Brand & OOH",
-      company: "Smart World Developers",
-      photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
-      quote: "From highway unipoles to glowing monolith totems, Media 4 Masscomm elevated our Golf Course Extension Road visibility."
-    },
-    {
-      name: "Neha Verma",
-      designation: "Senior Manager – Corporate Events",
-      company: "Eldeco Group",
-      photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
-      quote: "Transparent budgeting, punctual rigging, and zero last-minute surprises—truly a dependable turnkey agency."
-    },
-    {
-      name: "Karanveer Bedi",
-      designation: "Head – Channel Relations",
-      company: "Alphacorp",
-      photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
-      quote: "Our annual Channel Partner Gala looked extraordinary. Audio clarity, stage lighting, and hospitality were top-tier."
-    },
-    {
-      name: "Ritu Chauhan",
-      designation: "Brand Lead",
-      company: "Silverglades",
-      photo: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=200&q=80",
-      quote: "Their sales gallery branding and backlit 3D signage brought refined luxury to our flagship project experience center."
-    },
-    {
-      name: "Siddharth Mehta",
-      designation: "Marketing Head – North",
-      company: "Kalpataru Limited",
-      photo: "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=200&q=80",
-      quote: "Precision carpentry and crisp UV print quality made our exhibition pavilion stand out across the entire expo floor."
-    },
-    {
-      name: "Devansh Aggarwal",
-      designation: "Director – Growth & Brand",
-      company: "Roots Developers",
-      photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
-      quote: "Media 4 Masscomm handles site branding, outdoor hoardings, and launch events under one roof with unmatched ownership."
+      name: "Tarun Chakraborty",
+      initials: "TC",
+      company: "Godrej Properties",
+      photo: "",
+      quote: "Thanks a lot Shubham Varshney, Sunil Negi and the entire team for your support and seamless coordination in making the GGR Allotment Day such a grand success. Here's to many more such events!!"
     }
   ]
 };
@@ -1592,24 +1536,32 @@ function renderTeamSections() {
 function renderTestimonials() {
   const track = document.getElementById("testimonialMarqueeTrack");
   if (!track) return;
-  const doubled = [...M4M_CONFIG.testimonials, ...M4M_CONFIG.testimonials];
-  track.innerHTML = doubled.map(t => `
-      <div class="w-[330px] sm:w-[390px] shrink-0 bg-zinc-900/75 border gold-border rounded-2xl p-7 flex flex-col justify-between gold-glow">
+  const base = M4M_CONFIG.testimonials || [];
+  const half = [...base, ...base];
+  const repeated = [...half, ...half];
+  track.innerHTML = repeated.map(t => {
+    const initials = t.initials || String(t.name || "GP").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+    const avatarHtml = t.photo
+      ? `<img src="${escapeHtml(t.photo)}" alt="${escapeHtml(t.name)}" loading="lazy" class="w-12 h-12 rounded-full object-cover border gold-border shrink-0" />`
+      : `<div class="w-12 h-12 rounded-full border gold-border bg-amber-400/15 text-amber-300 font-display font-bold text-sm flex items-center justify-center shrink-0">${escapeHtml(initials)}</div>`;
+    const desigHtml = t.designation ? `<div class="text-xs text-amber-300 font-medium truncate">${escapeHtml(t.designation)}</div>` : "";
+    return `
+      <div class="w-[330px] sm:w-[410px] shrink-0 bg-zinc-900/75 border gold-border rounded-2xl p-7 flex flex-col justify-between gold-glow">
         <div>
           <div class="text-amber-400 text-lg mb-3">★★★★★</div>
-          <p class="text-zinc-300 text-sm leading-relaxed mb-6">"${t.quote}"</p>
+          <p class="text-zinc-300 text-sm leading-relaxed mb-6">"${escapeHtml(t.quote)}"</p>
         </div>
         <div class="flex items-center gap-3.5 pt-4 border-t border-zinc-800/90">
-          <img src="${t.photo}" alt="${t.name}" loading="lazy"
-            class="w-12 h-12 rounded-full object-cover border gold-border shrink-0" />
+          ${avatarHtml}
           <div class="min-w-0">
-            <div class="font-display text-sm font-bold text-white truncate">${t.name}</div>
-            <div class="text-xs text-amber-300 font-medium truncate">${t.designation}</div>
-            <div class="text-[11px] uppercase tracking-wider text-zinc-400 truncate">${t.company}</div>
+            <div class="font-display text-sm font-bold text-white truncate">${escapeHtml(t.name)}</div>
+            ${desigHtml}
+            <div class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold truncate">${escapeHtml(t.company)}</div>
           </div>
         </div>
       </div>
-    `).join("");
+    `;
+  }).join("");
 }
 
 function initTeamFilters() {
@@ -2950,131 +2902,7 @@ function initForms() {
 }
 
 function initContactPopup() {
-  const page = getCurrentPageName();
-
-  // Contact, Career, and CRM pages should not be interrupted by the inquiry modal
-  if (page === "contact.html" || page === "career.html" || page === "crm.html" || document.getElementById("inquiryPopupModal")) return;
-
-  const modal = document.createElement("div");
-  modal.id = "inquiryPopupModal";
-  modal.className = "fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm";
-  modal.setAttribute("role", "dialog");
-  modal.setAttribute("aria-modal", "true");
-  modal.setAttribute("aria-labelledby", "popupContactHeading");
-  modal.innerHTML = `
-      <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-zinc-950 border gold-border rounded-2xl p-6 sm:p-8 gold-glow shadow-2xl">
-        <button type="button" id="closeInquiryPopupBtn" aria-label="Close popup"
-          class="absolute top-4 right-4 w-9 h-9 rounded-full border gold-border text-amber-300 hover:bg-amber-400 hover:text-black transition flex items-center justify-center text-lg font-bold">
-          ✕
-        </button>
-
-        <h2 id="popupContactHeading" data-i18n="contact_heading" class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text mb-2 pr-10">
-          Contact Us
-        </h2>
-        <p data-i18n="contact_form_sub" class="text-zinc-400 text-sm mb-6">
-          Fill in your requirement below and our business team will connect with you shortly.
-        </p>
-
-        <div id="popupContactSuccessBanner"
-          class="hidden mb-5 p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 text-sm">
-          Thank you! Your inquiry has been received. Our Media 4 Masscomm team will contact you shortly.
-        </div>
-
-        <form id="popupContactForm" class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <input type="text" name="Name" required placeholder="Your Name"
-              class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-            <input type="text" name="Company" placeholder="Company / Brand Name"
-              class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <input type="email" name="Email" required placeholder="Work Email"
-              class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-            <input type="tel" name="Phone" required placeholder="Phone / WhatsApp Number"
-              class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <select name="Service"
-              class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-amber-400">
-              <option value="Event">Event</option>
-              <option value="Exhibition">Exhibition</option>
-              <option value="Site Branding">Site Branding</option>
-              <option value="Out Door Branding">Out Door Branding</option>
-              <option value="RWA Activities">RWA Activities</option>
-            </select>
-            <input type="text" name="City" placeholder="Target City / Venue"
-              class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
-          </div>
-
-          <textarea name="Details" rows="4" required placeholder="Project Details, Expected Dates & Approximate Scale"
-            class="w-full bg-black/70 border gold-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
-
-          <button type="submit" id="popupSubmitBtn" data-i18n="btn_send"
-            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-sm hover:brightness-110 transition">
-            Send Inquiry
-          </button>
-        </form>
-      </div>
-    `;
-  document.body.appendChild(modal);
-
-  const closeBtn = document.getElementById("closeInquiryPopupBtn");
-  const popupForm = document.getElementById("popupContactForm");
-  const popupSubmitBtn = document.getElementById("popupSubmitBtn");
-  const popupBanner = document.getElementById("popupContactSuccessBanner");
-
-  let reopenTimer = null;
-  let submitted = false;
-
-  const scheduleNextPopup = (delayMs) => {
-    clearTimeout(reopenTimer);
-    if (submitted) return;
-    reopenTimer = setTimeout(openPopup, delayMs);
-  };
-
-  const openPopup = () => {
-    if (submitted) return;
-    const chatBox = document.getElementById("m4mChatBox");
-    if (chatBox && chatBox.classList.contains("m4m-chat-open")) {
-      scheduleNextPopup(30000);
-      return;
-    }
-    clearTimeout(reopenTimer);
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-  };
-
-  const closePopup = () => {
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-    scheduleNextPopup(30000);
-  };
-
-  if (closeBtn) closeBtn.addEventListener("click", closePopup);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closePopup();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !modal.classList.contains("hidden")) {
-      closePopup();
-    }
-  });
-
-  bindInquiryForm(popupForm, popupSubmitBtn, popupBanner, {
-    loadingText: "Sending...",
-    defaultText: "Send Inquiry",
-    successMessage: "Thank you! Media 4 Masscomm team will contact you shortly.",
-    onSuccess: () => {
-      submitted = true;
-      clearTimeout(reopenTimer);
-      closePopup();
-    }
-  });
-
-  // Show first popup at 10 seconds, then every 30 seconds after each close
-  scheduleNextPopup(10000);
+  // Auto-opening contact inquiry modal disabled per user request; Anuj Chatbot handles interactive visitor inquiries.
 }
 
 /* ==================== BLOG & WRITER WORKBENCH ==================== */
@@ -3424,7 +3252,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderTestimonials();
   initTeamFilters();
   initForms();
-  initContactPopup();
 
   // Apply language after dynamic sections & partials are mounted
   initLanguageSwitcher();
@@ -4088,35 +3915,45 @@ function initChatbotWidget() {
     }, 3500);
   };
 
-  toggleBtn.addEventListener("click", async () => {
-    const opening = !chatBox.classList.contains("m4m-chat-open");
-    chatBox.classList.toggle("m4m-chat-open");
-    if (opening) {
-      await Promise.all([
-        refreshPresenceUi(),
-        bridge.fetchChatbotKnowledgeLive(),
-        aiEngine.ensureBotKnowledgeLoaded(),
-        aiEngine.ensureBlogsLoaded()
-      ]);
-      renderMessages();
-      renderChips();
-      if (bridge.getChatMessages(sessionId).length === 0) {
-        await askCurrentStep();
-      } else {
-        await syncRemoteMessages();
-      }
-      startPolling();
-      userInput.focus();
+  const CHAT_DISMISSED_KEY = "m4m_chat_user_dismissed_v1";
+
+  const openChatBox = async ({ autoFocus = true } = {}) => {
+    if (chatBox.classList.contains("m4m-chat-open")) return;
+    chatBox.classList.add("m4m-chat-open");
+    try { sessionStorage.removeItem(CHAT_DISMISSED_KEY); } catch (_) {}
+    await Promise.all([
+      refreshPresenceUi(),
+      bridge.fetchChatbotKnowledgeLive(),
+      aiEngine.ensureBotKnowledgeLoaded(),
+      aiEngine.ensureBlogsLoaded()
+    ]);
+    renderMessages();
+    renderChips();
+    if (bridge.getChatMessages(sessionId).length === 0) {
+      await askCurrentStep();
     } else {
-      clearInterval(pollTimer);
+      await syncRemoteMessages();
+    }
+    startPolling();
+    if (autoFocus && userInput) userInput.focus();
+  };
+
+  const closeChatBox = () => {
+    chatBox.classList.remove("m4m-chat-open");
+    clearInterval(pollTimer);
+    try { sessionStorage.setItem(CHAT_DISMISSED_KEY, "1"); } catch (_) {}
+  };
+
+  toggleBtn.addEventListener("click", async () => {
+    if (chatBox.classList.contains("m4m-chat-open")) {
+      closeChatBox();
+    } else {
+      await openChatBox({ autoFocus: true });
     }
   });
 
   if (closeBtn) {
-    closeBtn.addEventListener("click", () => {
-      chatBox.classList.remove("m4m-chat-open");
-      clearInterval(pollTimer);
-    });
+    closeBtn.addEventListener("click", closeChatBox);
   }
 
   if (resetBtn) {
@@ -4152,5 +3989,14 @@ function initChatbotWidget() {
 
   bridge.fetchChatbotKnowledgeLive().then(syncProfileUi);
   refreshPresenceUi();
+
+  // Auto-open chatbot shortly after visitor lands on the website (unless manually closed in this tab)
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem(CHAT_DISMISSED_KEY) === "1"; } catch (_) {}
+  if (!dismissed) {
+    setTimeout(() => {
+      openChatBox({ autoFocus: false });
+    }, 1200);
+  }
 }
 

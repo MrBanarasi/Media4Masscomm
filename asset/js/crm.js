@@ -14,8 +14,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const CRM_PASS_HASH = "7e35612b9753131b771d054becdd8f5b82c886878dff56e059f926ca57d6416e";
 
   const CONTACTS_KEY = "m4m_crm_contacts_v1";
+  const APPOINTMENTS_KEY = "m4m_crm_appointments_v1";
   const ANALYTICS_CFG_KEY = "m4m_crm_analytics_cfg_v1";
   const CUSTOM_METRICS_KEY = "m4m_crm_custom_metrics_v1";
+  const QUALIFIED_LEAD_STAGES = new Set(["Qualified", "Proposal Sent", "Won"]);
 
   // Global & Auth DOM
   const loginForm = document.getElementById("crmLoginForm");
@@ -42,6 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const waitingBadge = document.getElementById("crmWaitingBadge");
   const navBadgeLeads = document.getElementById("navBadgeLeads");
   const navBadgeContacts = document.getElementById("navBadgeContacts");
+  const navBadgeAppointments = document.getElementById("navBadgeAppointments");
   const navBadgeBlogs = document.getElementById("navBadgeBlogs");
 
   // Analytics DOM
@@ -92,6 +95,34 @@ document.addEventListener("DOMContentLoaded", () => {
   const contactRoleInput = document.getElementById("crmContactRole");
   const contactTagsInput = document.getElementById("crmContactTags");
   const contactNotesInput = document.getElementById("crmContactNotes");
+
+  // Appointments DOM
+  const apptSearchEl = document.getElementById("crmApptSearch");
+  const apptStatusFilterEl = document.getElementById("crmApptStatusFilter");
+  const apptTimeFilterEl = document.getElementById("crmApptTimeFilter");
+  const addApptBtn = document.getElementById("crmAddApptBtn");
+  const apptSummaryStrip = document.getElementById("crmApptSummaryStrip");
+  const apptGridEl = document.getElementById("crmApptGrid");
+  const apptEmptyEl = document.getElementById("crmApptEmpty");
+  const apptModal = document.getElementById("crmAppointmentModal");
+  const apptModalHeading = document.getElementById("crmApptModalHeading");
+  const closeApptModalBtn = document.getElementById("crmCloseApptModalBtn");
+  const apptForm = document.getElementById("crmAppointmentForm");
+  const apptEditId = document.getElementById("crmApptEditId");
+  const apptLeadId = document.getElementById("crmApptLeadId");
+  const apptLinkSelect = document.getElementById("crmApptLinkSelect");
+  const apptTitleInput = document.getElementById("crmApptTitle");
+  const apptTypeInput = document.getElementById("crmApptType");
+  const apptClientNameInput = document.getElementById("crmApptClientName");
+  const apptCompanyInput = document.getElementById("crmApptCompany");
+  const apptPhoneInput = document.getElementById("crmApptPhone");
+  const apptEmailInput = document.getElementById("crmApptEmail");
+  const apptDateInput = document.getElementById("crmApptDate");
+  const apptTimeInput = document.getElementById("crmApptTime");
+  const apptStatusInput = document.getElementById("crmApptStatus");
+  const apptAssigneeInput = document.getElementById("crmApptAssignee");
+  const apptLocationInput = document.getElementById("crmApptLocation");
+  const apptNotesInput = document.getElementById("crmApptNotes");
 
   // Live Chat DOM
   const chatFilterEl = document.getElementById("crmChatFilter");
@@ -221,6 +252,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let supabaseAuthed = false;
   let leadsState = [];
   let manualContactsState = [];
+  let appointmentsState = [];
   let chatSessionsState = [];
   let activeSessionId = "";
   let blogsState = [];
@@ -230,6 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let botConfigState = {};
   let supportStatusState = { is_online: false, agent_name: "M4M Support Team" };
   let leadsViewMode = "kanban"; // Zoho-style default Kanban or Table
+  let leadTrendGranularity = "daily"; // "daily" | "monthly" | "yearly"
   let slugManuallyEdited = false;
   let canonicalManuallyEdited = false;
   let syncTimer = null;
@@ -237,6 +270,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const DEFAULT_ANALYTICS_WIDGETS = [
     { id: "kpis", label: "Executive KPI Strip", visible: true },
     { id: "customMetrics", label: "Custom KPI Cards", visible: true },
+    { id: "leadTrendChart", label: "Lead Volume Graph (Daily / Monthly / Yearly)", visible: true },
+    { id: "leadQualificationChart", label: "Lead Qualification Graph", visible: true },
     { id: "funnel", label: "Lead Pipeline Funnel", visible: true },
     { id: "sources", label: "Leads by Source", visible: true },
     { id: "services", label: "Leads by Service Vertical", visible: true },
@@ -347,9 +382,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const tabBtns = document.querySelectorAll(".crm-tab-btn");
   const tabPanels = document.querySelectorAll(".crm-tab-panel");
   const MODULE_SUBTITLES = {
-    analytics: "Customizable Analytics & Pipeline Intelligence",
+    analytics: "Customizable Analytics, Lead Graphs & KPIs",
     leads: "Leads Pipeline — Kanban & Table Views",
-    contacts: "Unified Contacts & Client Directory",
+    contacts: "Qualified Contacts & Client Directory",
+    appointments: "Appointments, Site Recce & Client Schedule",
     chat: "Live Visitor Support & Saved Chat Transcripts",
     blogs: "Blogs & SEO Publishing Studio (Static HTML + Sitemap + GitHub)",
     chatbot: "Anuj AI Identity, Q&A Excel/CSV Training & Support Macros"
@@ -367,6 +403,7 @@ document.addEventListener("DOMContentLoaded", () => {
       analytics: "crmTabAnalytics",
       leads: "crmTabLeads",
       contacts: "crmTabContacts",
+      appointments: "crmTabAppointments",
       chat: "crmTabChat",
       blogs: "crmTabBlogs",
       chatbot: "crmTabChatbot"
@@ -387,7 +424,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ---- Contacts Aggregation (Manual + Leads + Chat Sessions) ----
+  // ---- Contacts Aggregation (Manual Contacts + Qualified Leads ONLY) ----
   function getMergedContacts() {
     const map = new Map();
     const normalizePhone = (p) => String(p || "").replace(/\D/g, "").slice(-10);
@@ -411,6 +448,7 @@ document.addEventListener("DOMContentLoaded", () => {
           city: item.city || "",
           role: item.role || "",
           tags: item.tags || "",
+          stage: item.status || defaults.stage || "",
           source: item.source || defaults.source || "CRM",
           notes: item.notes || "",
           leadCount: 0,
@@ -427,28 +465,27 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!cur.city && item.city) cur.city = item.city;
       if (item.role) cur.role = item.role;
       if (item.tags) cur.tags = item.tags;
+      if (item.status && !cur.stage) cur.stage = item.status;
       if (item.notes && (!cur.notes || defaults.isManual)) cur.notes = item.notes;
       return cur;
     };
 
     manualContactsState.forEach(c => ensureEntry(c, { isManual: true, source: c.source || "Manual" }));
+
+    // Only QUALIFIED leads ("Qualified", "Proposal Sent", "Won") automatically move into Contacts
     leadsState.forEach(l => {
+      if (!QUALIFIED_LEAD_STAGES.has(l.status || "New")) return;
       if (!l.name && !l.phone && !l.email) return;
-      const entry = ensureEntry(l, { isManual: false, source: l.source || "Lead" });
+      const entry = ensureEntry(l, { isManual: false, source: l.source || "Lead", stage: l.status });
       entry.leadCount++;
     });
+
+    // Attach chat counts only to existing Qualified or Manual contacts (do not auto-create Contacts from unqualified chats)
     chatSessionsState.forEach(s => {
-      if (!s.visitorPhone && !s.visitorEmail && (!s.visitorName || s.visitorName === "Website Visitor")) return;
-      const entry = ensureEntry({
-        name: s.visitorName,
-        phone: s.visitorPhone,
-        email: s.visitorEmail,
-        company: s.visitorCompany,
-        city: s.visitorCity,
-        source: "ChatBOT",
-        createdAt: s.createdAt
-      }, { isManual: false, source: "ChatBOT" });
-      entry.chatCount++;
+      const k = makeKey({ name: s.visitorName, phone: s.visitorPhone, email: s.visitorEmail });
+      if (map.has(k)) {
+        map.get(k).chatCount++;
+      }
     });
 
     return Array.from(map.values()).sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
@@ -489,6 +526,20 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     } else {
       manualContactsState = Array.isArray(localManualContacts) ? localManualContacts : [];
+    }
+
+    const localAppts = loadJsonStorage(APPOINTMENTS_KEY, []);
+    if (isSupabaseMode() && supabaseAuthed && typeof sb.fetchAppointments === "function") {
+      try {
+        const cloudAppts = await sb.fetchAppointments();
+        const byId = new Map(cloudAppts.map(a => [a.id, a]));
+        localAppts.forEach(a => { if (!byId.has(a.id)) byId.set(a.id, a); });
+        appointmentsState = Array.from(byId.values()).sort((a, b) => `${a.date || ""}T${a.time || ""}`.localeCompare(`${b.date || ""}T${b.time || ""}`));
+      } catch (_) {
+        appointmentsState = Array.isArray(localAppts) ? localAppts : [];
+      }
+    } else {
+      appointmentsState = Array.isArray(localAppts) ? localAppts : [];
     }
 
     const localChats = bridge ? bridge.getChatSessions() : [];
@@ -535,6 +586,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderAnalyticsDashboard();
     renderLeadsView();
     renderContactsTable();
+    renderAppointmentsView();
     renderChatSessionsList();
     renderChatMacrosBar();
     if (activeSessionId) await renderActiveChatThread(activeSessionId);
@@ -558,6 +610,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const waitingCount = chatSessionsState.filter(c => c.status === "waiting_support" || c.unreadAdmin > 0).length;
     if (navBadgeLeads) navBadgeLeads.textContent = String(leadsState.length);
     if (navBadgeContacts) navBadgeContacts.textContent = String(getMergedContacts().length);
+    if (navBadgeAppointments) navBadgeAppointments.textContent = String(appointmentsState.length);
     if (navBadgeBlogs) navBadgeBlogs.textContent = String(blogsState.filter(b => b.status !== "draft").length);
     if (waitingBadge) {
       waitingBadge.textContent = String(waitingCount);
@@ -637,6 +690,198 @@ document.addEventListener("DOMContentLoaded", () => {
     }).join("");
   }
 
+  function buildLeadTrendBuckets(allLeads, granularity) {
+    const now = new Date();
+    const buckets = [];
+    const bucketMap = new Map();
+
+    if (granularity === "yearly") {
+      const years = new Set();
+      for (let i = 4; i >= 0; i--) years.add(now.getFullYear() - i);
+      allLeads.forEach(l => {
+        const dt = new Date(l.createdAt || l.updatedAt || "");
+        if (!isNaN(dt.getTime())) years.add(dt.getFullYear());
+      });
+      Array.from(years).sort((a, b) => a - b).slice(-7).forEach(yr => {
+        const key = String(yr);
+        const obj = { key, label: key, total: 0, qualified: 0 };
+        buckets.push(obj);
+        bucketMap.set(key, obj);
+      });
+      allLeads.forEach(l => {
+        const dt = new Date(l.createdAt || l.updatedAt || Date.now());
+        if (isNaN(dt.getTime())) return;
+        const b = bucketMap.get(String(dt.getFullYear()));
+        if (b) {
+          b.total++;
+          if (QUALIFIED_LEAD_STAGES.has(l.status || "New")) b.qualified++;
+        }
+      });
+      return buckets;
+    }
+
+    if (granularity === "monthly") {
+      for (let i = 11; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+        const label = d.toLocaleDateString("en-US", { month: "short", year: "2-digit" });
+        const obj = { key, label, total: 0, qualified: 0 };
+        buckets.push(obj);
+        bucketMap.set(key, obj);
+      }
+      allLeads.forEach(l => {
+        const dt = new Date(l.createdAt || l.updatedAt || "");
+        if (isNaN(dt.getTime())) return;
+        const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
+        const b = bucketMap.get(key);
+        if (b) {
+          b.total++;
+          if (QUALIFIED_LEAD_STAGES.has(l.status || "New")) b.qualified++;
+        }
+      });
+      return buckets;
+    }
+
+    // Default: Daily (last 14 days)
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const label = d.toLocaleDateString("en-US", { day: "2-digit", month: "short" });
+      const obj = { key, label, total: 0, qualified: 0 };
+      buckets.push(obj);
+      bucketMap.set(key, obj);
+    }
+    allLeads.forEach(l => {
+      const dt = new Date(l.createdAt || l.updatedAt || "");
+      if (isNaN(dt.getTime())) return;
+      const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+      const b = bucketMap.get(key);
+      if (b) {
+        b.total++;
+        if (QUALIFIED_LEAD_STAGES.has(l.status || "New")) b.qualified++;
+      }
+    });
+    return buckets;
+  }
+
+  function renderLeadTrendSvg(buckets) {
+    const W = 760;
+    const H = 225;
+    const padL = 36;
+    const padR = 16;
+    const padT = 22;
+    const padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const maxVal = Math.max(4, ...buckets.map(b => b.total));
+    const slotW = plotW / Math.max(buckets.length, 1);
+    const barW = Math.min(20, Math.max(8, slotW * 0.34));
+
+    const gridLines = [0, 0.5, 1].map(frac => {
+      const val = Math.round(maxVal * frac);
+      const y = (padT + plotH - plotH * frac).toFixed(1);
+      return `
+        <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4" />
+        <text x="${padL - 8}" y="${Number(y) + 3}" text-anchor="end" fill="#71717a" font-size="10">${val}</text>
+      `;
+    }).join("");
+
+    const trendPoints = [];
+    const bars = buckets.map((b, i) => {
+      const cx = padL + i * slotW + slotW / 2;
+      const totalH = (b.total / maxVal) * plotH;
+      const qualH = (b.qualified / maxVal) * plotH;
+      const yTotal = padT + plotH - totalH;
+      const yQual = padT + plotH - qualH;
+      trendPoints.push(`${cx.toFixed(1)},${yTotal.toFixed(1)}`);
+      return `
+        <g>
+          <title>${esc(b.label)}: ${b.total} total leads, ${b.qualified} qualified</title>
+          <rect x="${(cx - barW - 1).toFixed(1)}" y="${yTotal.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(totalH, b.total ? 3 : 0).toFixed(1)}" rx="3" fill="url(#m4mGoldBarGrad)" />
+          <rect x="${(cx + 1).toFixed(1)}" y="${yQual.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(qualH, b.qualified ? 3 : 0).toFixed(1)}" rx="3" fill="#34d399" />
+          ${b.total > 0 ? `<text x="${(cx - barW / 2 - 1).toFixed(1)}" y="${Math.max(12, yTotal - 5).toFixed(1)}" text-anchor="middle" fill="#e2cca0" font-size="10" font-weight="700">${b.total}</text>` : ""}
+          <text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#a1a1aa" font-size="10">${esc(b.label)}</text>
+        </g>
+      `;
+    }).join("");
+
+    return `
+      <svg viewBox="0 0 ${W} ${H}" class="w-full h-56 overflow-visible" role="img" aria-label="Lead Volume Graph">
+        <defs>
+          <linearGradient id="m4mGoldBarGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f0dfc0" />
+            <stop offset="100%" stop-color="#cfb27a" />
+          </linearGradient>
+        </defs>
+        ${gridLines}
+        <polyline fill="none" stroke="rgba(207,178,122,0.45)" stroke-width="2" points="${trendPoints.join(" ")}" />
+        ${bars}
+      </svg>
+    `;
+  }
+
+  function renderQualificationChartHtml(leads) {
+    const total = leads.length;
+    const unqualified = leads.filter(l => !l.status || l.status === "New" || l.status === "Contacted").length;
+    const qualified = leads.filter(l => QUALIFIED_LEAD_STAGES.has(l.status)).length;
+    const closed = leads.filter(l => l.status === "Closed").length;
+    const qualRate = total ? Math.round((qualified / total) * 100) : 0;
+
+    const r = 52;
+    const circ = 2 * Math.PI * r;
+    const qLen = total ? (qualified / total) * circ : 0;
+    const uLen = total ? (unqualified / total) * circ : 0;
+    const cLen = total ? (closed / total) * circ : 0;
+
+    const stageRows = [
+      { stage: "New", note: "Lead Pool", color: "bg-amber-300" },
+      { stage: "Contacted", note: "In Review", color: "bg-amber-500" },
+      { stage: "Qualified", note: "Auto → Contacts ✓", color: "bg-emerald-400" },
+      { stage: "Proposal Sent", note: "Auto → Contacts ✓", color: "bg-emerald-500" },
+      { stage: "Won", note: "Auto → Contacts ✓", color: "bg-teal-400" },
+      { stage: "Closed", note: "Archived", color: "bg-zinc-600" }
+    ].map(item => {
+      const count = leads.filter(l => (l.status || "New") === item.stage).length;
+      const pct = total ? Math.round((count / total) * 100) : 0;
+      return `
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-xs gap-2">
+            <span class="text-zinc-200 font-medium">${esc(item.stage)} <span class="text-[10px] ${QUALIFIED_LEAD_STAGES.has(item.stage) ? "text-emerald-300" : "text-zinc-500"}">(${esc(item.note)})</span></span>
+            <span class="text-amber-300 font-semibold">${count} (${pct}%)</span>
+          </div>
+          <div class="h-2 rounded-full bg-black/80 border border-zinc-800 overflow-hidden">
+            <div class="h-full rounded-full ${item.color}" style="width:${count ? Math.max(pct, 4) : 0}%"></div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-5 flex flex-col sm:flex-row items-center justify-center gap-5 bg-black/45 border border-zinc-800 rounded-xl p-4">
+          <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 140 140" class="w-36 h-36 -rotate-90" role="img" aria-label="Lead Qualification Ratio">
+              <circle cx="70" cy="70" r="${r}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14" />
+              ${qualified ? `<circle cx="70" cy="70" r="${r}" fill="none" stroke="#34d399" stroke-width="14" stroke-dasharray="${qLen.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="0" />` : ""}
+              ${unqualified ? `<circle cx="70" cy="70" r="${r}" fill="none" stroke="#cfb27a" stroke-width="14" stroke-dasharray="${uLen.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-qLen).toFixed(2)}" />` : ""}
+              ${closed ? `<circle cx="70" cy="70" r="${r}" fill="none" stroke="#71717a" stroke-width="14" stroke-dasharray="${cLen.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-(qLen + uLen)).toFixed(2)}" />` : ""}
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <div class="font-display text-xl font-bold text-emerald-400">${qualRate}%</div>
+              <div class="text-[10px] uppercase tracking-wider text-zinc-400">Qualified</div>
+            </div>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span><span class="text-zinc-200">Qualified → Contacts: <strong class="text-emerald-300">${qualified}</strong></span></div>
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span><span class="text-zinc-200">Unqualified / Open: <strong class="text-amber-300">${unqualified}</strong></span></div>
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-zinc-500 inline-block"></span><span class="text-zinc-200">Closed / Dropped: <strong class="text-zinc-300">${closed}</strong></span></div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-2.5">${stageRows}</div>
+      </div>
+    `;
+  }
+
   function renderAnalyticsDashboard() {
     if (!analyticsWidgetsContainer) return;
     const range = analyticsRangeEl ? analyticsRangeEl.value : "all";
@@ -647,8 +892,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const customMetrics = getCustomMetrics();
 
     const wonCount = leads.filter(l => l.status === "Won").length;
+    const qualifiedCount = leads.filter(l => QUALIFIED_LEAD_STAGES.has(l.status)).length;
+    const qualRate = leads.length ? Math.round((qualifiedCount / leads.length) * 100) : 0;
     const convRate = leads.length ? Math.round((wonCount / leads.length) * 100) : 0;
-    const newCount = leads.filter(l => l.status === "New").length;
+    const newCount = leads.filter(l => !l.status || l.status === "New").length;
+    const upcomingAppts = appointmentsState.filter(a => a.status === "Scheduled" || a.status === "Rescheduled").length;
     const waitingChats = chats.filter(c => c.status === "waiting_support" || c.unreadAdmin > 0).length;
     const pubBlogs = blogsState.filter(b => b.status !== "draft").length;
     const draftBlogs = blogsState.length - pubBlogs;
@@ -676,33 +924,75 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="bg-zinc-900/75 border gold-border rounded-2xl p-4">
               <div class="text-[11px] text-zinc-400 uppercase tracking-wider">Total Leads</div>
               <div class="font-display text-2xl font-bold gold-gradient-text mt-1">${leads.length}</div>
-              <div class="text-[10px] text-zinc-500 mt-0.5">${newCount} New pending</div>
+              <div class="text-[10px] text-zinc-500 mt-0.5">${newCount} New • ${leads.length - qualifiedCount} Open</div>
+            </div>
+            <div class="bg-zinc-900/75 border border-emerald-400/40 rounded-2xl p-4">
+              <div class="text-[11px] text-zinc-400 uppercase tracking-wider">Qualified Rate</div>
+              <div class="font-display text-2xl font-bold text-emerald-400 mt-1">${qualifiedCount} (${qualRate}%)</div>
+              <div class="text-[10px] text-zinc-500 mt-0.5">Synced to Contacts</div>
             </div>
             <div class="bg-zinc-900/75 border gold-border rounded-2xl p-4">
               <div class="text-[11px] text-zinc-400 uppercase tracking-wider">Contacts</div>
               <div class="font-display text-2xl font-bold text-white mt-1">${contacts.length}</div>
-              <div class="text-[10px] text-zinc-500 mt-0.5">Unified directory</div>
+              <div class="text-[10px] text-zinc-500 mt-0.5">Qualified &amp; Manual</div>
             </div>
             <div class="bg-zinc-900/75 border gold-border rounded-2xl p-4">
-              <div class="text-[11px] text-zinc-400 uppercase tracking-wider">Won / Rate</div>
-              <div class="font-display text-2xl font-bold text-emerald-400 mt-1">${wonCount} (${convRate}%)</div>
-              <div class="text-[10px] text-zinc-500 mt-0.5">Lead conversion</div>
+              <div class="text-[11px] text-zinc-400 uppercase tracking-wider">Won / Close %</div>
+              <div class="font-display text-2xl font-bold text-emerald-300 mt-1">${wonCount} (${convRate}%)</div>
+              <div class="text-[10px] text-zinc-500 mt-0.5">Deal conversion KPI</div>
             </div>
             <div class="bg-zinc-900/75 border gold-border rounded-2xl p-4">
-              <div class="text-[11px] text-zinc-400 uppercase tracking-wider">Visitor Chats</div>
-              <div class="font-display text-2xl font-bold text-amber-300 mt-1">${chats.length}</div>
-              <div class="text-[10px] text-zinc-500 mt-0.5">${waitingChats} need reply</div>
+              <div class="text-[11px] text-zinc-400 uppercase tracking-wider">Appointments</div>
+              <div class="font-display text-2xl font-bold text-amber-300 mt-1">${appointmentsState.length}</div>
+              <div class="text-[10px] text-zinc-500 mt-0.5">${upcomingAppts} active scheduled</div>
             </div>
             <div class="bg-zinc-900/75 border gold-border rounded-2xl p-4">
-              <div class="text-[11px] text-zinc-400 uppercase tracking-wider">Published Blogs</div>
-              <div class="font-display text-2xl font-bold text-white mt-1">${pubBlogs}</div>
-              <div class="text-[10px] text-zinc-500 mt-0.5">${draftBlogs} drafts</div>
+              <div class="text-[11px] text-zinc-400 uppercase tracking-wider">Chats &amp; Blogs</div>
+              <div class="font-display text-2xl font-bold text-white mt-1">${chats.length} / ${pubBlogs}</div>
+              <div class="text-[10px] text-zinc-500 mt-0.5">${waitingChats} replies • ${draftBlogs} drafts</div>
             </div>
-            <div class="bg-zinc-900/75 border gold-border rounded-2xl p-4">
-              <div class="text-[11px] text-zinc-400 uppercase tracking-wider">Anuj AI Rules</div>
-              <div class="font-display text-2xl font-bold text-amber-300 mt-1">${qaState.length + articlesState.length}</div>
-              <div class="text-[10px] text-zinc-500 mt-0.5">${qaState.length} Q&amp;As • ${articlesState.length} Docs</div>
+          </div>
+        `);
+      } else if (w.id === "leadTrendChart") {
+        const trendBuckets = buildLeadTrendBuckets(leadsState, leadTrendGranularity);
+        const btnCls = (g) => leadTrendGranularity === g
+          ? "px-3 py-1.5 bg-amber-400 text-black font-semibold text-xs"
+          : "px-3 py-1.5 bg-black text-amber-300 font-semibold text-xs hover:bg-zinc-900";
+        blocks.push(`
+          <div class="bg-zinc-900/75 border gold-border rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-display text-base font-bold gold-gradient-text">Lead Acquisition Graph (${esc(leadTrendGranularity.charAt(0).toUpperCase() + leadTrendGranularity.slice(1))})</h3>
+                <p class="text-[11px] text-zinc-400">Compare Total Leads (Gold) vs Qualified Leads (Emerald) across Daily, Monthly &amp; Yearly periods.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="hidden sm:flex items-center gap-3 text-[11px] text-zinc-300">
+                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span>Total</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 inline-block"></span>Qualified</span>
+                </div>
+                <div class="inline-flex rounded-xl border gold-border overflow-hidden">
+                  <button type="button" data-trend-granularity="daily" class="${btnCls("daily")}">Daily</button>
+                  <button type="button" data-trend-granularity="monthly" class="${btnCls("monthly")}">Monthly</button>
+                  <button type="button" data-trend-granularity="yearly" class="${btnCls("yearly")}">Yearly</button>
+                </div>
+              </div>
             </div>
+            <div class="bg-black/50 border border-zinc-800 rounded-xl p-3 sm:p-4 overflow-x-auto">
+              ${renderLeadTrendSvg(trendBuckets)}
+            </div>
+          </div>
+        `);
+      } else if (w.id === "leadQualificationChart") {
+        blocks.push(`
+          <div class="bg-zinc-900/75 border gold-border rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display text-base font-bold gold-gradient-text">Lead Qualification Breakdown &amp; Contact Sync KPI</h3>
+                <p class="text-[11px] text-zinc-400">Only leads in Qualified, Proposal Sent, or Won automatically promote into Contacts.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-semibold">${qualRate}% Qualified</span>
+            </div>
+            ${renderQualificationChartHtml(leads)}
           </div>
         `);
       } else if (w.id === "customMetrics" && customMetrics.length) {
@@ -812,6 +1102,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     analyticsWidgetsContainer.innerHTML = blocks.join("");
+    analyticsWidgetsContainer.querySelectorAll("[data-trend-granularity]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        leadTrendGranularity = btn.getAttribute("data-trend-granularity") || "daily";
+        renderAnalyticsDashboard();
+      });
+    });
     analyticsWidgetsContainer.querySelectorAll("[data-del-metric]").forEach(btn => {
       btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-del-metric");
@@ -836,8 +1132,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function updateLeadRecord(leadId, patch) {
     let target = null;
+    let prevStatus = "";
     leadsState = leadsState.map(l => {
       if (l.id !== leadId) return l;
+      prevStatus = l.status || "New";
       target = { ...l, ...patch, updatedAt: new Date().toISOString() };
       return target;
     });
@@ -847,6 +1145,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     updateSidebarBadges();
     renderAnalyticsDashboard();
+    renderContactsTable();
+    if (patch.status && !QUALIFIED_LEAD_STAGES.has(prevStatus) && QUALIFIED_LEAD_STAGES.has(patch.status)) {
+      showBanner(`Lead marked ${patch.status} and promoted to Contacts!`);
+    }
   }
 
   async function deleteLeadRecord(leadId) {
@@ -893,6 +1195,7 @@ document.addEventListener("DOMContentLoaded", () => {
                       <select data-lead-status="${esc(l.id)}" class="bg-black border gold-border rounded px-1.5 py-1 text-[10px] text-amber-200 flex-1">
                         ${statuses.map(st => `<option value="${st}" ${l.status === st ? "selected" : ""}>${st}</option>`).join("")}
                       </select>
+                      <button type="button" data-lead-book="${esc(l.id)}" title="Schedule Appointment" class="px-1.5 py-1 rounded border gold-border text-[10px] text-amber-300 hover:bg-amber-400 hover:text-black">📅</button>
                       <button type="button" data-lead-del="${esc(l.id)}" class="px-2 py-1 rounded border border-red-400/30 text-[10px] text-red-300">✕</button>
                     </div>
                   </div>
@@ -935,7 +1238,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 <input type="text" data-lead-notes="${esc(l.id)}" value="${esc(l.notes || l.details || "")}" placeholder="Add follow-up note..."
                   class="w-full bg-black/70 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200" />
               </td>
-              <td class="py-3 px-3 text-right">
+              <td class="py-3 px-3 text-right whitespace-nowrap space-x-1">
+                <button type="button" data-lead-book="${esc(l.id)}" title="Schedule Appointment" class="px-2 py-1 rounded-lg border gold-border text-[11px] text-amber-300 hover:bg-amber-400 hover:text-black">📅 Book</button>
                 <button type="button" data-lead-del="${esc(l.id)}" class="px-2.5 py-1 rounded-lg border border-red-400/40 text-[11px] text-red-300 hover:bg-red-500/20">Delete</button>
               </td>
             </tr>
@@ -946,9 +1250,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelectorAll("[data-lead-status]").forEach(sel => {
       sel.addEventListener("change", async () => {
-        await updateLeadRecord(sel.getAttribute("data-lead-status"), { status: sel.value });
+        const nextStatus = sel.value;
+        await updateLeadRecord(sel.getAttribute("data-lead-status"), { status: nextStatus });
         renderLeadsView();
-        showBanner(`Lead stage updated to ${sel.value}.`);
+        if (!QUALIFIED_LEAD_STAGES.has(nextStatus)) {
+          showBanner(`Lead stage updated to ${nextStatus}.`);
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-lead-book]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const lead = leadsState.find(x => x.id === btn.getAttribute("data-lead-book"));
+        if (lead) openAppointmentModal({ leadId: lead.id, clientName: lead.name, phone: lead.phone, email: lead.email, company: lead.company, title: `${lead.service || "Project"} Discussion — ${lead.name || lead.company || "Client"}`, location: lead.city || "" });
       });
     });
 
@@ -1012,12 +1326,20 @@ document.addEventListener("DOMContentLoaded", () => {
             ${c.phone ? `<a href="tel:${esc(c.phone)}" title="Call" class="px-2 py-1 rounded border gold-border text-[11px] text-amber-300 hover:bg-amber-400 hover:text-black">📞</a>` : ""}
             ${waNum ? `<a href="https://wa.me/${esc(waNum)}" target="_blank" rel="noopener" title="WhatsApp" class="px-2 py-1 rounded border border-emerald-400/40 text-[11px] text-emerald-300 hover:bg-emerald-500/20">💬</a>` : ""}
             ${c.email ? `<a href="mailto:${esc(c.email)}" title="Email" class="px-2 py-1 rounded border border-zinc-700 text-[11px] text-zinc-300 hover:border-amber-400">✉️</a>` : ""}
+            <button type="button" data-ct-book="${esc(c.id)}" title="Schedule Appointment" class="px-2 py-1 rounded border gold-border text-[11px] text-amber-300 hover:bg-amber-400 hover:text-black">📅</button>
             <button type="button" data-ct-edit="${esc(c.id)}" class="px-2 py-1 rounded border gold-border text-[11px] text-amber-300">Edit</button>
             ${c.isManual ? `<button type="button" data-ct-del="${esc(c.id)}" class="px-2 py-1 rounded border border-red-400/40 text-[11px] text-red-300">Del</button>` : ""}
           </td>
         </tr>
       `;
     }).join("");
+
+    contactsTbody.querySelectorAll("[data-ct-book]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const c = getMergedContacts().find(x => x.id === btn.getAttribute("data-ct-book"));
+        if (c) openAppointmentModal({ clientName: c.name, phone: c.phone, email: c.email, company: c.company, title: `Client Meeting — ${c.name || c.company || "Partner"}`, location: c.city || "" });
+      });
+    });
 
     contactsTbody.querySelectorAll("[data-ct-edit]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1050,6 +1372,163 @@ document.addEventListener("DOMContentLoaded", () => {
         updateSidebarBadges();
         renderContactsTable();
         showBanner("Contact deleted.");
+      });
+    });
+  }
+
+  // ==================== APPOINTMENTS & SCHEDULE ====================
+  function openAppointmentModal(prefill = {}) {
+    if (!apptModal) return;
+    const isEdit = Boolean(prefill.id);
+    if (apptModalHeading) apptModalHeading.textContent = isEdit ? "Edit Appointment" : "Schedule Appointment";
+    if (apptForm) apptForm.reset();
+
+    if (apptLinkSelect) {
+      const qualifiedPool = getMergedContacts();
+      apptLinkSelect.innerHTML = `<option value="">-- Enter client details manually --</option>` + qualifiedPool.map((c, idx) =>
+        `<option value="${idx}">${esc(c.name)}${c.company ? ` (${esc(c.company)})` : ""}${c.phone ? ` • ${esc(c.phone)}` : ""}</option>`
+      ).join("");
+    }
+
+    if (apptEditId) apptEditId.value = prefill.id || "";
+    if (apptLeadId) apptLeadId.value = prefill.leadId || "";
+    if (apptTitleInput) apptTitleInput.value = prefill.title || "";
+    if (apptTypeInput && prefill.meetingType) apptTypeInput.value = prefill.meetingType;
+    if (apptClientNameInput) apptClientNameInput.value = prefill.clientName || "";
+    if (apptCompanyInput) apptCompanyInput.value = prefill.company || "";
+    if (apptPhoneInput) apptPhoneInput.value = prefill.phone || "";
+    if (apptEmailInput) apptEmailInput.value = prefill.email || "";
+    if (apptDateInput) apptDateInput.value = prefill.date || todayIso();
+    if (apptTimeInput) apptTimeInput.value = prefill.time || "11:00";
+    if (apptStatusInput) apptStatusInput.value = prefill.status || "Scheduled";
+    if (apptAssigneeInput && prefill.assignedTo) apptAssigneeInput.value = prefill.assignedTo;
+    if (apptLocationInput) apptLocationInput.value = prefill.location || "";
+    if (apptNotesInput) apptNotesInput.value = prefill.notes || "";
+
+    apptModal.classList.remove("hidden");
+    apptModal.classList.add("flex");
+  }
+
+  function renderAppointmentsView() {
+    if (!apptGridEl) return;
+    const today = todayIso();
+    const total = appointmentsState.length;
+    const upcomingCount = appointmentsState.filter(a => (a.status === "Scheduled" || a.status === "Rescheduled") && (a.date || "") >= today).length;
+    const todayCount = appointmentsState.filter(a => a.date === today && a.status !== "Cancelled").length;
+    const completedCount = appointmentsState.filter(a => a.status === "Completed").length;
+
+    if (apptSummaryStrip) {
+      apptSummaryStrip.innerHTML = `
+        <div class="bg-black/60 border border-zinc-800 rounded-xl p-3">
+          <div class="text-[10px] uppercase tracking-wider text-zinc-400">Total Booked</div>
+          <div class="font-display text-xl font-bold gold-gradient-text mt-0.5">${total}</div>
+        </div>
+        <div class="bg-black/60 border border-zinc-800 rounded-xl p-3">
+          <div class="text-[10px] uppercase tracking-wider text-zinc-400">Upcoming</div>
+          <div class="font-display text-xl font-bold text-amber-300 mt-0.5">${upcomingCount}</div>
+        </div>
+        <div class="bg-black/60 border border-zinc-800 rounded-xl p-3">
+          <div class="text-[10px] uppercase tracking-wider text-zinc-400">Today</div>
+          <div class="font-display text-xl font-bold text-white mt-0.5">${todayCount}</div>
+        </div>
+        <div class="bg-black/60 border border-zinc-800 rounded-xl p-3">
+          <div class="text-[10px] uppercase tracking-wider text-zinc-400">Completed</div>
+          <div class="font-display text-xl font-bold text-emerald-400 mt-0.5">${completedCount}</div>
+        </div>
+      `;
+    }
+
+    const q = (apptSearchEl ? apptSearchEl.value : "").trim().toLowerCase();
+    const stFilter = apptStatusFilterEl ? apptStatusFilterEl.value : "all";
+    const timeFilter = apptTimeFilterEl ? apptTimeFilterEl.value : "all";
+
+    const filtered = appointmentsState.filter(a => {
+      if (stFilter !== "all" && a.status !== stFilter) return false;
+      if (timeFilter === "today" && a.date !== today) return false;
+      if (timeFilter === "upcoming" && (a.date || "") < today) return false;
+      if (timeFilter === "past" && (a.date || "") >= today) return false;
+      const hay = `${a.title} ${a.clientName} ${a.company} ${a.phone} ${a.assignedTo} ${a.meetingType} ${a.location} ${a.notes}`.toLowerCase();
+      return !q || hay.includes(q);
+    }).sort((a, b) => `${a.date || ""}T${a.time || ""}`.localeCompare(`${b.date || ""}T${b.time || ""}`));
+
+    if (apptEmptyEl) apptEmptyEl.classList.toggle("hidden", filtered.length > 0);
+
+    const statusBadgeClass = (st) => {
+      if (st === "Completed") return "bg-emerald-500/20 text-emerald-300 border-emerald-400/40";
+      if (st === "Cancelled") return "bg-red-500/15 text-red-300 border-red-400/40";
+      if (st === "Rescheduled") return "bg-sky-500/20 text-sky-300 border-sky-400/40";
+      return "bg-amber-400/15 text-amber-300 border-amber-400/40";
+    };
+
+    apptGridEl.innerHTML = filtered.map(a => `
+      <div class="bg-black/65 border border-zinc-800 hover:border-amber-400/40 rounded-2xl p-4 space-y-3 transition flex flex-col justify-between">
+        <div class="space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-400/15 text-amber-300">${esc(a.meetingType || "Meeting")}</span>
+              <h3 class="font-bold text-sm text-white mt-1.5">${esc(a.title || "Client Appointment")}</h3>
+            </div>
+            <select data-appt-status="${esc(a.id)}" class="px-2 py-1 rounded-lg border text-[10px] font-semibold bg-zinc-950 ${statusBadgeClass(a.status)}">
+              ${["Scheduled", "Rescheduled", "Completed", "Cancelled"].map(st => `<option value="${st}" ${a.status === st ? "selected" : ""}>${st}</option>`).join("")}
+            </select>
+          </div>
+          <div class="text-xs text-amber-200 font-medium">📅 ${esc(a.date || "TBD")} • 🕒 ${esc(a.time || "TBD")}</div>
+          <div class="text-xs text-zinc-300">
+            <div><strong class="text-white">${esc(a.clientName)}</strong>${a.company ? ` (${esc(a.company)})` : ""}</div>
+            ${a.phone ? `<div class="text-zinc-400 mt-0.5">📞 <a href="tel:${esc(a.phone)}" class="hover:text-amber-300">${esc(a.phone)}</a>${a.email ? ` • ${esc(a.email)}` : ""}</div>` : ""}
+          </div>
+          <div class="text-[11px] text-zinc-400 space-y-0.5 pt-1 border-t border-zinc-800/80">
+            <div><span class="text-zinc-500">Assigned:</span> <span class="text-zinc-200">${esc(a.assignedTo || "Shikha Sharma")}</span></div>
+            ${a.location ? `<div><span class="text-zinc-500">Location/Link:</span> <span class="text-zinc-200">${esc(a.location)}</span></div>` : ""}
+            ${a.notes ? `<div class="text-zinc-500 italic line-clamp-2 pt-0.5">"${esc(a.notes)}"</div>` : ""}
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-zinc-800/80">
+          <button type="button" data-appt-edit="${esc(a.id)}" class="px-3 py-1 rounded-lg border gold-border text-[11px] text-amber-300 hover:bg-amber-400 hover:text-black">Edit</button>
+          <button type="button" data-appt-del="${esc(a.id)}" class="px-2.5 py-1 rounded-lg border border-red-400/40 text-[11px] text-red-300 hover:bg-red-500/20">Delete</button>
+        </div>
+      </div>
+    `).join("");
+
+    apptGridEl.querySelectorAll("[data-appt-status]").forEach(sel => {
+      sel.addEventListener("change", async () => {
+        const id = sel.getAttribute("data-appt-status");
+        let updated = null;
+        appointmentsState = appointmentsState.map(x => {
+          if (x.id !== id) return x;
+          updated = { ...x, status: sel.value, updatedAt: new Date().toISOString() };
+          return updated;
+        });
+        saveJsonStorage(APPOINTMENTS_KEY, appointmentsState);
+        if (isSupabaseMode() && supabaseAuthed && updated && typeof sb.upsertAppointment === "function") {
+          try { await sb.upsertAppointment(updated); } catch (_) {}
+        }
+        renderAppointmentsView();
+        renderAnalyticsDashboard();
+        showBanner(`Appointment marked ${sel.value}.`);
+      });
+    });
+
+    apptGridEl.querySelectorAll("[data-appt-edit]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const a = appointmentsState.find(x => x.id === btn.getAttribute("data-appt-edit"));
+        if (a) openAppointmentModal(a);
+      });
+    });
+
+    apptGridEl.querySelectorAll("[data-appt-del]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        if (!confirm("Delete this appointment?")) return;
+        const id = btn.getAttribute("data-appt-del");
+        appointmentsState = appointmentsState.filter(x => x.id !== id);
+        saveJsonStorage(APPOINTMENTS_KEY, appointmentsState);
+        if (isSupabaseMode() && supabaseAuthed && typeof sb.deleteAppointment === "function") {
+          try { await sb.deleteAppointment(id); } catch (_) {}
+        }
+        updateSidebarBadges();
+        renderAppointmentsView();
+        renderAnalyticsDashboard();
+        showBanner("Appointment deleted.");
       });
     });
   }
@@ -1818,6 +2297,67 @@ document.addEventListener("DOMContentLoaded", () => {
       const rows = [headers.join(","), ...contacts.map(c => [c.name, c.role, c.company, c.city, c.phone, c.email, c.tags, c.source, c.leadCount, c.chatCount, c.notes].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","))];
       const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `M4M_CRM_Contacts_${todayIso()}.csv`; a.click(); URL.revokeObjectURL(a.href);
+    });
+  }
+
+  // Appointments Events
+  [apptSearchEl, apptStatusFilterEl, apptTimeFilterEl].forEach(el => el && el.addEventListener("input", renderAppointmentsView));
+  if (addApptBtn) addApptBtn.addEventListener("click", () => openAppointmentModal());
+  if (closeApptModalBtn && apptModal) {
+    closeApptModalBtn.addEventListener("click", () => {
+      apptModal.classList.add("hidden");
+      apptModal.classList.remove("flex");
+    });
+  }
+  if (apptLinkSelect) {
+    apptLinkSelect.addEventListener("change", () => {
+      const idx = apptLinkSelect.value;
+      if (idx === "") return;
+      const list = getMergedContacts();
+      const chosen = list[Number(idx)];
+      if (!chosen) return;
+      if (apptClientNameInput) apptClientNameInput.value = chosen.name || "";
+      if (apptCompanyInput) apptCompanyInput.value = chosen.company || "";
+      if (apptPhoneInput) apptPhoneInput.value = chosen.phone || "";
+      if (apptEmailInput) apptEmailInput.value = chosen.email || "";
+      if (apptLocationInput && !apptLocationInput.value) apptLocationInput.value = chosen.city || "";
+      if (apptTitleInput && !apptTitleInput.value) apptTitleInput.value = `Client Consultation — ${chosen.name}`;
+    });
+  }
+  if (apptForm) {
+    apptForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const editId = apptEditId ? apptEditId.value.trim() : "";
+      const record = {
+        id: editId || `appt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        title: apptTitleInput.value.trim(),
+        meetingType: apptTypeInput ? apptTypeInput.value : "Site Recce",
+        clientName: apptClientNameInput.value.trim(),
+        company: apptCompanyInput ? apptCompanyInput.value.trim() : "",
+        phone: apptPhoneInput.value.trim(),
+        email: apptEmailInput ? apptEmailInput.value.trim() : "",
+        date: apptDateInput.value,
+        time: apptTimeInput.value,
+        status: apptStatusInput ? apptStatusInput.value : "Scheduled",
+        assignedTo: apptAssigneeInput ? apptAssigneeInput.value : "Shikha Sharma",
+        location: apptLocationInput ? apptLocationInput.value.trim() : "",
+        leadId: apptLeadId ? apptLeadId.value.trim() : "",
+        notes: apptNotesInput ? apptNotesInput.value.trim() : "",
+        updatedAt: new Date().toISOString()
+      };
+      appointmentsState = editId
+        ? appointmentsState.map(x => x.id === editId ? record : x)
+        : [record, ...appointmentsState];
+      saveJsonStorage(APPOINTMENTS_KEY, appointmentsState);
+      if (isSupabaseMode() && supabaseAuthed && typeof sb.upsertAppointment === "function") {
+        try { await sb.upsertAppointment(record); } catch (err) { showBanner(err.message, true); }
+      }
+      apptModal.classList.add("hidden");
+      apptModal.classList.remove("flex");
+      updateSidebarBadges();
+      renderAppointmentsView();
+      renderAnalyticsDashboard();
+      showBanner(editId ? "Appointment updated!" : "Appointment scheduled in CRM!");
     });
   }
 

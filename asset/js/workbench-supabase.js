@@ -529,6 +529,61 @@
     if (error) throw new Error(error.message);
   }
 
+  async function fetchAppointments() {
+    const client = await getClient();
+    const { data, error } = await client
+      .from("crm_appointments")
+      .select("*")
+      .order("appointment_date", { ascending: true });
+    if (error) throw new Error(error.message);
+    return (data || []).map(r => ({
+      id: r.id,
+      title: r.title,
+      clientName: r.client_name,
+      phone: r.phone,
+      email: r.email,
+      company: r.company,
+      meetingType: r.meeting_type,
+      date: r.appointment_date,
+      time: r.appointment_time,
+      assignedTo: r.assigned_to,
+      location: r.location_or_link,
+      status: r.status,
+      leadId: r.lead_id,
+      notes: r.notes,
+      createdAt: r.created_at,
+      updatedAt: r.updated_at
+    }));
+  }
+
+  async function upsertAppointment(appt) {
+    const client = await getClient();
+    const { error } = await client.from("crm_appointments").upsert({
+      id: appt.id,
+      title: appt.title || "",
+      client_name: appt.clientName || "",
+      phone: appt.phone || "",
+      email: appt.email || "",
+      company: appt.company || "",
+      meeting_type: appt.meetingType || "Site Recce",
+      appointment_date: appt.date || "",
+      appointment_time: appt.time || "",
+      assigned_to: appt.assignedTo || "Shikha Sharma",
+      location_or_link: appt.location || "",
+      status: appt.status || "Scheduled",
+      lead_id: appt.leadId || "",
+      notes: appt.notes || "",
+      updated_at: new Date().toISOString()
+    }, { onConflict: "id" });
+    if (error) throw new Error(error.message);
+  }
+
+  async function deleteAppointment(id) {
+    const client = await getClient();
+    const { error } = await client.from("crm_appointments").delete().eq("id", id);
+    if (error) throw new Error(error.message);
+  }
+
   root.M4MSupabaseAdapter = {
     getConfig,
     saveConfig,
@@ -554,6 +609,9 @@
     fetchContacts,
     upsertContact,
     deleteContact,
+    fetchAppointments,
+    upsertAppointment,
+    deleteAppointment,
     fetchChatSessions,
     fetchChatMessagesAdmin,
     sendSupportReply,

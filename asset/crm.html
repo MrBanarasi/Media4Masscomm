@@ -50,7 +50,7 @@
         <img src="img/logo.webp" alt="Media 4 Masscomm" class="h-9 w-auto object-contain shrink-0" />
         <div class="min-w-0">
           <div class="font-display text-sm sm:text-base font-bold gold-gradient-text truncate">M4M Private CRM</div>
-          <div id="crmActiveModuleSubtitle" class="text-[11px] text-zinc-400 hidden sm:block">Analytics • Contacts • Leads • Live Chat • Blog Studio</div>
+          <div id="crmActiveModuleSubtitle" class="text-[11px] text-zinc-400 hidden sm:block">Analytics • Leads • Contacts • Appointments • Live Chat • Blog Studio</div>
         </div>
       </div>
 
@@ -156,6 +156,11 @@
               class="crm-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-transparent text-zinc-300 hover:border-amber-400/30 hover:bg-zinc-900 font-medium text-xs sm:text-sm text-left transition">
               <span>👥 Contacts</span>
               <span id="navBadgeContacts" class="px-1.5 py-0.5 rounded-full bg-zinc-800 text-amber-300 text-[10px] font-bold">0</span>
+            </button>
+            <button type="button" data-crm-tab="appointments"
+              class="crm-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-transparent text-zinc-300 hover:border-amber-400/30 hover:bg-zinc-900 font-medium text-xs sm:text-sm text-left transition">
+              <span>📅 Appointments</span>
+              <span id="navBadgeAppointments" class="px-1.5 py-0.5 rounded-full bg-zinc-800 text-amber-300 text-[10px] font-bold">0</span>
             </button>
             <button type="button" data-crm-tab="chat"
               class="crm-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-transparent text-zinc-300 hover:border-amber-400/30 hover:bg-zinc-900 font-medium text-xs sm:text-sm text-left transition">
@@ -312,8 +317,8 @@
         <div class="bg-zinc-900/75 border gold-border rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
-              <h2 class="font-display text-lg sm:text-xl font-bold gold-gradient-text">Contacts &amp; Client Directory</h2>
-              <p class="text-[11px] text-zinc-400">Unified directory auto-synced from Leads, Chat Sessions &amp; manually saved contacts.</p>
+              <h2 class="font-display text-lg sm:text-xl font-bold gold-gradient-text">Contacts &amp; Qualified Client Directory</h2>
+              <p class="text-[11px] text-zinc-400">Directory synced strictly from Qualified Leads (Qualified / Proposal Sent / Won) &amp; manually added contacts.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <input type="search" id="crmContactSearch" placeholder="Search contact, company, phone, email, tag..."
@@ -348,7 +353,48 @@
             </table>
           </div>
           <p id="crmContactsEmpty" class="hidden text-center py-8 text-zinc-400 text-xs">
-            No contacts found yet. Every visitor lead, chat inquiry, or manually created contact appears here cleanly.
+            No qualified contacts found yet. Change a lead's stage to Qualified (or Proposal Sent / Won), or click + Add Contact.
+          </p>
+        </div>
+      </div>
+
+      <!-- ==================== PANEL 3B: APPOINTMENTS & SCHEDULE ==================== -->
+      <div id="crmTabAppointments" class="crm-tab-panel hidden space-y-4">
+        <div class="bg-zinc-900/75 border gold-border rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display text-lg sm:text-xl font-bold gold-gradient-text">Appointments &amp; Client Meetings</h2>
+              <p class="text-[11px] text-zinc-400">Schedule site recce, 3D design pitches, venue walkthroughs, and client follow-ups.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="search" id="crmApptSearch" placeholder="Search client, title, assignee, company..."
+                class="bg-black/75 border gold-border rounded-xl px-4 py-2 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 w-full sm:w-64" />
+              <select id="crmApptStatusFilter" class="bg-black/75 border gold-border rounded-xl px-3 py-2 text-xs text-zinc-300">
+                <option value="all">All Statuses</option>
+                <option value="Scheduled">Scheduled</option>
+                <option value="Rescheduled">Rescheduled</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <select id="crmApptTimeFilter" class="bg-black/75 border gold-border rounded-xl px-3 py-2 text-xs text-zinc-300">
+                <option value="all">All Dates</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="today">Today</option>
+                <option value="past">Past</option>
+              </select>
+              <button type="button" id="crmAddApptBtn"
+                class="px-4 py-2 rounded-xl bg-amber-400 text-black font-semibold text-xs hover:brightness-110 transition">
+                + Schedule Appointment
+              </button>
+            </div>
+          </div>
+
+          <div id="crmApptSummaryStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+          <div id="crmApptGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+
+          <p id="crmApptEmpty" class="hidden text-center py-8 text-zinc-400 text-xs">
+            No appointments scheduled matching your filters. Click "+ Schedule Appointment" to book a site recce or client call.
           </p>
         </div>
       </div>
@@ -933,6 +979,80 @@
         <textarea id="crmContactNotes" rows="2" placeholder="Contact notes..." class="w-full bg-black border gold-border rounded-xl px-3.5 py-2.5 text-white"></textarea>
         <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold">
           Save Contact
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Appointment Modal -->
+  <div id="crmAppointmentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="w-full max-w-xl max-h-[92vh] overflow-y-auto bg-zinc-950 border gold-border rounded-2xl p-6 gold-glow space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="crmApptModalHeading" class="font-display text-xl font-bold gold-gradient-text">Schedule Appointment</h3>
+        <button type="button" id="crmCloseApptModalBtn" class="text-amber-300 font-bold">✕</button>
+      </div>
+      <form id="crmAppointmentForm" class="space-y-3 text-xs sm:text-sm">
+        <input type="hidden" id="crmApptEditId" value="" />
+        <input type="hidden" id="crmApptLeadId" value="" />
+        <div>
+          <label for="crmApptLinkSelect" class="block text-[11px] text-zinc-400 mb-1">Quick-Fill from Qualified Lead / Contact (Optional)</label>
+          <select id="crmApptLinkSelect" class="w-full bg-black border gold-border rounded-xl px-3.5 py-2 text-zinc-200">
+            <option value="">-- Enter client details manually --</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="text" id="crmApptTitle" required placeholder="Appointment Title (e.g. Site Recce - Golf Course Rd)" class="bg-black border gold-border rounded-xl px-3.5 py-2.5 text-white" />
+          <select id="crmApptType" class="bg-black border gold-border rounded-xl px-3.5 py-2.5 text-zinc-200">
+            <option value="Site Recce">Site Recce</option>
+            <option value="3D Design Review">3D Design Review</option>
+            <option value="Proposal Pitch">Proposal Pitch</option>
+            <option value="Discovery Call">Discovery Call</option>
+            <option value="Venue Walkthrough">Venue Walkthrough</option>
+            <option value="Handover / Briefing">Handover / Briefing</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="text" id="crmApptClientName" required placeholder="Client Full Name" class="bg-black border gold-border rounded-xl px-3.5 py-2.5 text-white" />
+          <input type="text" id="crmApptCompany" placeholder="Company / Brand Name" class="bg-black border gold-border rounded-xl px-3.5 py-2.5 text-white" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="tel" id="crmApptPhone" required placeholder="Phone / WhatsApp Number" class="bg-black border gold-border rounded-xl px-3.5 py-2.5 text-white" />
+          <input type="email" id="crmApptEmail" placeholder="Email Address" class="bg-black border gold-border rounded-xl px-3.5 py-2.5 text-white" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="crmApptDate" class="block text-[11px] text-zinc-400 mb-1">Date *</label>
+            <input type="date" id="crmApptDate" required class="w-full bg-black border gold-border rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label for="crmApptTime" class="block text-[11px] text-zinc-400 mb-1">Time *</label>
+            <input type="time" id="crmApptTime" required class="w-full bg-black border gold-border rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label for="crmApptStatus" class="block text-[11px] text-zinc-400 mb-1">Status</label>
+            <select id="crmApptStatus" class="w-full bg-black border gold-border rounded-xl px-3 py-2 text-zinc-200">
+              <option value="Scheduled">Scheduled</option>
+              <option value="Rescheduled">Rescheduled</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <select id="crmApptAssignee" class="bg-black border gold-border rounded-xl px-3.5 py-2.5 text-zinc-200">
+            <option value="Shikha Sharma">Shikha Sharma (Operation Manager)</option>
+            <option value="Abhishek Singh Rawat">Abhishek Singh Rawat (Sr. Operation Manager)</option>
+            <option value="Harsh Singh">Harsh Singh (Site Branding &amp; Fabrication)</option>
+            <option value="Sanjay Singh">Sanjay Singh (Operation Head)</option>
+            <option value="Anuj Vishwakarma">Anuj Vishwakarma (Creative Head)</option>
+            <option value="Shubham Varshney">Shubham Varshney (Director)</option>
+            <option value="Sunil Negi">Sunil Negi (Director)</option>
+          </select>
+          <input type="text" id="crmApptLocation" placeholder="Venue Address or Google Meet Link" class="bg-black border gold-border rounded-xl px-3.5 py-2.5 text-white" />
+        </div>
+        <textarea id="crmApptNotes" rows="2" placeholder="Agenda, dimensions, key deliverables..." class="w-full bg-black border gold-border rounded-xl px-3.5 py-2.5 text-white"></textarea>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold">
+          Save Appointment
         </button>
       </form>
     </div>
