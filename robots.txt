@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /asset/workbench.html
 Disallow: /asset/crm.html
 
 Sitemap: https://mrbanarasi.github.io/Media4Masscomm/sitemap.xml

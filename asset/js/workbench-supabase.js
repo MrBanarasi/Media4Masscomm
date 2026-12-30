@@ -485,6 +485,50 @@
     if (error) throw new Error(error.message);
   }
 
+  async function fetchContacts() {
+    const client = await getClient();
+    const { data, error } = await client.from("crm_contacts").select("*").order("updated_at", { ascending: false });
+    if (error) throw new Error(error.message);
+    return (data || []).map(r => ({
+      id: r.id,
+      name: r.name,
+      phone: r.phone,
+      email: r.email,
+      company: r.company,
+      city: r.city,
+      role: r.role,
+      tags: r.tags,
+      source: r.source,
+      notes: r.notes,
+      createdAt: r.created_at,
+      updatedAt: r.updated_at
+    }));
+  }
+
+  async function upsertContact(contact) {
+    const client = await getClient();
+    const { error } = await client.from("crm_contacts").upsert({
+      id: contact.id,
+      name: contact.name || "",
+      phone: contact.phone || "",
+      email: contact.email || "",
+      company: contact.company || "",
+      city: contact.city || "",
+      role: contact.role || "",
+      tags: contact.tags || "",
+      source: contact.source || "Manual",
+      notes: contact.notes || "",
+      updated_at: new Date().toISOString()
+    }, { onConflict: "id" });
+    if (error) throw new Error(error.message);
+  }
+
+  async function deleteContact(id) {
+    const client = await getClient();
+    const { error } = await client.from("crm_contacts").delete().eq("id", id);
+    if (error) throw new Error(error.message);
+  }
+
   root.M4MSupabaseAdapter = {
     getConfig,
     saveConfig,
@@ -507,6 +551,9 @@
     fetchLeads,
     upsertLead,
     deleteLead,
+    fetchContacts,
+    upsertContact,
+    deleteContact,
     fetchChatSessions,
     fetchChatMessagesAdmin,
     sendSupportReply,

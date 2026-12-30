@@ -1,5 +1,5 @@
 // Media 4 Masscomm Pvt. Ltd. — Published & Draft Blog Posts Dataset
-// Managed via asset/workbench.html
+// Managed via M4M CRM Blog Studio
 
 window.M4M_DEFAULT_BLOGS = [
   {

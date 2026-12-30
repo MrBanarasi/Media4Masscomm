@@ -688,7 +688,7 @@ ${keywordsMeta ? `  <meta name="keywords" content="${escapeHtml(keywordsMeta)}" 
 
   function generateBlogDataJs(posts) {
     const normalized = (posts || []).map(normalizePost);
-    return `// Media 4 Masscomm Pvt. Ltd. — Published & Draft Blog Posts Dataset\n// Managed via asset/workbench.html\n\nwindow.M4M_DEFAULT_BLOGS = ${JSON.stringify(normalized, null, 2)};\n`;
+    return `// Media 4 Masscomm Pvt. Ltd. — Published & Draft Blog Posts Dataset\n// Managed via M4M CRM Blog Studio\n\nwindow.M4M_DEFAULT_BLOGS = ${JSON.stringify(normalized, null, 2)};\n`;
   }
 
   function generateSitemapXml(posts, staticLastmodMap = {}) {
@@ -729,7 +729,7 @@ ${keywordsMeta ? `  <meta name="keywords" content="${escapeHtml(keywordsMeta)}" 
   }
 
   function generateRobotsTxt() {
-    return `User-agent: *\nAllow: /\nDisallow: /asset/workbench.html\nDisallow: /asset/crm.html\n\nSitemap: ${SITE_BASE_URL}/sitemap.xml\n`;
+    return `User-agent: *\nAllow: /\nDisallow: /asset/crm.html\n\nSitemap: ${SITE_BASE_URL}/sitemap.xml\n`;
   }
 
   // Pure-JS CRC32 + Uncompressed ZIP Archive Builder (zero external dependencies)

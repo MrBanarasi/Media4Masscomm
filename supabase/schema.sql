@@ -309,4 +309,33 @@ create policy "Admins manage chatbot knowledge"
   using (public.is_blog_admin())
   with check (public.is_blog_admin());
 
+-- ============================================================
+-- CRM CONTACTS DIRECTORY (Admin only)
+-- ============================================================
+
+create table if not exists public.crm_contacts (
+  id text primary key,
+  name text not null default '',
+  phone text not null default '',
+  email text not null default '',
+  company text not null default '',
+  city text not null default '',
+  role text not null default '',
+  tags text not null default '',
+  source text not null default 'Manual',
+  notes text not null default '',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.crm_contacts enable row level security;
+
+drop policy if exists "Admins full access to crm_contacts" on public.crm_contacts;
+create policy "Admins full access to crm_contacts"
+  on public.crm_contacts
+  for all
+  to authenticated
+  using (public.is_blog_admin())
+  with check (public.is_blog_admin());
+
 

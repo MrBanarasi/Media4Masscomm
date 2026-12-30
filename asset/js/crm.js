@@ -1,4 +1,5 @@
-// Media 4 Masscomm Private CRM — Leads Pipeline, Live Support Chat & Blog Operations
+// Media 4 Masscomm Private CRM Command Center
+// Unifies: Customizable Zoho-style Analytics, Contacts, Leads Kanban/Table, Live Support Chat, Blogs & SEO Studio, and Anuj AI Training
 document.addEventListener("DOMContentLoaded", () => {
   const loginSection = document.getElementById("crmLoginSection");
   const dashboard = document.getElementById("crmDashboard");
@@ -12,6 +13,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const CRM_USER = "admin";
   const CRM_PASS_HASH = "7e35612b9753131b771d054becdd8f5b82c886878dff56e059f926ca57d6416e";
 
+  const CONTACTS_KEY = "m4m_crm_contacts_v1";
+  const ANALYTICS_CFG_KEY = "m4m_crm_analytics_cfg_v1";
+  const CUSTOM_METRICS_KEY = "m4m_crm_custom_metrics_v1";
+
+  // Global & Auth DOM
   const loginForm = document.getElementById("crmLoginForm");
   const userInput = document.getElementById("crmUsername");
   const passInput = document.getElementById("crmPassword");
@@ -19,6 +25,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const loginError = document.getElementById("crmLoginError");
   const authNotice = document.getElementById("crmAuthNoticeBox");
   const logoutBtn = document.getElementById("crmLogoutBtn");
+  const refreshBtn = document.getElementById("crmRefreshBtn");
+  const mobileSidebarToggle = document.getElementById("crmMobileSidebarToggle");
+  const sidebarEl = document.getElementById("crmSidebar");
+  const activeModuleSubtitle = document.getElementById("crmActiveModuleSubtitle");
 
   const sbUrlEl = document.getElementById("crmSbUrl");
   const sbAnonEl = document.getElementById("crmSbAnonKey");
@@ -29,20 +39,31 @@ document.addEventListener("DOMContentLoaded", () => {
   const statusBanner = document.getElementById("crmStatusBanner");
   const agentNameInput = document.getElementById("crmAgentName");
   const toggleOnlineBtn = document.getElementById("crmToggleOnlineBtn");
-  const refreshBtn = document.getElementById("crmRefreshBtn");
   const waitingBadge = document.getElementById("crmWaitingBadge");
+  const navBadgeLeads = document.getElementById("navBadgeLeads");
+  const navBadgeContacts = document.getElementById("navBadgeContacts");
+  const navBadgeBlogs = document.getElementById("navBadgeBlogs");
 
-  const kpiTotalLeads = document.getElementById("kpiTotalLeads");
-  const kpiLeadSources = document.getElementById("kpiLeadSources");
-  const kpiNewLeads = document.getElementById("kpiNewLeads");
-  const kpiTotalChats = document.getElementById("kpiTotalChats");
-  const kpiWaitingChats = document.getElementById("kpiWaitingChats");
-  const kpiTotalBlogs = document.getElementById("kpiTotalBlogs");
-  const kpiDraftBlogs = document.getElementById("kpiDraftBlogs");
+  // Analytics DOM
+  const analyticsRangeEl = document.getElementById("crmAnalyticsRange");
+  const toggleCustomizeAnalyticsBtn = document.getElementById("crmToggleCustomizeAnalyticsBtn");
+  const analyticsCustomizePanel = document.getElementById("crmAnalyticsCustomizePanel");
+  const resetAnalyticsLayoutBtn = document.getElementById("crmResetAnalyticsLayoutBtn");
+  const analyticsWidgetToggles = document.getElementById("crmAnalyticsWidgetToggles");
+  const analyticsWidgetsContainer = document.getElementById("crmAnalyticsWidgetsContainer");
+  const openCustomMetricBtn = document.getElementById("crmOpenCustomMetricBtn");
+  const customMetricModal = document.getElementById("crmCustomMetricModal");
+  const closeCustomMetricBtn = document.getElementById("crmCloseCustomMetricBtn");
+  const customMetricForm = document.getElementById("crmCustomMetricForm");
 
+  // Leads DOM
   const leadSearchEl = document.getElementById("crmLeadSearch");
   const sourceFilterEl = document.getElementById("crmSourceFilter");
   const statusFilterEl = document.getElementById("crmStatusFilter");
+  const leadsViewKanbanBtn = document.getElementById("crmLeadsViewKanbanBtn");
+  const leadsViewTableBtn = document.getElementById("crmLeadsViewTableBtn");
+  const leadsKanbanWrap = document.getElementById("crmLeadsKanbanWrap");
+  const leadsTableWrap = document.getElementById("crmLeadsTableWrap");
   const leadsTbody = document.getElementById("crmLeadsTbody");
   const leadsEmpty = document.getElementById("crmLeadsEmpty");
   const addLeadBtn = document.getElementById("crmAddLeadBtn");
@@ -51,6 +72,28 @@ document.addEventListener("DOMContentLoaded", () => {
   const addLeadForm = document.getElementById("crmAddLeadForm");
   const exportCsvBtn = document.getElementById("crmExportCsvBtn");
 
+  // Contacts DOM
+  const contactSearchEl = document.getElementById("crmContactSearch");
+  const contactCityFilterEl = document.getElementById("crmContactCityFilter");
+  const contactsTbody = document.getElementById("crmContactsTbody");
+  const contactsEmpty = document.getElementById("crmContactsEmpty");
+  const addContactBtn = document.getElementById("crmAddContactBtn");
+  const exportContactsBtn = document.getElementById("crmExportContactsBtn");
+  const contactModal = document.getElementById("crmContactModal");
+  const closeContactModalBtn = document.getElementById("crmCloseContactModalBtn");
+  const contactModalHeading = document.getElementById("crmContactModalHeading");
+  const contactForm = document.getElementById("crmContactForm");
+  const contactEditId = document.getElementById("crmContactEditId");
+  const contactNameInput = document.getElementById("crmContactName");
+  const contactPhoneInput = document.getElementById("crmContactPhone");
+  const contactEmailInput = document.getElementById("crmContactEmail");
+  const contactCompanyInput = document.getElementById("crmContactCompany");
+  const contactCityInput = document.getElementById("crmContactCity");
+  const contactRoleInput = document.getElementById("crmContactRole");
+  const contactTagsInput = document.getElementById("crmContactTags");
+  const contactNotesInput = document.getElementById("crmContactNotes");
+
+  // Live Chat DOM
   const chatFilterEl = document.getElementById("crmChatFilter");
   const chatSessionList = document.getElementById("crmChatSessionList");
   const activeChatName = document.getElementById("crmActiveChatName");
@@ -58,19 +101,72 @@ document.addEventListener("DOMContentLoaded", () => {
   const activeChatControls = document.getElementById("crmActiveChatControls");
   const markResolvedBtn = document.getElementById("crmMarkResolvedBtn");
   const chatHistoryBox = document.getElementById("crmChatHistoryBox");
+  const chatMacrosBar = document.getElementById("crmChatMacrosBar");
   const replyForm = document.getElementById("crmReplyForm");
   const replyInput = document.getElementById("crmReplyInput");
   const replySendBtn = document.getElementById("crmReplySendBtn");
 
+  // Blogs & SEO Studio DOM (Merged Workbench)
   const blogSearchEl = document.getElementById("crmBlogSearch");
   const blogStatusFilterEl = document.getElementById("crmBlogStatusFilter");
   const blogsTbody = document.getElementById("crmBlogsTbody");
+  const blogsTotalLabel = document.getElementById("crmBlogsTotalLabel");
   const rebuildBtn = document.getElementById("crmRebuildBtn");
+  const toggleBlogEditorBtn = document.getElementById("crmToggleBlogEditorBtn");
+  const closeBlogEditorBtn = document.getElementById("crmCloseBlogEditorBtn");
+  const blogComposerBox = document.getElementById("crmBlogComposerBox");
+  const wbPackageSummary = document.getElementById("wbPackageSummary");
+  const wbPostForm = document.getElementById("wbPostForm");
+  const wbEditId = document.getElementById("wbEditId");
+  const wbOriginalSlug = document.getElementById("wbOriginalSlug");
+  const wbFormHeading = document.getElementById("wbFormHeading");
+  const wbResetFormBtn = document.getElementById("wbResetFormBtn");
+  const wbTitle = document.getElementById("wbTitle");
+  const wbSlug = document.getElementById("wbSlug");
+  const wbSlugStatus = document.getElementById("wbSlugStatus");
+  const wbUrlPreview = document.getElementById("wbUrlPreview");
+  const wbCategory = document.getElementById("wbCategory");
+  const wbStatus = document.getElementById("wbStatus");
+  const wbAuthor = document.getElementById("wbAuthor");
+  const wbDate = document.getElementById("wbDate");
+  const wbUpdatedDate = document.getElementById("wbUpdatedDate");
+  const wbReadTime = document.getElementById("wbReadTime");
+  const wbCover = document.getElementById("wbCover");
+  const wbCoverPreset = document.getElementById("wbCoverPreset");
+  const wbCoverUpload = document.getElementById("wbCoverUpload");
+  const wbCoverAlt = document.getElementById("wbCoverAlt");
+  const wbExcerpt = document.getElementById("wbExcerpt");
+  const wbAutoSeoBtn = document.getElementById("wbAutoSeoBtn");
+  const wbSeoTitle = document.getElementById("wbSeoTitle");
+  const wbSeoTitleCount = document.getElementById("wbSeoTitleCount");
+  const wbSeoDesc = document.getElementById("wbSeoDesc");
+  const wbSeoDescCount = document.getElementById("wbSeoDescCount");
+  const wbFocusKeyword = document.getElementById("wbFocusKeyword");
+  const wbSecondaryKeywords = document.getElementById("wbSecondaryKeywords");
+  const wbCanonicalUrl = document.getElementById("wbCanonicalUrl");
+  const wbRobots = document.getElementById("wbRobots");
+  const wbOgTitle = document.getElementById("wbOgTitle");
+  const wbOgDesc = document.getElementById("wbOgDesc");
+  const wbOgImage = document.getElementById("wbOgImage");
+  const wbContent = document.getElementById("wbContent");
+  const wbToggleSplitPreviewBtn = document.getElementById("wbToggleSplitPreviewBtn");
+  const wbLivePreviewBtn = document.getElementById("wbLivePreviewBtn");
+  const wbSplitPreviewBox = document.getElementById("wbSplitPreviewBox");
+  const wbSplitPreviewContent = document.getElementById("wbSplitPreviewContent");
+  const wbSaveDraftBtn = document.getElementById("wbSaveDraftBtn");
+  const wbSavePostBtn = document.getElementById("wbSavePostBtn");
+  const wbDownloadZipBtn = document.getElementById("wbDownloadZipBtn");
+  const wbDownloadDataBtn = document.getElementById("wbDownloadDataBtn");
+  const wbCopyDataBtn = document.getElementById("wbCopyDataBtn");
+  const wbGhRepo = document.getElementById("wbGhRepo");
+  const wbGhBranch = document.getElementById("wbGhBranch");
+  const wbGhToken = document.getElementById("wbGhToken");
+  const wbPushGithubBtn = document.getElementById("wbPushGithubBtn");
+  const wbGhStatus = document.getElementById("wbGhStatus");
+  const wbSeedSupabaseBtn = document.getElementById("wbSeedSupabaseBtn");
+  const wbResetDefaultsBtn = document.getElementById("wbResetDefaultsBtn");
 
-  const publicSnippetBox = document.getElementById("crmPublicSnippetBox");
-  const snippetPre = document.getElementById("crmSnippetPre");
-  const copySnippetBtn = document.getElementById("crmCopySnippetBtn");
-
+  // Chatbot DOM
   const botConfigForm = document.getElementById("crmBotConfigForm");
   const botAvatarPreview = document.getElementById("crmBotAvatarPreview");
   const botNameInput = document.getElementById("crmBotNameInput");
@@ -82,12 +178,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const botAutoHinglishChk = document.getElementById("crmBotAutoHinglishChk");
   const indexedBlogsCount = document.getElementById("crmIndexedBlogsCount");
   const blogsAutoCount = document.getElementById("crmBlogsAutoCount");
-
   const botSimForm = document.getElementById("crmBotSimForm");
   const botSimInput = document.getElementById("crmBotSimInput");
   const botSimMeta = document.getElementById("crmBotSimMeta");
   const botSimOutput = document.getElementById("crmBotSimOutput");
-
   const qaForm = document.getElementById("crmQaForm");
   const qaEditId = document.getElementById("crmQaEditId");
   const qaQuestion = document.getElementById("crmQaQuestion");
@@ -102,7 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const qaFileInput = document.getElementById("crmQaFileInput");
   const downloadQaTemplateBtn = document.getElementById("crmDownloadQaTemplateBtn");
   const exportQaCsvBtn = document.getElementById("crmExportQaCsvBtn");
-
+  const resetQaDefaultsBtn = document.getElementById("crmResetQaDefaultsBtn");
   const articleForm = document.getElementById("crmArticleForm");
   const articleEditId = document.getElementById("crmArticleEditId");
   const articleTitle = document.getElementById("crmArticleTitle");
@@ -113,16 +207,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const articlesCountEl = document.getElementById("crmArticlesCount");
   const articlesListEl = document.getElementById("crmArticlesList");
   const articleFileInput = document.getElementById("crmArticleFileInput");
-  const resetQaDefaultsBtn = document.getElementById("crmResetQaDefaultsBtn");
-  const chatMacrosBar = document.getElementById("crmChatMacrosBar");
   const macrosCountEl = document.getElementById("crmMacrosCount");
   const macroForm = document.getElementById("crmMacroForm");
   const macroLabelInput = document.getElementById("crmMacroLabel");
   const macroTextInput = document.getElementById("crmMacroText");
   const macrosListEl = document.getElementById("crmMacrosList");
 
+  const publicSnippetBox = document.getElementById("crmPublicSnippetBox");
+  const snippetPre = document.getElementById("crmSnippetPre");
+  const copySnippetBtn = document.getElementById("crmCopySnippetBtn");
+
+  // State
   let supabaseAuthed = false;
   let leadsState = [];
+  let manualContactsState = [];
   let chatSessionsState = [];
   let activeSessionId = "";
   let blogsState = [];
@@ -131,9 +229,24 @@ document.addEventListener("DOMContentLoaded", () => {
   let macrosState = [];
   let botConfigState = {};
   let supportStatusState = { is_online: false, agent_name: "M4M Support Team" };
+  let leadsViewMode = "kanban"; // Zoho-style default Kanban or Table
+  let slugManuallyEdited = false;
+  let canonicalManuallyEdited = false;
   let syncTimer = null;
 
+  const DEFAULT_ANALYTICS_WIDGETS = [
+    { id: "kpis", label: "Executive KPI Strip", visible: true },
+    { id: "customMetrics", label: "Custom KPI Cards", visible: true },
+    { id: "funnel", label: "Lead Pipeline Funnel", visible: true },
+    { id: "sources", label: "Leads by Source", visible: true },
+    { id: "services", label: "Leads by Service Vertical", visible: true },
+    { id: "cities", label: "Top Cities & Markets", visible: true },
+    { id: "timeline", label: "Recent Activity Timeline", visible: true },
+    { id: "contentBot", label: "Blogs & Anuj AI Summary", visible: true }
+  ];
+
   const isSupabaseMode = () => Boolean(sb && sb.isConfigured());
+  const todayIso = () => new Date().toISOString().slice(0, 10);
   const esc = (s) => String(s || "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -148,12 +261,64 @@ document.addEventListener("DOMContentLoaded", () => {
       ? "p-3.5 rounded-xl bg-red-500/15 border border-red-400/40 text-red-300 text-xs"
       : "p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs";
     statusBanner.classList.remove("hidden");
-    setTimeout(() => statusBanner.classList.add("hidden"), 5000);
+    setTimeout(() => statusBanner.classList.add("hidden"), 5500);
   };
 
   async function sha256Hex(text) {
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function loadJsonStorage(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed !== null && parsed !== undefined ? parsed : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function saveJsonStorage(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+  }
+
+  function getAnalyticsLayout() {
+    const saved = loadJsonStorage(ANALYTICS_CFG_KEY, null);
+    if (!Array.isArray(saved) || !saved.length) return DEFAULT_ANALYTICS_WIDGETS.map(w => ({ ...w }));
+    const savedIds = new Set(saved.map(w => w.id));
+    const missing = DEFAULT_ANALYTICS_WIDGETS.filter(w => !savedIds.has(w.id)).map(w => ({ ...w }));
+    return [...saved, ...missing];
+  }
+
+  function getCustomMetrics() {
+    const arr = loadJsonStorage(CUSTOM_METRICS_KEY, []);
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function getAllBlogPostsSafe() {
+    if (typeof window.getAllBlogPosts === "function") return window.getAllBlogPosts();
+    const fallback = Array.isArray(window.M4M_DEFAULT_BLOGS) ? window.M4M_DEFAULT_BLOGS : [];
+    const saved = loadJsonStorage("m4m_blog_posts_v1", null);
+    const list = Array.isArray(saved) && saved.length ? saved : fallback;
+    return engine ? list.map(engine.normalizePost) : list;
+  }
+
+  function saveBlogsSafe(list) {
+    if (typeof window.saveBlogsToStorage === "function") window.saveBlogsToStorage(list);
+    else saveJsonStorage("m4m_blog_posts_v1", list);
+  }
+
+  function getRedirectsSafe() {
+    if (typeof window.getBlogRedirects === "function") return window.getBlogRedirects();
+    const arr = loadJsonStorage("m4m_blog_redirects_v1", []);
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function saveRedirectsSafe(list) {
+    if (typeof window.saveBlogRedirects === "function") window.saveBlogRedirects(list);
+    else saveJsonStorage("m4m_blog_redirects_v1", list);
   }
 
   function refreshAuthUi() {
@@ -168,7 +333,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (authNotice) {
       authNotice.innerHTML = active
         ? "<strong>Supabase Auth Active:</strong> Sign in with your Supabase admin email &amp; password (JWT + RLS enforced)."
-        : "<strong>Local Mode Notice:</strong> Without Supabase connected, CRM syncs leads &amp; live chats in local browser tabs only. Connect Supabase below for multi-device live chat &amp; cloud storage.";
+        : "<strong>Local Mode Notice:</strong> Without Supabase connected, CRM syncs leads, contacts, chats &amp; blogs in local browser storage. Connect Supabase below for multi-device cloud sync.";
     }
     if (publicSnippetBox && snippetPre && active && supabaseAuthed && cfg) {
       publicSnippetBox.classList.remove("hidden");
@@ -178,42 +343,126 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // ---- Tab Switching ----
+  // ---- Zoho-Style Left Sidebar Navigation ----
   const tabBtns = document.querySelectorAll(".crm-tab-btn");
   const tabPanels = document.querySelectorAll(".crm-tab-panel");
+  const MODULE_SUBTITLES = {
+    analytics: "Customizable Analytics & Pipeline Intelligence",
+    leads: "Leads Pipeline — Kanban & Table Views",
+    contacts: "Unified Contacts & Client Directory",
+    chat: "Live Visitor Support & Saved Chat Transcripts",
+    blogs: "Blogs & SEO Publishing Studio (Static HTML + Sitemap + GitHub)",
+    chatbot: "Anuj AI Identity, Q&A Excel/CSV Training & Support Macros"
+  };
+
   function switchTab(name) {
     tabBtns.forEach(btn => {
       const act = btn.getAttribute("data-crm-tab") === name;
       btn.className = act
-        ? "crm-tab-btn px-4 py-2 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-xs sm:text-sm"
-        : "crm-tab-btn px-4 py-2 rounded-xl border gold-border text-amber-300 font-semibold text-xs sm:text-sm hover:bg-amber-400/10 transition";
+        ? "crm-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 text-black font-semibold text-xs sm:text-sm text-left transition"
+        : "crm-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-transparent text-zinc-300 hover:border-amber-400/30 hover:bg-zinc-900 font-medium text-xs sm:text-sm text-left transition";
     });
     tabPanels.forEach(p => p.classList.add("hidden"));
-    const targetId = name === "leads"
-      ? "crmTabLeads"
-      : name === "chat"
-        ? "crmTabChat"
-        : name === "chatbot"
-          ? "crmTabChatbot"
-          : "crmTabBlogs";
-    const el = document.getElementById(targetId);
+    const targetMap = {
+      analytics: "crmTabAnalytics",
+      leads: "crmTabLeads",
+      contacts: "crmTabContacts",
+      chat: "crmTabChat",
+      blogs: "crmTabBlogs",
+      chatbot: "crmTabChatbot"
+    };
+    const el = document.getElementById(targetMap[name] || "crmTabAnalytics");
     if (el) el.classList.remove("hidden");
+    if (activeModuleSubtitle) activeModuleSubtitle.textContent = MODULE_SUBTITLES[name] || MODULE_SUBTITLES.analytics;
+    // Close mobile sidebar after selection
+    if (sidebarEl && window.innerWidth < 1024) {
+      sidebarEl.classList.add("hidden");
+    }
   }
   tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.getAttribute("data-crm-tab"))));
 
+  if (mobileSidebarToggle && sidebarEl) {
+    mobileSidebarToggle.addEventListener("click", () => {
+      sidebarEl.classList.toggle("hidden");
+    });
+  }
+
+  // ---- Contacts Aggregation (Manual + Leads + Chat Sessions) ----
+  function getMergedContacts() {
+    const map = new Map();
+    const normalizePhone = (p) => String(p || "").replace(/\D/g, "").slice(-10);
+    const makeKey = (item) => {
+      const em = String(item.email || "").trim().toLowerCase();
+      if (em) return `em:${em}`;
+      const ph = normalizePhone(item.phone);
+      if (ph && ph.length >= 7) return `ph:${ph}`;
+      return `nm:${String(item.name || "visitor").trim().toLowerCase()}`;
+    };
+
+    const ensureEntry = (item, defaults) => {
+      const k = makeKey(item);
+      if (!map.has(k)) {
+        map.set(k, {
+          id: item.id || `ct-${k.replace(/[^a-z0-9]/gi, "_")}`,
+          name: item.name || "Website Visitor",
+          phone: item.phone || "",
+          email: item.email || "",
+          company: item.company || "",
+          city: item.city || "",
+          role: item.role || "",
+          tags: item.tags || "",
+          source: item.source || defaults.source || "CRM",
+          notes: item.notes || "",
+          leadCount: 0,
+          chatCount: 0,
+          isManual: Boolean(defaults.isManual),
+          updatedAt: item.updatedAt || item.createdAt || ""
+        });
+      }
+      const cur = map.get(k);
+      if (item.name && (cur.name === "Website Visitor" || defaults.isManual)) cur.name = item.name;
+      if (!cur.phone && item.phone) cur.phone = item.phone;
+      if (!cur.email && item.email) cur.email = item.email;
+      if (!cur.company && item.company) cur.company = item.company;
+      if (!cur.city && item.city) cur.city = item.city;
+      if (item.role) cur.role = item.role;
+      if (item.tags) cur.tags = item.tags;
+      if (item.notes && (!cur.notes || defaults.isManual)) cur.notes = item.notes;
+      return cur;
+    };
+
+    manualContactsState.forEach(c => ensureEntry(c, { isManual: true, source: c.source || "Manual" }));
+    leadsState.forEach(l => {
+      if (!l.name && !l.phone && !l.email) return;
+      const entry = ensureEntry(l, { isManual: false, source: l.source || "Lead" });
+      entry.leadCount++;
+    });
+    chatSessionsState.forEach(s => {
+      if (!s.visitorPhone && !s.visitorEmail && (!s.visitorName || s.visitorName === "Website Visitor")) return;
+      const entry = ensureEntry({
+        name: s.visitorName,
+        phone: s.visitorPhone,
+        email: s.visitorEmail,
+        company: s.visitorCompany,
+        city: s.visitorCity,
+        source: "ChatBOT",
+        createdAt: s.createdAt
+      }, { isManual: false, source: "ChatBOT" });
+      entry.chatCount++;
+    });
+
+    return Array.from(map.values()).sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
+  }
+
   // ---- Data Sync ----
   async function loadAllData() {
-    // 1. Support Status
     if (isSupabaseMode() && supabaseAuthed) {
-      try {
-        supportStatusState = await sb.getSupportStatusAdmin();
-      } catch (_) {}
+      try { supportStatusState = await sb.getSupportStatusAdmin(); } catch (_) {}
     } else if (bridge) {
       supportStatusState = bridge.getSupportStatusLocal();
     }
     renderSupportStatusBtn();
 
-    // 2. Leads
     const localLeads = bridge ? bridge.getLeads() : [];
     if (isSupabaseMode() && supabaseAuthed) {
       try {
@@ -228,7 +477,20 @@ document.addEventListener("DOMContentLoaded", () => {
       leadsState = localLeads;
     }
 
-    // 3. Chat Sessions
+    const localManualContacts = loadJsonStorage(CONTACTS_KEY, []);
+    if (isSupabaseMode() && supabaseAuthed && typeof sb.fetchContacts === "function") {
+      try {
+        const cloudContacts = await sb.fetchContacts();
+        const byId = new Map(cloudContacts.map(c => [c.id, c]));
+        localManualContacts.forEach(c => { if (!byId.has(c.id)) byId.set(c.id, c); });
+        manualContactsState = Array.from(byId.values());
+      } catch (_) {
+        manualContactsState = Array.isArray(localManualContacts) ? localManualContacts : [];
+      }
+    } else {
+      manualContactsState = Array.isArray(localManualContacts) ? localManualContacts : [];
+    }
+
     const localChats = bridge ? bridge.getChatSessions() : [];
     if (isSupabaseMode() && supabaseAuthed) {
       try {
@@ -243,24 +505,18 @@ document.addEventListener("DOMContentLoaded", () => {
       chatSessionsState = localChats;
     }
 
-    // 4. Blogs
-    let posts = [];
-    try {
-      const saved = localStorage.getItem("m4m_blog_posts_v1");
-      if (saved) posts = JSON.parse(saved);
-    } catch (_) {}
-    if (!Array.isArray(posts) || !posts.length) {
-      posts = Array.isArray(window.M4M_DEFAULT_BLOGS) ? [...window.M4M_DEFAULT_BLOGS] : [];
-    }
+    let posts = getAllBlogPostsSafe();
     if (isSupabaseMode() && supabaseAuthed) {
       try {
         const cloud = await sb.fetchAll();
-        if (Array.isArray(cloud.posts) && cloud.posts.length) posts = cloud.posts;
+        if (Array.isArray(cloud.posts) && cloud.posts.length) {
+          posts = cloud.posts.map(p => (engine ? engine.normalizePost(p) : p));
+          saveBlogsSafe(posts);
+        }
       } catch (_) {}
     }
-    blogsState = posts.map(p => (engine ? engine.normalizePost(p) : p));
+    blogsState = posts;
 
-    // 5. Chatbot Knowledge (Config, Q&As, Custom Training Articles, Pre-Reply Macros)
     if (isSupabaseMode() && supabaseAuthed && typeof sb.fetchChatbotKnowledgeAdmin === "function") {
       try {
         const cloudKb = await sb.fetchChatbotKnowledgeAdmin();
@@ -275,8 +531,10 @@ document.addEventListener("DOMContentLoaded", () => {
     articlesState = bridge ? bridge.getChatbotArticles() : [];
     macrosState = bridge && typeof bridge.getSupportMacros === "function" ? bridge.getSupportMacros() : [];
 
-    renderKpis();
-    renderLeadsTable();
+    updateSidebarBadges();
+    renderAnalyticsDashboard();
+    renderLeadsView();
+    renderContactsTable();
     renderChatSessionsList();
     renderChatMacrosBar();
     if (activeSessionId) await renderActiveChatThread(activeSessionId);
@@ -291,210 +549,564 @@ document.addEventListener("DOMContentLoaded", () => {
       agentNameInput.value = supportStatusState.agent_name;
     }
     toggleOnlineBtn.className = on
-      ? "px-4 py-2 rounded-xl border border-emerald-400 bg-emerald-500/20 text-emerald-300 text-xs font-semibold transition"
-      : "px-4 py-2 rounded-xl border border-zinc-600 bg-zinc-950 text-zinc-300 text-xs font-semibold hover:border-amber-400 transition";
-    toggleOnlineBtn.textContent = on
-      ? "🟢 Support Online (Live Chat ON)"
-      : "⚫ Support Offline (Click to Go Live)";
+      ? "w-full py-2 px-2.5 rounded-xl border border-emerald-400 bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold transition text-center"
+      : "w-full py-2 px-2.5 rounded-xl border border-zinc-600 bg-black text-zinc-300 text-[11px] font-semibold hover:border-amber-400 transition text-center";
+    toggleOnlineBtn.textContent = on ? "🟢 Support Online (Live ON)" : "⚫ Support Offline (Go Live)";
   }
 
-  function renderKpis() {
-    const newCount = leadsState.filter(l => l.status === "New").length;
+  function updateSidebarBadges() {
     const waitingCount = chatSessionsState.filter(c => c.status === "waiting_support" || c.unreadAdmin > 0).length;
-    const pubBlogs = blogsState.filter(b => b.status === "published").length;
-    const draftBlogs = blogsState.filter(b => b.status === "draft").length;
-
-    const srcCounts = { ChatBOT: 0, Contact: 0, Career: 0 };
-    leadsState.forEach(l => {
-      if (srcCounts[l.source] !== undefined) srcCounts[l.source]++;
-    });
-
-    if (kpiTotalLeads) kpiTotalLeads.textContent = String(leadsState.length);
-    if (kpiLeadSources) kpiLeadSources.textContent = `${srcCounts.ChatBOT} ChatBOT • ${srcCounts.Contact} Contact • ${srcCounts.Career} Career`;
-    if (kpiNewLeads) kpiNewLeads.textContent = String(newCount);
-    if (kpiTotalChats) kpiTotalChats.textContent = String(chatSessionsState.length);
-    if (kpiWaitingChats) kpiWaitingChats.textContent = `${waitingCount} waiting for reply`;
-    if (kpiTotalBlogs) kpiTotalBlogs.textContent = String(pubBlogs);
-    if (kpiDraftBlogs) kpiDraftBlogs.textContent = `${draftBlogs} drafts`;
-
+    if (navBadgeLeads) navBadgeLeads.textContent = String(leadsState.length);
+    if (navBadgeContacts) navBadgeContacts.textContent = String(getMergedContacts().length);
+    if (navBadgeBlogs) navBadgeBlogs.textContent = String(blogsState.filter(b => b.status !== "draft").length);
     if (waitingBadge) {
       waitingBadge.textContent = String(waitingCount);
       waitingBadge.classList.toggle("hidden", waitingCount === 0);
     }
   }
 
-  // ---- Leads Pipeline ----
-  const STATUS_OPTIONS = ["New", "Contacted", "Qualified", "Proposal Sent", "Won", "Closed"];
-
-  function renderLeadsTable() {
-    if (!leadsTbody) return;
-    const q = (leadSearchEl ? leadSearchEl.value : "").trim().toLowerCase();
-    const src = sourceFilterEl ? sourceFilterEl.value : "all";
-    const st = statusFilterEl ? statusFilterEl.value : "all";
-
-    const filtered = leadsState.filter(l => {
-      const sOk = src === "all" || l.source === src;
-      const stOk = st === "all" || l.status === st;
-      const txtOk = !q || [l.name, l.phone, l.email, l.company, l.service, l.city, l.notes]
-        .some(v => String(v || "").toLowerCase().includes(q));
-      return sOk && stOk && txtOk;
+  // ==================== ANALYTICS PANEL (ZOHO-STYLE CUSTOMIZABLE) ====================
+  function filterByRange(items, dateField, rangeKey) {
+    if (rangeKey === "all") return items;
+    const now = Date.now();
+    const days = rangeKey === "today" ? 1 : rangeKey === "7d" ? 7 : 30;
+    const cutoff = now - days * 86400000;
+    return items.filter(it => {
+      const ts = new Date(it[dateField] || 0).getTime();
+      return !isNaN(ts) && ts >= cutoff;
     });
+  }
 
-    if (!filtered.length) {
-      leadsTbody.innerHTML = "";
-      if (leadsEmpty) leadsEmpty.classList.remove("hidden");
-      return;
-    }
-    if (leadsEmpty) leadsEmpty.classList.add("hidden");
+  function renderAnalyticsCustomizeToggles() {
+    if (!analyticsWidgetToggles) return;
+    const layout = getAnalyticsLayout();
+    analyticsWidgetToggles.innerHTML = layout.map((w, idx) => `
+      <div class="p-2.5 rounded-xl bg-black/60 border border-zinc-800 flex items-center justify-between gap-2 text-xs">
+        <label class="inline-flex items-center gap-2 cursor-pointer text-zinc-200 truncate">
+          <input type="checkbox" data-an-toggle="${esc(w.id)}" ${w.visible ? "checked" : ""} class="accent-amber-400" />
+          <span class="truncate">${esc(w.label)}</span>
+        </label>
+        <div class="flex gap-1 shrink-0">
+          <button type="button" data-an-move="${idx}:-1" ${idx === 0 ? "disabled" : ""} class="px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-700 text-[10px] text-amber-300 disabled:opacity-30">↑</button>
+          <button type="button" data-an-move="${idx}:1" ${idx === layout.length - 1 ? "disabled" : ""} class="px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-700 text-[10px] text-amber-300 disabled:opacity-30">↓</button>
+        </div>
+      </div>
+    `).join("");
 
-    leadsTbody.innerHTML = filtered.map(l => {
-      const dt = l.createdAt ? new Date(l.createdAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "";
-      const optionsHtml = STATUS_OPTIONS.map(opt =>
-        `<option value="${opt}" ${l.status === opt ? "selected" : ""}>${opt}</option>`
-      ).join("");
-      const chatBtn = l.chatSessionId
-        ? `<button type="button" data-open-chat="${esc(l.chatSessionId)}" class="px-2.5 py-1 rounded-lg border gold-border text-amber-300 text-[11px] hover:bg-amber-400 hover:text-black transition">View Chat</button>`
-        : "";
-      return `
-        <tr class="hover:bg-black/40 transition align-top">
-          <td class="py-3 px-3 whitespace-nowrap">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-400/15 text-amber-300 border gold-border">${esc(l.source)}</span>
-            <div class="text-[11px] text-zinc-500 mt-1">${esc(dt)}</div>
-          </td>
-          <td class="py-3 px-3">
-            <div class="font-semibold text-white">${esc(l.name || "Unnamed")}</div>
-            <div class="text-xs text-zinc-400">${esc(l.company || "—")}</div>
-          </td>
-          <td class="py-3 px-3 whitespace-nowrap">
-            <div><a href="tel:${esc(l.phone)}" class="text-amber-300 hover:underline">${esc(l.phone || "—")}</a></div>
-            <div class="text-xs text-zinc-400"><a href="mailto:${esc(l.email)}" class="hover:underline">${esc(l.email || "—")}</a></div>
-          </td>
-          <td class="py-3 px-3">
-            <div class="text-zinc-200 font-medium">${esc(l.service || "—")}</div>
-            <div class="text-xs text-zinc-400">${esc(l.city || "—")}</div>
-          </td>
-          <td class="py-3 px-3">
-            <select data-lead-status="${esc(l.id)}" class="bg-black border gold-border rounded-lg px-2.5 py-1 text-xs text-amber-200 focus:outline-none">
-              ${optionsHtml}
-            </select>
-          </td>
-          <td class="py-3 px-3 min-w-[160px]">
-            <input type="text" data-lead-note="${esc(l.id)}" value="${esc(l.notes || l.details || "")}" placeholder="Add note..."
-              class="w-full bg-black/60 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-zinc-200 focus:border-amber-400 focus:outline-none" />
-          </td>
-          <td class="py-3 px-3 text-right whitespace-nowrap space-x-1.5">
-            ${chatBtn}
-            <button type="button" data-del-lead="${esc(l.id)}" class="px-2 py-1 rounded-lg border border-red-400/40 text-red-300 text-[11px] hover:bg-red-500/20">Del</button>
-          </td>
-        </tr>`;
-    }).join("");
-
-    leadsTbody.querySelectorAll("[data-lead-status]").forEach(sel => {
-      sel.addEventListener("change", async () => {
-        const id = sel.getAttribute("data-lead-status");
-        const lead = leadsState.find(x => x.id === id);
-        if (!lead) return;
-        lead.status = sel.value;
-        lead.updatedAt = new Date().toISOString();
-        await persistLeadUpdate(lead);
-        renderKpis();
-        showBanner(`Lead status updated to "${lead.status}".`);
+    analyticsWidgetToggles.querySelectorAll("[data-an-toggle]").forEach(chk => {
+      chk.addEventListener("change", () => {
+        const id = chk.getAttribute("data-an-toggle");
+        const next = getAnalyticsLayout().map(w => w.id === id ? { ...w, visible: chk.checked } : w);
+        saveJsonStorage(ANALYTICS_CFG_KEY, next);
+        renderAnalyticsDashboard();
       });
     });
 
-    leadsTbody.querySelectorAll("[data-lead-note]").forEach(inp => {
+    analyticsWidgetToggles.querySelectorAll("[data-an-move]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const [idxStr, dirStr] = btn.getAttribute("data-an-move").split(":");
+        const idx = Number(idxStr);
+        const target = idx + Number(dirStr);
+        const next = getAnalyticsLayout();
+        if (target < 0 || target >= next.length) return;
+        const [moved] = next.splice(idx, 1);
+        next.splice(target, 0, moved);
+        saveJsonStorage(ANALYTICS_CFG_KEY, next);
+        renderAnalyticsCustomizeToggles();
+        renderAnalyticsDashboard();
+      });
+    });
+  }
+
+  function renderBarListHtml(entries, total, barGradient = "from-amber-300 to-amber-600") {
+    if (!entries.length) return `<p class="text-xs text-zinc-500 py-4 text-center">No data recorded in this period.</p>`;
+    const denom = Math.max(total, 1);
+    return entries.map(([label, count]) => {
+      const pct = Math.round((count / denom) * 100);
+      return `
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <span class="text-zinc-200 font-medium truncate">${esc(label || "Unspecified")}</span>
+            <span class="text-amber-300 font-semibold shrink-0">${count} (${pct}%)</span>
+          </div>
+          <div class="h-2 rounded-full bg-black/80 border border-zinc-800 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r ${barGradient}" style="width:${Math.max(pct, 3)}%"></div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderAnalyticsDashboard() {
+    if (!analyticsWidgetsContainer) return;
+    const range = analyticsRangeEl ? analyticsRangeEl.value : "all";
+    const leads = filterByRange(leadsState, "createdAt", range);
+    const chats = filterByRange(chatSessionsState, "createdAt", range);
+    const contacts = getMergedContacts();
+    const layout = getAnalyticsLayout().filter(w => w.visible);
+    const customMetrics = getCustomMetrics();
+
+    const wonCount = leads.filter(l => l.status === "Won").length;
+    const convRate = leads.length ? Math.round((wonCount / leads.length) * 100) : 0;
+    const newCount = leads.filter(l => l.status === "New").length;
+    const waitingChats = chats.filter(c => c.status === "waiting_support" || c.unreadAdmin > 0).length;
+    const pubBlogs = blogsState.filter(b => b.status !== "draft").length;
+    const draftBlogs = blogsState.length - pubBlogs;
+
+    const countBy = (arr, fn) => {
+      const counts = new Map();
+      arr.forEach(x => {
+        const key = (fn(x) || "Unspecified").trim() || "Unspecified";
+        counts.set(key, (counts.get(key) || 0) + 1);
+      });
+      return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+    };
+
+    const stages = ["New", "Contacted", "Qualified", "Proposal Sent", "Won", "Closed"];
+    const funnelEntries = stages.map(st => [st, leads.filter(l => (l.status || "New") === st).length]);
+    const sourceEntries = countBy(leads, l => l.source || "ChatBOT");
+    const serviceEntries = countBy(leads, l => l.service || "General");
+    const cityEntries = countBy(leads, l => l.city || "Unspecified").slice(0, 8);
+
+    const blocks = [];
+    layout.forEach(w => {
+      if (w.id === "kpis") {
+        blocks.push(`
+          <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5">
+            <div class="bg-zinc-900/75 border gold-border rounded-2xl p-4">
+              <div class="text-[11px] text-zinc-400 uppercase tracking-wider">Total Leads</div>
+              <div class="font-display text-2xl font-bold gold-gradient-text mt-1">${leads.length}</div>
+              <div class="text-[10px] text-zinc-500 mt-0.5">${newCount} New pending</div>
+            </div>
+            <div class="bg-zinc-900/75 border gold-border rounded-2xl p-4">
+              <div class="text-[11px] text-zinc-400 uppercase tracking-wider">Contacts</div>
+              <div class="font-display text-2xl font-bold text-white mt-1">${contacts.length}</div>
+              <div class="text-[10px] text-zinc-500 mt-0.5">Unified directory</div>
+            </div>
+            <div class="bg-zinc-900/75 border gold-border rounded-2xl p-4">
+              <div class="text-[11px] text-zinc-400 uppercase tracking-wider">Won / Rate</div>
+              <div class="font-display text-2xl font-bold text-emerald-400 mt-1">${wonCount} (${convRate}%)</div>
+              <div class="text-[10px] text-zinc-500 mt-0.5">Lead conversion</div>
+            </div>
+            <div class="bg-zinc-900/75 border gold-border rounded-2xl p-4">
+              <div class="text-[11px] text-zinc-400 uppercase tracking-wider">Visitor Chats</div>
+              <div class="font-display text-2xl font-bold text-amber-300 mt-1">${chats.length}</div>
+              <div class="text-[10px] text-zinc-500 mt-0.5">${waitingChats} need reply</div>
+            </div>
+            <div class="bg-zinc-900/75 border gold-border rounded-2xl p-4">
+              <div class="text-[11px] text-zinc-400 uppercase tracking-wider">Published Blogs</div>
+              <div class="font-display text-2xl font-bold text-white mt-1">${pubBlogs}</div>
+              <div class="text-[10px] text-zinc-500 mt-0.5">${draftBlogs} drafts</div>
+            </div>
+            <div class="bg-zinc-900/75 border gold-border rounded-2xl p-4">
+              <div class="text-[11px] text-zinc-400 uppercase tracking-wider">Anuj AI Rules</div>
+              <div class="font-display text-2xl font-bold text-amber-300 mt-1">${qaState.length + articlesState.length}</div>
+              <div class="text-[10px] text-zinc-500 mt-0.5">${qaState.length} Q&amp;As • ${articlesState.length} Docs</div>
+            </div>
+          </div>
+        `);
+      } else if (w.id === "customMetrics" && customMetrics.length) {
+        const cardsHtml = customMetrics.map(cm => {
+          const count = leads.filter(l => {
+            if (cm.source !== "all" && (l.source || "") !== cm.source) return false;
+            if (cm.status !== "all" && (l.status || "") !== cm.status) return false;
+            if (cm.service && !String(l.service || "").toLowerCase().includes(cm.service.toLowerCase())) return false;
+            if (cm.city && !String(l.city || "").toLowerCase().includes(cm.city.toLowerCase())) return false;
+            return true;
+          }).length;
+          return `
+            <div class="bg-zinc-900/75 border border-amber-400/40 rounded-2xl p-4 flex items-start justify-between gap-2">
+              <div>
+                <div class="text-xs font-semibold text-amber-300">${esc(cm.title)}</div>
+                <div class="font-display text-2xl font-bold text-white mt-1">${count}</div>
+                <div class="text-[10px] text-zinc-400 mt-0.5">${esc([cm.source !== "all" ? cm.source : "", cm.status !== "all" ? cm.status : "", cm.service, cm.city].filter(Boolean).join(" • ") || "All Leads")}</div>
+              </div>
+              <button type="button" data-del-metric="${esc(cm.id)}" class="text-zinc-500 hover:text-red-400 text-xs">✕</button>
+            </div>
+          `;
+        }).join("");
+        blocks.push(`
+          <div class="space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-amber-300">Your Custom KPI Cards</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">${cardsHtml}</div>
+          </div>
+        `);
+      } else if (w.id === "funnel") {
+        blocks.push(`
+          <div class="bg-zinc-900/75 border gold-border rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-base font-bold gold-gradient-text">Lead Pipeline Funnel</h3>
+              <span class="text-[11px] text-zinc-400">Across 6 Zoho Stages</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${renderBarListHtml(funnelEntries, leads.length, "from-amber-200 via-amber-400 to-amber-600")}
+            </div>
+          </div>
+        `);
+      } else if (w.id === "sources") {
+        blocks.push(`
+          <div class="bg-zinc-900/75 border gold-border rounded-2xl p-5 space-y-3">
+            <h3 class="font-display text-base font-bold gold-gradient-text">Leads by Channel / Source</h3>
+            ${renderBarListHtml(sourceEntries, leads.length, "from-emerald-400 to-emerald-600")}
+          </div>
+        `);
+      } else if (w.id === "services") {
+        blocks.push(`
+          <div class="bg-zinc-900/75 border gold-border rounded-2xl p-5 space-y-3">
+            <h3 class="font-display text-base font-bold gold-gradient-text">Leads by Service Vertical</h3>
+            ${renderBarListHtml(serviceEntries, leads.length, "from-amber-300 to-amber-600")}
+          </div>
+        `);
+      } else if (w.id === "cities") {
+        blocks.push(`
+          <div class="bg-zinc-900/75 border gold-border rounded-2xl p-5 space-y-3">
+            <h3 class="font-display text-base font-bold gold-gradient-text">Top Cities &amp; Markets</h3>
+            ${renderBarListHtml(cityEntries, leads.length, "from-sky-400 to-blue-600")}
+          </div>
+        `);
+      } else if (w.id === "timeline") {
+        const events = [
+          ...leads.slice(0, 6).map(l => ({
+            ts: l.createdAt || "",
+            badge: l.source || "Lead",
+            text: `${l.name || "Visitor"} (${l.service || "Inquiry"}) — Stage: ${l.status || "New"}`
+          })),
+          ...chats.slice(0, 4).map(c => ({
+            ts: c.lastMessageAt || c.createdAt || "",
+            badge: "Chat",
+            text: `${c.visitorName || "Visitor"}: ${(c.lastMessage || "").slice(0, 60)}`
+          }))
+        ].sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 7);
+
+        blocks.push(`
+          <div class="bg-zinc-900/75 border gold-border rounded-2xl p-5 space-y-3">
+            <h3 class="font-display text-base font-bold gold-gradient-text">Recent Activity Timeline</h3>
+            <div class="space-y-2">
+              ${events.length ? events.map(ev => `
+                <div class="p-2.5 rounded-xl bg-black/55 border border-zinc-800 flex items-center justify-between gap-3 text-xs">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="px-2 py-0.5 rounded bg-amber-400/15 text-amber-300 text-[10px] font-semibold shrink-0">${esc(ev.badge)}</span>
+                    <span class="text-zinc-200 truncate">${esc(ev.text)}</span>
+                  </div>
+                  <span class="text-[10px] text-zinc-500 shrink-0">${esc(ev.ts ? new Date(ev.ts).toLocaleDateString() : "")}</span>
+                </div>
+              `).join("") : `<p class="text-xs text-zinc-500 text-center py-4">No recent CRM activity yet.</p>`}
+            </div>
+          </div>
+        `);
+      } else if (w.id === "contentBot") {
+        blocks.push(`
+          <div class="bg-zinc-900/75 border gold-border rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 text-xs">
+            <div>
+              <div class="font-display text-base font-bold gold-gradient-text">Publishing &amp; AI Knowledge Health</div>
+              <div class="text-zinc-400 mt-1">Static SEO Blog Engine + Anuj AI Grounding synced seamlessly.</div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <span class="px-3 py-1.5 rounded-xl bg-black border gold-border text-amber-300 font-semibold">${pubBlogs} Live Blog Pages</span>
+              <span class="px-3 py-1.5 rounded-xl bg-black border gold-border text-emerald-300 font-semibold">${qaState.length} Trained Q&amp;As</span>
+              <span class="px-3 py-1.5 rounded-xl bg-black border gold-border text-zinc-300 font-semibold">${supportStatusState.is_online ? "Support Online" : "Support Offline"}</span>
+            </div>
+          </div>
+        `);
+      }
+    });
+
+    analyticsWidgetsContainer.innerHTML = blocks.join("");
+    analyticsWidgetsContainer.querySelectorAll("[data-del-metric]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-del-metric");
+        saveJsonStorage(CUSTOM_METRICS_KEY, getCustomMetrics().filter(m => m.id !== id));
+        renderAnalyticsDashboard();
+      });
+    });
+  }
+
+  // ==================== LEADS PIPELINE (KANBAN + TABLE) ====================
+  function getFilteredLeads() {
+    const q = (leadSearchEl ? leadSearchEl.value : "").trim().toLowerCase();
+    const src = sourceFilterEl ? sourceFilterEl.value : "all";
+    const st = statusFilterEl ? statusFilterEl.value : "all";
+    return leadsState.filter(l => {
+      const okSrc = src === "all" || l.source === src;
+      const okSt = st === "all" || l.status === st;
+      const hay = `${l.name} ${l.phone} ${l.email} ${l.company} ${l.service} ${l.city} ${l.notes}`.toLowerCase();
+      return okSrc && okSt && (!q || hay.includes(q));
+    });
+  }
+
+  async function updateLeadRecord(leadId, patch) {
+    let target = null;
+    leadsState = leadsState.map(l => {
+      if (l.id !== leadId) return l;
+      target = { ...l, ...patch, updatedAt: new Date().toISOString() };
+      return target;
+    });
+    if (bridge) bridge.saveLeads(leadsState);
+    if (isSupabaseMode() && supabaseAuthed && target) {
+      try { await sb.upsertLead(target); } catch (e) { showBanner(e.message, true); }
+    }
+    updateSidebarBadges();
+    renderAnalyticsDashboard();
+  }
+
+  async function deleteLeadRecord(leadId) {
+    if (!confirm("Delete this lead from CRM?")) return;
+    leadsState = leadsState.filter(l => l.id !== leadId);
+    if (bridge) bridge.saveLeads(leadsState);
+    if (isSupabaseMode() && supabaseAuthed) {
+      try { await sb.deleteLead(leadId); } catch (_) {}
+    }
+    updateSidebarBadges();
+    renderAnalyticsDashboard();
+    renderLeadsView();
+    showBanner("Lead removed.");
+  }
+
+  function renderLeadsView() {
+    const list = getFilteredLeads();
+    if (leadsEmpty) leadsEmpty.classList.toggle("hidden", list.length > 0);
+    const statuses = ["New", "Contacted", "Qualified", "Proposal Sent", "Won", "Closed"];
+
+    if (leadsViewMode === "kanban") {
+      if (leadsKanbanWrap) leadsKanbanWrap.classList.remove("hidden");
+      if (leadsTableWrap) leadsTableWrap.classList.add("hidden");
+      if (leadsKanbanWrap) {
+        leadsKanbanWrap.innerHTML = statuses.map(stage => {
+          const cards = list.filter(l => (l.status || "New") === stage);
+          return `
+            <div class="bg-black/60 border border-zinc-800 rounded-xl p-3 flex flex-col gap-2.5 min-h-[240px]">
+              <div class="flex items-center justify-between pb-2 border-b gold-border">
+                <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">${esc(stage)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-zinc-900 border border-zinc-700 text-[10px] font-bold text-white">${cards.length}</span>
+              </div>
+              <div class="space-y-2 flex-1">
+                ${cards.length ? cards.map(l => `
+                  <div class="bg-zinc-900/90 border border-zinc-800 hover:border-amber-400/50 rounded-xl p-3 space-y-1.5 text-xs transition">
+                    <div class="flex items-start justify-between gap-2">
+                      <span class="font-bold text-white truncate">${esc(l.name || "Unnamed")}</span>
+                      <span class="px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 text-[10px] shrink-0">${esc(l.source)}</span>
+                    </div>
+                    <div class="text-[11px] text-zinc-400 truncate">${esc(l.company || "Individual")} • ${esc(l.city || "India")}</div>
+                    <div class="text-[11px] text-amber-200">${esc(l.service || "General")}</div>
+                    <div class="text-[11px] text-zinc-300">${l.phone ? `<a href="tel:${esc(l.phone)}" class="hover:text-amber-300">${esc(l.phone)}</a>` : ""}</div>
+                    <div class="flex items-center justify-between gap-1.5 pt-1.5 border-t border-zinc-800">
+                      <select data-lead-status="${esc(l.id)}" class="bg-black border gold-border rounded px-1.5 py-1 text-[10px] text-amber-200 flex-1">
+                        ${statuses.map(st => `<option value="${st}" ${l.status === st ? "selected" : ""}>${st}</option>`).join("")}
+                      </select>
+                      <button type="button" data-lead-del="${esc(l.id)}" class="px-2 py-1 rounded border border-red-400/30 text-[10px] text-red-300">✕</button>
+                    </div>
+                  </div>
+                `).join("") : `<div class="text-[11px] text-zinc-600 text-center py-6">No leads</div>`}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    } else {
+      if (leadsKanbanWrap) leadsKanbanWrap.classList.add("hidden");
+      if (leadsTableWrap) leadsTableWrap.classList.remove("hidden");
+      if (leadsTbody) {
+        leadsTbody.innerHTML = list.map(l => {
+          const dt = l.createdAt ? new Date(l.createdAt).toLocaleString([], { dateStyle: "short", timeStyle: "short" }) : "";
+          return `
+            <tr class="hover:bg-black/40 transition">
+              <td class="py-3 px-3 whitespace-nowrap">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-400/15 border border-amber-400/30 text-amber-300">${esc(l.source)}</span>
+                <div class="text-[11px] text-zinc-500 mt-1">${esc(dt)}</div>
+              </td>
+              <td class="py-3 px-3">
+                <div class="font-semibold text-white">${esc(l.name || "Unnamed")}</div>
+                <div class="text-xs text-zinc-400">${esc(l.company || "—")}</div>
+              </td>
+              <td class="py-3 px-3">
+                <div class="text-amber-200">${esc(l.phone || "—")}</div>
+                <div class="text-xs text-zinc-400">${esc(l.email || "—")}</div>
+              </td>
+              <td class="py-3 px-3">
+                <div class="text-white">${esc(l.service || "—")}</div>
+                <div class="text-xs text-zinc-400">${esc(l.city || "—")}</div>
+              </td>
+              <td class="py-3 px-3">
+                <select data-lead-status="${esc(l.id)}" class="bg-black border gold-border rounded-lg px-2.5 py-1.5 text-xs text-amber-300">
+                  ${statuses.map(st => `<option value="${st}" ${l.status === st ? "selected" : ""}>${st}</option>`).join("")}
+                </select>
+              </td>
+              <td class="py-3 px-3 min-w-[180px]">
+                <input type="text" data-lead-notes="${esc(l.id)}" value="${esc(l.notes || l.details || "")}" placeholder="Add follow-up note..."
+                  class="w-full bg-black/70 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200" />
+              </td>
+              <td class="py-3 px-3 text-right">
+                <button type="button" data-lead-del="${esc(l.id)}" class="px-2.5 py-1 rounded-lg border border-red-400/40 text-[11px] text-red-300 hover:bg-red-500/20">Delete</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
+
+    document.querySelectorAll("[data-lead-status]").forEach(sel => {
+      sel.addEventListener("change", async () => {
+        await updateLeadRecord(sel.getAttribute("data-lead-status"), { status: sel.value });
+        renderLeadsView();
+        showBanner(`Lead stage updated to ${sel.value}.`);
+      });
+    });
+
+    document.querySelectorAll("[data-lead-notes]").forEach(inp => {
       inp.addEventListener("change", async () => {
-        const id = inp.getAttribute("data-lead-note");
-        const lead = leadsState.find(x => x.id === id);
-        if (!lead) return;
-        lead.notes = inp.value;
-        lead.updatedAt = new Date().toISOString();
-        await persistLeadUpdate(lead);
+        await updateLeadRecord(inp.getAttribute("data-lead-notes"), { notes: inp.value.trim() });
         showBanner("Lead notes saved.");
       });
     });
 
-    leadsTbody.querySelectorAll("[data-open-chat]").forEach(btn => {
-      btn.addEventListener("click", async () => {
-        const sid = btn.getAttribute("data-open-chat");
-        switchTab("chat");
-        await renderActiveChatThread(sid);
-      });
-    });
-
-    leadsTbody.querySelectorAll("[data-del-lead]").forEach(btn => {
-      btn.addEventListener("click", async () => {
-        const id = btn.getAttribute("data-del-lead");
-        if (!confirm("Delete this lead permanently?")) return;
-        if (isSupabaseMode() && supabaseAuthed) {
-          try { await sb.deleteLead(id); } catch (e) { showBanner(e.message, true); return; }
-        }
-        leadsState = leadsState.filter(x => x.id !== id);
-        if (bridge) bridge.saveLeads(leadsState);
-        renderKpis();
-        renderLeadsTable();
-        showBanner("Lead deleted.");
-      });
+    document.querySelectorAll("[data-lead-del]").forEach(btn => {
+      btn.addEventListener("click", () => deleteLeadRecord(btn.getAttribute("data-lead-del")));
     });
   }
 
-  async function persistLeadUpdate(lead) {
-    if (bridge) bridge.saveLeads(leadsState);
-    if (isSupabaseMode() && supabaseAuthed) {
-      try { await sb.upsertLead(lead); } catch (err) { showBanner(`Supabase lead save error: ${err.message}`, true); }
+  // ==================== CONTACTS DIRECTORY ====================
+  function renderContactsTable() {
+    if (!contactsTbody) return;
+    const all = getMergedContacts();
+    if (contactCityFilterEl) {
+      const prevCity = contactCityFilterEl.value;
+      const cities = [...new Set(all.map(c => c.city).filter(Boolean))].sort();
+      contactCityFilterEl.innerHTML = `<option value="all">All Cities</option>` + cities.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      if (cities.includes(prevCity)) contactCityFilterEl.value = prevCity;
     }
+
+    const q = (contactSearchEl ? contactSearchEl.value : "").trim().toLowerCase();
+    const cityF = contactCityFilterEl ? contactCityFilterEl.value : "all";
+    const list = all.filter(c => {
+      const cityOk = cityF === "all" || (c.city || "") === cityF;
+      const hay = `${c.name} ${c.phone} ${c.email} ${c.company} ${c.city} ${c.role} ${c.tags} ${c.notes}`.toLowerCase();
+      return cityOk && (!q || hay.includes(q));
+    });
+
+    if (contactsEmpty) contactsEmpty.classList.toggle("hidden", list.length > 0);
+    contactsTbody.innerHTML = list.map(c => {
+      const cleanWa = String(c.phone || "").replace(/\D/g, "");
+      const waNum = cleanWa.length === 10 ? `91${cleanWa}` : cleanWa;
+      return `
+        <tr class="hover:bg-black/40 transition">
+          <td class="py-3 px-3">
+            <div class="font-semibold text-white">${esc(c.name)}</div>
+            <div class="text-xs text-zinc-400">${esc(c.role || "Contact")}</div>
+          </td>
+          <td class="py-3 px-3">
+            <div class="text-white">${esc(c.company || "—")}</div>
+            <div class="text-xs text-zinc-400">${esc(c.city || "—")}</div>
+          </td>
+          <td class="py-3 px-3">
+            <div class="text-amber-200">${esc(c.phone || "—")}</div>
+            <div class="text-xs text-zinc-400">${esc(c.email || "—")}</div>
+          </td>
+          <td class="py-3 px-3">
+            <span class="px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 text-[10px] font-semibold">${esc(c.tags || c.source)}</span>
+            ${c.notes ? `<div class="text-[11px] text-zinc-500 truncate max-w-[160px] mt-1">${esc(c.notes)}</div>` : ""}
+          </td>
+          <td class="py-3 px-3 whitespace-nowrap text-xs text-zinc-300">
+            ${c.leadCount} Lead(s) • ${c.chatCount} Chat(s)
+          </td>
+          <td class="py-3 px-3 text-right whitespace-nowrap space-x-1">
+            ${c.phone ? `<a href="tel:${esc(c.phone)}" title="Call" class="px-2 py-1 rounded border gold-border text-[11px] text-amber-300 hover:bg-amber-400 hover:text-black">📞</a>` : ""}
+            ${waNum ? `<a href="https://wa.me/${esc(waNum)}" target="_blank" rel="noopener" title="WhatsApp" class="px-2 py-1 rounded border border-emerald-400/40 text-[11px] text-emerald-300 hover:bg-emerald-500/20">💬</a>` : ""}
+            ${c.email ? `<a href="mailto:${esc(c.email)}" title="Email" class="px-2 py-1 rounded border border-zinc-700 text-[11px] text-zinc-300 hover:border-amber-400">✉️</a>` : ""}
+            <button type="button" data-ct-edit="${esc(c.id)}" class="px-2 py-1 rounded border gold-border text-[11px] text-amber-300">Edit</button>
+            ${c.isManual ? `<button type="button" data-ct-del="${esc(c.id)}" class="px-2 py-1 rounded border border-red-400/40 text-[11px] text-red-300">Del</button>` : ""}
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    contactsTbody.querySelectorAll("[data-ct-edit]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const c = getMergedContacts().find(x => x.id === btn.getAttribute("data-ct-edit"));
+        if (!c || !contactModal) return;
+        if (contactModalHeading) contactModalHeading.textContent = "Edit Contact";
+        if (contactEditId) contactEditId.value = c.isManual ? c.id : "";
+        if (contactNameInput) contactNameInput.value = c.name || "";
+        if (contactPhoneInput) contactPhoneInput.value = c.phone || "";
+        if (contactEmailInput) contactEmailInput.value = c.email || "";
+        if (contactCompanyInput) contactCompanyInput.value = c.company || "";
+        if (contactCityInput) contactCityInput.value = c.city || "";
+        if (contactRoleInput) contactRoleInput.value = c.role || "";
+        if (contactTagsInput) contactTagsInput.value = c.tags || "";
+        if (contactNotesInput) contactNotesInput.value = c.notes || "";
+        contactModal.classList.remove("hidden");
+        contactModal.classList.add("flex");
+      });
+    });
+
+    contactsTbody.querySelectorAll("[data-ct-del]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        if (!confirm("Delete this manual contact?")) return;
+        const id = btn.getAttribute("data-ct-del");
+        manualContactsState = manualContactsState.filter(x => x.id !== id);
+        saveJsonStorage(CONTACTS_KEY, manualContactsState);
+        if (isSupabaseMode() && supabaseAuthed && typeof sb.deleteContact === "function") {
+          try { await sb.deleteContact(id); } catch (_) {}
+        }
+        updateSidebarBadges();
+        renderContactsTable();
+        showBanner("Contact deleted.");
+      });
+    });
   }
 
-  // ---- Live Support & Chat History ----
+  // ==================== LIVE SUPPORT & CHAT HISTORY ====================
   function renderChatSessionsList() {
     if (!chatSessionList) return;
-    const filter = chatFilterEl ? chatFilterEl.value : "all";
-    const list = chatSessionsState.filter(c => filter === "all" || c.status === filter);
-
+    const f = chatFilterEl ? chatFilterEl.value : "all";
+    const list = chatSessionsState.filter(c => f === "all" || c.status === f);
     if (!list.length) {
-      chatSessionList.innerHTML = `<p class="text-xs text-zinc-500 text-center py-8">No visitor chats yet.</p>`;
+      chatSessionList.innerHTML = `<div class="text-xs text-zinc-500 text-center py-8">No visitor conversations yet.</div>`;
       return;
     }
 
     chatSessionList.innerHTML = list.map(c => {
-      const act = c.id === activeSessionId;
+      const selected = c.id === activeSessionId;
       const needsReply = c.status === "waiting_support" || c.unreadAdmin > 0;
-      const time = c.lastMessageAt ? new Date(c.lastMessageAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+      const cls = selected ? "border-amber-400 bg-amber-400/10" : "border-zinc-800 bg-black/60 hover:border-amber-400/40";
       return `
-        <button type="button" data-chat-sid="${esc(c.id)}"
-          class="w-full text-left p-3 rounded-xl border transition ${act ? "border-amber-400 bg-amber-400/10" : "border-zinc-800 bg-black/50 hover:border-amber-400/50"}">
+        <button type="button" data-chat-id="${esc(c.id)}" class="w-full text-left p-3 rounded-xl border ${cls} transition space-y-1">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-semibold text-xs text-white truncate">${esc(c.visitorName || "Visitor")}</span>
-            <span class="text-[10px] text-zinc-500 shrink-0">${esc(time)}</span>
+            <span class="font-bold text-xs text-white truncate">${esc(c.visitorName || "Visitor")}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full ${needsReply ? "bg-emerald-500/20 text-emerald-300" : "bg-zinc-800 text-zinc-400"}">${esc(c.status)}</span>
           </div>
-          <div class="text-[11px] text-amber-300 truncate mt-0.5">${esc(c.service || "General")} ${c.visitorCity ? "• " + esc(c.visitorCity) : ""}</div>
-          <div class="flex items-center justify-between gap-2 mt-1">
-            <span class="text-[11px] text-zinc-400 truncate">${esc(c.lastMessage || "Started chat")}</span>
-            ${needsReply ? `<span class="px-1.5 py-0.5 rounded-full bg-emerald-500 text-black text-[10px] font-bold shrink-0">Reply</span>` : ""}
-          </div>
-        </button>`;
+          <div class="text-[11px] text-amber-300 truncate">${esc(c.service || "General Inquiry")}${c.visitorCity ? " • " + esc(c.visitorCity) : ""}</div>
+          <div class="text-[11px] text-zinc-400 truncate">${esc(c.lastMessage || "No messages yet")}</div>
+        </button>
+      `;
     }).join("");
 
-    chatSessionList.querySelectorAll("[data-chat-sid]").forEach(btn => {
-      btn.addEventListener("click", () => renderActiveChatThread(btn.getAttribute("data-chat-sid")));
+    chatSessionList.querySelectorAll("[data-chat-id]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        activeSessionId = btn.getAttribute("data-chat-id");
+        renderChatSessionsList();
+        await renderActiveChatThread(activeSessionId);
+      });
     });
   }
 
   async function renderActiveChatThread(sessionId) {
-    activeSessionId = sessionId;
-    renderChatSessionsList();
     const s = chatSessionsState.find(x => x.id === sessionId);
     if (!s) return;
 
     if (activeChatName) activeChatName.textContent = s.visitorName || "Website Visitor";
     if (activeChatMeta) {
-      activeChatMeta.textContent = [s.visitorPhone, s.visitorEmail, s.visitorCompany, s.service, s.visitorCity]
-        .filter(Boolean).join(" • ") || "Visitor details pending inside chat";
+      activeChatMeta.textContent = [
+        s.service && `Service: ${s.service}`,
+        s.visitorPhone && `Phone: ${s.visitorPhone}`,
+        s.visitorEmail && `Email: ${s.visitorEmail}`,
+        s.visitorCompany && `Company: ${s.visitorCompany}`,
+        s.visitorCity && `City: ${s.visitorCity}`
+      ].filter(Boolean).join(" • ") || "Live visitor chat session";
     }
     if (activeChatControls) activeChatControls.classList.remove("hidden");
     if (replyInput) {
       replyInput.disabled = false;
-      replyInput.placeholder = `Reply live to ${s.visitorName || "visitor"}...`;
+      replyInput.placeholder = `Reply live as ${supportStatusState.agent_name || "M4M Support Team"}...`;
     }
     if (replySendBtn) replySendBtn.disabled = false;
 
@@ -502,7 +1114,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (isSupabaseMode() && supabaseAuthed) {
       try {
         const cloudMsgs = await sb.fetchChatMessagesAdmin(sessionId);
-        if (cloudMsgs && cloudMsgs.length) msgs = cloudMsgs;
+        if (cloudMsgs.length) msgs = cloudMsgs;
         if (s.unreadAdmin > 0) {
           s.unreadAdmin = 0;
           await sb.updateChatSessionAdmin(sessionId, { unread_admin: 0 });
@@ -511,73 +1123,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (chatHistoryBox) {
-      chatHistoryBox.innerHTML = msgs.map(m => {
-        const cls = m.sender === "visitor"
-          ? "self-start bg-zinc-800 text-zinc-100 border border-zinc-700"
-          : m.sender === "support"
-            ? "self-end bg-emerald-500/20 text-emerald-100 border border-emerald-400/50"
-            : "self-start bg-amber-400/10 text-amber-200 border gold-border";
-        const who = m.sender === "support" ? (m.senderName || "Support Team") : m.sender === "visitor" ? (s.visitorName || "Visitor") : "Assistant";
-        const clock = m.createdAt ? new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
-        return `<div class="max-w-[85%] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm ${cls}">
-          <div class="text-[10px] opacity-75 font-semibold mb-0.5">${esc(who)} • ${esc(clock)}</div>
-          <div>${esc(m.message)}</div>
-        </div>`;
-      }).join("");
+      chatHistoryBox.innerHTML = msgs.length
+        ? msgs.map(m => {
+            const isVisitor = m.sender === "visitor";
+            const isSup = m.sender === "support";
+            const align = isVisitor ? "self-start bg-zinc-800 text-zinc-100" : isSup ? "self-end bg-emerald-500/20 border border-emerald-400/40 text-emerald-100" : "self-end bg-amber-400/15 border border-amber-400/30 text-amber-100";
+            const who = isVisitor ? (s.visitorName || "Visitor") : (m.senderName || (isSup ? "Support" : "Anuj"));
+            const tm = m.createdAt ? new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+            return `<div class="max-w-[82%] px-3.5 py-2.5 rounded-xl text-xs leading-relaxed ${align}"><div>${esc(m.message)}</div><div class="text-[10px] opacity-65 mt-1">${esc(who)} • ${esc(tm)}</div></div>`;
+          }).join("")
+        : `<p class="text-zinc-500 text-xs text-center my-auto">No messages in this thread yet.</p>`;
       chatHistoryBox.scrollTop = chatHistoryBox.scrollHeight;
     }
   }
 
-  // ---- Blog Manager ----
-  function renderBlogsTable() {
-    if (!blogsTbody) return;
-    const q = (blogSearchEl ? blogSearchEl.value : "").trim().toLowerCase();
-    const st = blogStatusFilterEl ? blogStatusFilterEl.value : "all";
-    const list = blogsState.filter(b => {
-      const stOk = st === "all" || b.status === st;
-      const txtOk = !q || b.title.toLowerCase().includes(q) || b.category.toLowerCase().includes(q) || b.slug.toLowerCase().includes(q);
-      return stOk && txtOk;
-    });
-
-    blogsTbody.innerHTML = list.map(b => `
-      <tr class="hover:bg-black/40 transition">
-        <td class="py-3 px-3 whitespace-nowrap">
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${b.status === "published" ? "bg-emerald-500/15 text-emerald-300" : "bg-zinc-700 text-zinc-300"}">${esc(b.status)}</span>
-          <div class="text-[11px] text-zinc-500 mt-1">${esc(b.date)}</div>
-        </td>
-        <td class="py-3 px-3">
-          <a href="blog/${esc(b.slug)}/" target="_blank" class="font-semibold text-white hover:text-amber-300">${esc(b.title)}</a>
-          <div class="text-[11px] text-zinc-500 font-mono">/asset/blog/${esc(b.slug)}/</div>
-        </td>
-        <td class="py-3 px-3 text-amber-300 text-xs">${esc(b.category)}</td>
-        <td class="py-3 px-3 text-zinc-400 text-xs">${esc(b.author)}</td>
-        <td class="py-3 px-3 text-right whitespace-nowrap space-x-1.5">
-          <button type="button" data-crm-blog-toggle="${esc(b.id)}" class="px-2.5 py-1 rounded-lg border gold-border text-[11px] text-amber-300 hover:bg-amber-400 hover:text-black">${b.status === "published" ? "Unpublish" : "Publish"}</button>
-          <a href="workbench.html" class="px-2.5 py-1 rounded-lg border border-zinc-700 text-[11px] text-zinc-300 hover:border-amber-400">Edit ↗</a>
-        </td>
-      </tr>`).join("");
-
-    blogsTbody.querySelectorAll("[data-crm-blog-toggle]").forEach(btn => {
-      btn.addEventListener("click", async () => {
-        const id = btn.getAttribute("data-crm-blog-toggle");
-        let changed = null;
-        blogsState = blogsState.map(b => {
-          if (b.id !== id) return b;
-          changed = { ...b, status: b.status === "published" ? "draft" : "published", updatedDate: new Date().toISOString().slice(0, 10) };
-          return changed;
-        });
-        if (isSupabaseMode() && supabaseAuthed && changed) {
-          try { await sb.upsertPost(changed, null); } catch (e) { showBanner(e.message, true); return; }
-        }
-        try { localStorage.setItem("m4m_blog_posts_v1", JSON.stringify(blogsState)); } catch (_) {}
-        renderKpis();
-        renderBlogsTable();
-        showBanner("Blog status updated! Trigger Live Rebuild to publish static HTML.");
-      });
-    });
-  }
-
-  // ---- Chatbot Settings, Q&A & Articles Training ----
   function renderChatMacrosBar() {
     if (!chatMacrosBar) return;
     if (!macrosState.length) {
@@ -602,6 +1161,224 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // ==================== BLOGS & SEO STUDIO (WORKBENCH INTEGRATED) ====================
+  function updateCharCounter(inputEl, countEl, minRec, maxRec) {
+    if (!inputEl || !countEl) return;
+    const len = (inputEl.value || "").trim().length;
+    countEl.textContent = `${len} / ${maxRec} chars`;
+    if (len === 0) countEl.className = "text-[11px] text-zinc-400";
+    else if (len >= minRec && len <= maxRec) countEl.className = "text-[11px] font-semibold text-emerald-400";
+    else if (len > maxRec) countEl.className = "text-[11px] font-semibold text-red-400";
+    else countEl.className = "text-[11px] font-semibold text-amber-300";
+  }
+
+  function checkSlugAvailability() {
+    if (!engine || !wbSlug || !wbSlugStatus) return true;
+    const clean = engine.slugify(wbSlug.value);
+    const currentId = wbEditId ? wbEditId.value.trim() : "";
+    const duplicate = blogsState.some(p => p.slug === clean && p.id !== currentId);
+    if (wbUrlPreview) wbUrlPreview.textContent = clean ? engine.getBlogUrl(clean) : `${engine.SITE_BASE_URL}/asset/blog/`;
+    if (wbCanonicalUrl && !canonicalManuallyEdited && clean) wbCanonicalUrl.value = engine.getBlogUrl(clean);
+    if (!clean) {
+      wbSlugStatus.textContent = "Required";
+      wbSlugStatus.className = "text-[11px] font-semibold text-zinc-500";
+      return false;
+    }
+    if (duplicate) {
+      wbSlugStatus.textContent = "Duplicate slug!";
+      wbSlugStatus.className = "text-[11px] font-semibold text-red-400";
+      return false;
+    }
+    wbSlugStatus.textContent = "Unique URL ready";
+    wbSlugStatus.className = "text-[11px] font-semibold text-emerald-400";
+    return true;
+  }
+
+  function renderSplitPreview() {
+    if (!engine || !wbSplitPreviewBox || !wbSplitPreviewContent || wbSplitPreviewBox.classList.contains("hidden")) return;
+    const prefix = typeof window.getAssetPrefix === "function" ? window.getAssetPrefix() : "";
+    wbSplitPreviewContent.innerHTML = engine.renderMarkdown(wbContent ? wbContent.value : "", { imagePrefix: prefix });
+  }
+
+  function resetBlogEditor() {
+    slugManuallyEdited = false;
+    canonicalManuallyEdited = false;
+    if (wbEditId) wbEditId.value = "";
+    if (wbOriginalSlug) wbOriginalSlug.value = "";
+    if (wbPostForm) wbPostForm.reset();
+    if (wbStatus) wbStatus.value = "published";
+    if (wbDate) wbDate.value = todayIso();
+    if (wbUpdatedDate) wbUpdatedDate.value = todayIso();
+    if (wbAuthor) wbAuthor.value = "Anuj Vishwakarma";
+    if (wbReadTime) wbReadTime.value = "4 min read";
+    if (wbCover) wbCover.value = "img/portfolio/main/256.jpg";
+    if (wbRobots) wbRobots.value = "index, follow, max-image-preview:large";
+    if (wbFormHeading) wbFormHeading.textContent = "Write New Blog Post";
+    if (wbSavePostBtn) wbSavePostBtn.textContent = "Publish Blog & Generate HTML";
+    updateCharCounter(wbSeoTitle, wbSeoTitleCount, 40, 60);
+    updateCharCounter(wbSeoDesc, wbSeoDescCount, 110, 160);
+    checkSlugAvailability();
+    renderSplitPreview();
+  }
+
+  function collectBlogFormRecord(forcedStatus) {
+    const slug = (engine ? engine.slugify(wbSlug.value || wbTitle.value) : wbSlug.value) || `post-${Date.now()}`;
+    const title = wbTitle.value.trim();
+    const excerpt = wbExcerpt.value.trim();
+    const seoTitle = (wbSeoTitle.value || `${title} | Media 4 Masscomm Pvt. Ltd.`).trim();
+    const seoDescription = (wbSeoDesc.value || excerpt).trim();
+    const coverImage = (wbCover.value || "img/portfolio/main/256.jpg").trim();
+    const existingId = wbEditId.value.trim();
+    const norm = engine ? engine.normalizePost : (p) => p;
+    return norm({
+      id: existingId || slug,
+      slug,
+      status: forcedStatus || (wbStatus ? wbStatus.value : "published"),
+      title,
+      category: wbCategory.value,
+      author: wbAuthor.value.trim() || "Media 4 Masscomm Editorial",
+      date: wbDate.value || todayIso(),
+      updatedDate: wbUpdatedDate.value || todayIso(),
+      readTime: wbReadTime.value.trim() || "4 min read",
+      coverImage,
+      coverAlt: (wbCoverAlt.value || title).trim(),
+      excerpt,
+      content: wbContent.value.trim(),
+      seoTitle,
+      seoDescription,
+      focusKeyword: wbFocusKeyword.value.trim(),
+      secondaryKeywords: wbSecondaryKeywords.value.trim(),
+      canonicalUrl: (wbCanonicalUrl.value || (engine ? engine.getBlogUrl(slug) : "")).trim(),
+      ogTitle: (wbOgTitle.value || seoTitle).trim(),
+      ogDescription: (wbOgDesc.value || seoDescription).trim(),
+      ogImage: (wbOgImage.value || coverImage).trim(),
+      robots: wbRobots ? wbRobots.value : "index, follow, max-image-preview:large"
+    });
+  }
+
+  function renderBlogsTable() {
+    if (blogsTotalLabel) blogsTotalLabel.textContent = String(blogsState.length);
+    if (engine && wbPackageSummary) {
+      const files = engine.buildPublishPackageFiles(blogsState, getRedirectsSafe());
+      const htmlCount = files.filter(f => f.path.endsWith("/index.html")).length;
+      wbPackageSummary.textContent = `${htmlCount} static HTML page${htmlCount === 1 ? "" : "s"} + sitemap + robots + blog-data.js (${files.length} files ready)`;
+    }
+    if (!blogsTbody) return;
+    const q = (blogSearchEl ? blogSearchEl.value : "").trim().toLowerCase();
+    const st = blogStatusFilterEl ? blogStatusFilterEl.value : "all";
+    const list = blogsState.filter(b => {
+      const stOk = st === "all" || b.status === st;
+      const txtOk = !q || b.title.toLowerCase().includes(q) || b.category.toLowerCase().includes(q) || b.slug.toLowerCase().includes(q);
+      return stOk && txtOk;
+    });
+
+    blogsTbody.innerHTML = list.map(b => `
+      <tr class="hover:bg-black/40 transition">
+        <td class="py-3 px-3 whitespace-nowrap">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${b.status === "published" ? "bg-emerald-500/15 text-emerald-300" : "bg-zinc-700 text-zinc-300"}">${esc(b.status)}</span>
+          <div class="text-[11px] text-zinc-500 mt-1">${esc(b.date)}</div>
+        </td>
+        <td class="py-3 px-3">
+          <a href="blog/${esc(b.slug)}/" target="_blank" class="font-semibold text-white hover:text-amber-300">${esc(b.title)}</a>
+          <div class="text-[11px] text-zinc-500 font-mono">/asset/blog/${esc(b.slug)}/</div>
+        </td>
+        <td class="py-3 px-3 text-amber-300 text-xs">${esc(b.category)}</td>
+        <td class="py-3 px-3 text-zinc-400 text-xs">${esc(b.author)}</td>
+        <td class="py-3 px-3 text-right whitespace-nowrap space-x-1">
+          <button type="button" data-crm-blog-preview="${esc(b.id)}" class="px-2 py-1 rounded border border-zinc-700 text-[11px] text-zinc-300 hover:border-amber-400">Preview</button>
+          <button type="button" data-crm-blog-edit="${esc(b.id)}" class="px-2 py-1 rounded border gold-border text-[11px] text-amber-300 hover:bg-amber-400 hover:text-black">Edit</button>
+          <button type="button" data-crm-blog-toggle="${esc(b.id)}" class="px-2 py-1 rounded border border-zinc-700 text-[11px] text-zinc-300 hover:border-amber-400">${b.status === "published" ? "Unpublish" : "Publish"}</button>
+          <button type="button" data-crm-blog-del="${esc(b.id)}" class="px-2 py-1 rounded border border-red-400/40 text-[11px] text-red-300 hover:bg-red-500/20">Del</button>
+        </td>
+      </tr>`).join("");
+
+    blogsTbody.querySelectorAll("[data-crm-blog-preview]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const post = blogsState.find(x => x.id === btn.getAttribute("data-crm-blog-preview"));
+        if (post && typeof window.openBlogReaderModal === "function") window.openBlogReaderModal(post);
+      });
+    });
+
+    blogsTbody.querySelectorAll("[data-crm-blog-edit]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const post = blogsState.find(x => x.id === btn.getAttribute("data-crm-blog-edit"));
+        if (!post || !blogComposerBox) return;
+        slugManuallyEdited = true;
+        canonicalManuallyEdited = Boolean(engine && post.canonicalUrl && post.canonicalUrl !== engine.getBlogUrl(post.slug));
+        wbEditId.value = post.id;
+        wbOriginalSlug.value = post.slug || "";
+        wbTitle.value = post.title || "";
+        wbSlug.value = post.slug || "";
+        wbCategory.value = post.category || "Real Estate Events";
+        wbStatus.value = post.status || "published";
+        wbAuthor.value = post.author || "Anuj Vishwakarma";
+        wbDate.value = post.date || todayIso();
+        wbUpdatedDate.value = todayIso();
+        wbReadTime.value = post.readTime || "4 min read";
+        wbCover.value = post.coverImage || "";
+        wbCoverAlt.value = post.coverAlt || post.title || "";
+        wbExcerpt.value = post.excerpt || "";
+        wbSeoTitle.value = post.seoTitle || "";
+        wbSeoDesc.value = post.seoDescription || "";
+        wbFocusKeyword.value = post.focusKeyword || "";
+        wbSecondaryKeywords.value = post.secondaryKeywords || "";
+        wbCanonicalUrl.value = post.canonicalUrl || (engine ? engine.getBlogUrl(post.slug) : "");
+        wbRobots.value = post.robots || "index, follow, max-image-preview:large";
+        wbOgTitle.value = post.ogTitle || "";
+        wbOgDesc.value = post.ogDescription || "";
+        wbOgImage.value = post.ogImage || "";
+        wbContent.value = post.content || "";
+        if (wbFormHeading) wbFormHeading.textContent = "Edit Blog Post";
+        if (wbSavePostBtn) wbSavePostBtn.textContent = "Update Blog & Regenerate HTML";
+        updateCharCounter(wbSeoTitle, wbSeoTitleCount, 40, 60);
+        updateCharCounter(wbSeoDesc, wbSeoDescCount, 110, 160);
+        checkSlugAvailability();
+        renderSplitPreview();
+        blogComposerBox.classList.remove("hidden");
+        blogComposerBox.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    blogsTbody.querySelectorAll("[data-crm-blog-toggle]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-crm-blog-toggle");
+        let changed = null;
+        blogsState = blogsState.map(b => {
+          if (b.id !== id) return b;
+          changed = { ...b, status: b.status === "published" ? "draft" : "published", updatedDate: todayIso() };
+          return changed;
+        });
+        if (isSupabaseMode() && supabaseAuthed && changed) {
+          try { await sb.upsertPost(changed, null); } catch (e) { showBanner(e.message, true); return; }
+        }
+        saveBlogsSafe(blogsState);
+        updateSidebarBadges();
+        renderAnalyticsDashboard();
+        renderBlogsTable();
+        showBanner("Blog status updated! Download ZIP / Push to GitHub or Trigger Rebuild to publish.");
+      });
+    });
+
+    blogsTbody.querySelectorAll("[data-crm-blog-del]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-crm-blog-del");
+        const target = blogsState.find(x => x.id === id);
+        if (!target) return;
+        if (!confirm(`Delete "${target.title}" (${target.status})?`)) return;
+        if (isSupabaseMode() && supabaseAuthed) {
+          try { await sb.deletePost(id); } catch (e) { showBanner(e.message, true); return; }
+        }
+        blogsState = blogsState.filter(x => x.id !== id);
+        saveBlogsSafe(blogsState);
+        updateSidebarBadges();
+        renderAnalyticsDashboard();
+        renderBlogsTable();
+        showBanner("Blog post deleted.");
+      });
+    });
+  }
+
+  // ==================== CHATBOT SETTINGS & TRAINING ====================
   async function persistChatbotKnowledge(key, data) {
     if (bridge) {
       if (key === "config") bridge.saveChatbotConfig(data);
@@ -622,7 +1399,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const pubBlogsCount = blogsState.filter(b => b.status !== "draft").length;
     if (indexedBlogsCount) indexedBlogsCount.textContent = String(pubBlogsCount);
     if (blogsAutoCount) blogsAutoCount.textContent = String(pubBlogsCount);
-
     if (botNameInput && document.activeElement !== botNameInput) botNameInput.value = botConfigState.botName || "Anuj";
     if (botRoleInput && document.activeElement !== botRoleInput) botRoleInput.value = botConfigState.botRole || "Event & Branding Specialist";
     if (botAvatarInput && document.activeElement !== botAvatarInput) botAvatarInput.value = botConfigState.avatarPath || "img/chatbots.webp";
@@ -634,159 +1410,118 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (qaCountEl) qaCountEl.textContent = String(qaState.length);
     if (qaTbody) {
-      if (!qaState.length) {
-        qaTbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-zinc-500">No custom Q&amp;As trained yet. Add one above or import an Excel/CSV file.</td></tr>`;
-      } else {
-        qaTbody.innerHTML = qaState.map(q => `
-          <tr class="hover:bg-black/40">
-            <td class="py-2.5 px-3">
-              <div class="font-semibold text-white">${esc(q.question)}</div>
-              <div class="text-[11px] text-amber-300">${esc(q.category || "General")}</div>
-              <div class="text-[10px] text-zinc-500">${esc(q.keywords || "")}</div>
-            </td>
-            <td class="py-2.5 px-3 text-zinc-300 max-w-xs">${esc(q.answerEn || "")}</td>
-            <td class="py-2.5 px-3 text-zinc-400 max-w-xs">${esc(q.answerHi || "—")}</td>
-            <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1.5">
-              <button type="button" data-qa-edit="${esc(q.id)}" class="px-2 py-1 rounded border gold-border text-amber-300 hover:bg-amber-400 hover:text-black">Edit</button>
-              <button type="button" data-qa-del="${esc(q.id)}" class="px-2 py-1 rounded border border-red-400/40 text-red-300 hover:bg-red-500/20">Del</button>
-            </td>
-          </tr>
-        `).join("");
+      qaTbody.innerHTML = qaState.length ? qaState.map(q => `
+        <tr class="hover:bg-black/40">
+          <td class="py-2.5 px-3">
+            <div class="font-semibold text-white">${esc(q.question)}</div>
+            <div class="text-[11px] text-amber-300">${esc(q.category || "General")}</div>
+            <div class="text-[10px] text-zinc-500">${esc(q.keywords || "")}</div>
+          </td>
+          <td class="py-2.5 px-3 text-zinc-300 max-w-xs">${esc(q.answerEn || "")}</td>
+          <td class="py-2.5 px-3 text-zinc-400 max-w-xs">${esc(q.answerHi || "—")}</td>
+          <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1">
+            <button type="button" data-qa-edit="${esc(q.id)}" class="px-2 py-1 rounded border gold-border text-amber-300">Edit</button>
+            <button type="button" data-qa-del="${esc(q.id)}" class="px-2 py-1 rounded border border-red-400/40 text-red-300">Del</button>
+          </td>
+        </tr>
+      `).join("") : `<tr><td colspan="4" class="py-6 text-center text-zinc-500">No custom Q&amp;As yet.</td></tr>`;
 
-        qaTbody.querySelectorAll("[data-qa-edit]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const item = qaState.find(x => x.id === btn.getAttribute("data-qa-edit"));
-            if (!item) return;
-            if (qaEditId) qaEditId.value = item.id;
-            if (qaQuestion) qaQuestion.value = item.question || "";
-            if (qaKeywords) qaKeywords.value = item.keywords || "";
-            if (qaCategory) qaCategory.value = item.category || "General";
-            if (qaAnswerEn) qaAnswerEn.value = item.answerEn || "";
-            if (qaAnswerHi) qaAnswerHi.value = item.answerHi || "";
-            if (qaLink) qaLink.value = item.link || "";
-            if (qaCancelEditBtn) qaCancelEditBtn.classList.remove("hidden");
-            if (qaQuestion) qaQuestion.focus();
-          });
+      qaTbody.querySelectorAll("[data-qa-edit]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = qaState.find(x => x.id === btn.getAttribute("data-qa-edit"));
+          if (!item) return;
+          if (qaEditId) qaEditId.value = item.id;
+          if (qaQuestion) qaQuestion.value = item.question || "";
+          if (qaKeywords) qaKeywords.value = item.keywords || "";
+          if (qaCategory) qaCategory.value = item.category || "General";
+          if (qaAnswerEn) qaAnswerEn.value = item.answerEn || "";
+          if (qaAnswerHi) qaAnswerHi.value = item.answerHi || "";
+          if (qaLink) qaLink.value = item.link || "";
+          if (qaCancelEditBtn) qaCancelEditBtn.classList.remove("hidden");
+          if (qaQuestion) qaQuestion.focus();
         });
-
-        qaTbody.querySelectorAll("[data-qa-del]").forEach(btn => {
-          btn.addEventListener("click", async () => {
-            const id = btn.getAttribute("data-qa-del");
-            qaState = qaState.filter(x => x.id !== id);
-            await persistChatbotKnowledge("qa", qaState);
-            renderChatbotTrainingUi();
-            showBanner("Q&A pair removed.");
-          });
+      });
+      qaTbody.querySelectorAll("[data-qa-del]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          qaState = qaState.filter(x => x.id !== btn.getAttribute("data-qa-del"));
+          await persistChatbotKnowledge("qa", qaState);
+          renderChatbotTrainingUi();
+          renderAnalyticsDashboard();
+          showBanner("Q&A removed.");
         });
-      }
+      });
     }
 
     if (articlesCountEl) articlesCountEl.textContent = String(articlesState.length);
     if (articlesListEl) {
-      if (!articlesState.length) {
-        articlesListEl.innerHTML = `<div class="md:col-span-2 py-6 text-center text-zinc-500 text-xs">No custom training articles imported yet. Note: all ${pubBlogsCount} website blog posts are already readable by Anuj automatically!</div>`;
-      } else {
-        articlesListEl.innerHTML = articlesState.map(art => `
-          <div class="p-3.5 rounded-xl bg-black/60 border border-zinc-800 space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="font-semibold text-white text-xs">${esc(art.title)}</div>
-                <div class="text-[10px] text-amber-300">${esc(art.keywords || "Knowledge Article")}</div>
-              </div>
-              <div class="flex gap-1.5 shrink-0">
-                <button type="button" data-art-edit="${esc(art.id)}" class="px-2 py-0.5 rounded border gold-border text-[10px] text-amber-300">Edit</button>
-                <button type="button" data-art-del="${esc(art.id)}" class="px-2 py-0.5 rounded border border-red-400/40 text-[10px] text-red-300">Del</button>
-              </div>
-            </div>
-            <p class="text-[11px] text-zinc-400 line-clamp-3">${esc(art.content)}</p>
+      articlesListEl.innerHTML = articlesState.length ? articlesState.map(art => `
+        <div class="p-3 rounded-xl bg-black/60 border border-zinc-800 space-y-1.5 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div><div class="font-semibold text-white">${esc(art.title)}</div><div class="text-[10px] text-amber-300">${esc(art.keywords || "Article")}</div></div>
+            <div class="flex gap-1"><button type="button" data-art-edit="${esc(art.id)}" class="px-2 py-0.5 rounded border gold-border text-[10px] text-amber-300">Edit</button><button type="button" data-art-del="${esc(art.id)}" class="px-2 py-0.5 rounded border border-red-400/40 text-[10px] text-red-300">Del</button></div>
           </div>
-        `).join("");
+          <p class="text-[11px] text-zinc-400 line-clamp-2">${esc(art.content)}</p>
+        </div>
+      `).join("") : `<div class="text-xs text-zinc-500 text-center py-4">No custom articles imported yet (all ${pubBlogsCount} website blogs are active automatically).</div>`;
 
-        articlesListEl.querySelectorAll("[data-art-edit]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const art = articlesState.find(x => x.id === btn.getAttribute("data-art-edit"));
-            if (!art) return;
-            if (articleEditId) articleEditId.value = art.id;
-            if (articleTitle) articleTitle.value = art.title || "";
-            if (articleKeywords) articleKeywords.value = art.keywords || "";
-            if (articleUrl) articleUrl.value = art.url || "";
-            if (articleContent) articleContent.value = art.content || "";
-            if (articleCancelEditBtn) articleCancelEditBtn.classList.remove("hidden");
-            if (articleTitle) articleTitle.focus();
-          });
+      articlesListEl.querySelectorAll("[data-art-edit]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const art = articlesState.find(x => x.id === btn.getAttribute("data-art-edit"));
+          if (!art) return;
+          if (articleEditId) articleEditId.value = art.id;
+          if (articleTitle) articleTitle.value = art.title || "";
+          if (articleKeywords) articleKeywords.value = art.keywords || "";
+          if (articleUrl) articleUrl.value = art.url || "";
+          if (articleContent) articleContent.value = art.content || "";
+          if (articleCancelEditBtn) articleCancelEditBtn.classList.remove("hidden");
         });
-
-        articlesListEl.querySelectorAll("[data-art-del]").forEach(btn => {
-          btn.addEventListener("click", async () => {
-            const id = btn.getAttribute("data-art-del");
-            articlesState = articlesState.filter(x => x.id !== id);
-            await persistChatbotKnowledge("articles", articlesState);
-            renderChatbotTrainingUi();
-            showBanner("Training article removed.");
-          });
+      });
+      articlesListEl.querySelectorAll("[data-art-del]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          articlesState = articlesState.filter(x => x.id !== btn.getAttribute("data-art-del"));
+          await persistChatbotKnowledge("articles", articlesState);
+          renderChatbotTrainingUi();
+          showBanner("Training article deleted.");
         });
-      }
+      });
     }
 
-    // Render Support Pre-Reply Macros
     if (macrosCountEl) macrosCountEl.textContent = String(macrosState.length);
     if (macrosListEl) {
       macrosListEl.innerHTML = macrosState.map(m => `
-        <div class="p-3 rounded-xl bg-black/60 border border-zinc-800 flex items-start justify-between gap-2 text-xs">
-          <div>
-            <div class="font-semibold text-amber-300">${esc(m.label)}</div>
-            <div class="text-[11px] text-zinc-400 mt-0.5">${esc(m.text)}</div>
-          </div>
+        <div class="p-2.5 rounded-xl bg-black/60 border border-zinc-800 flex items-start justify-between gap-2 text-xs">
+          <div><div class="font-semibold text-amber-300">${esc(m.label)}</div><div class="text-[11px] text-zinc-400">${esc(m.text)}</div></div>
           <button type="button" data-macro-del="${esc(m.id)}" class="px-2 py-0.5 rounded border border-red-400/40 text-[10px] text-red-300 shrink-0">Del</button>
         </div>
       `).join("");
-
       macrosListEl.querySelectorAll("[data-macro-del]").forEach(btn => {
         btn.addEventListener("click", async () => {
-          const id = btn.getAttribute("data-macro-del");
-          macrosState = macrosState.filter(m => m.id !== id);
+          macrosState = macrosState.filter(m => m.id !== btn.getAttribute("data-macro-del"));
           await persistChatbotKnowledge("macros", macrosState);
           renderChatMacrosBar();
           renderChatbotTrainingUi();
-          showBanner("Pre-reply template removed.");
+          showBanner("Pre-reply removed.");
         });
       });
     }
   }
 
   function parseCsvRows(text) {
-    const rows = [];
-    let row = [];
-    let cell = "";
-    let inQuotes = false;
+    const rows = []; let row = []; let cell = ""; let inQ = false;
     const clean = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
     for (let i = 0; i < clean.length; i++) {
       const ch = clean[i];
-      if (inQuotes) {
-        if (ch === '"' && clean[i + 1] === '"') {
-          cell += '"';
-          i++;
-        } else if (ch === '"') {
-          inQuotes = false;
-        } else {
-          cell += ch;
-        }
-      } else if (ch === '"') {
-        inQuotes = true;
-      } else if (ch === "," || ch === "\t") {
-        row.push(cell.trim());
-        cell = "";
-      } else if (ch === "\n") {
-        row.push(cell.trim());
-        if (row.some(c => c !== "")) rows.push(row);
-        row = [];
-        cell = "";
-      } else {
-        cell += ch;
-      }
+      if (inQ) {
+        if (ch === '"' && clean[i + 1] === '"') { cell += '"'; i++; }
+        else if (ch === '"') inQ = false;
+        else cell += ch;
+      } else if (ch === '"') inQ = true;
+      else if (ch === "," || ch === "\t") { row.push(cell.trim()); cell = ""; }
+      else if (ch === "\n") { row.push(cell.trim()); if (row.some(Boolean)) rows.push(row); row = []; cell = ""; }
+      else cell += ch;
     }
     row.push(cell.trim());
-    if (row.some(c => c !== "")) rows.push(row);
+    if (row.some(Boolean)) rows.push(row);
     if (!rows.length) return [];
     const headers = rows[0].map(h => h.trim().toLowerCase());
     return rows.slice(1).map(cols => {
@@ -799,21 +1534,16 @@ document.addEventListener("DOMContentLoaded", () => {
   async function readSpreadsheetOrCsvFile(file) {
     const name = (file.name || "").toLowerCase();
     if (name.endsWith(".xlsx") || name.endsWith(".xls")) {
-      if (!window.XLSX) {
-        throw new Error("Excel library still loading or offline. Try saving your sheet as .csv and importing.");
-      }
-      const buf = await file.arrayBuffer();
-      const wb = window.XLSX.read(buf, { type: "array" });
-      const firstSheet = wb.Sheets[wb.SheetNames[0]];
-      const rawRows = window.XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
-      return rawRows.map(r => {
+      if (!window.XLSX) throw new Error("Excel parser unavailable offline. Save sheet as .csv and import.");
+      const wb = window.XLSX.read(await file.arrayBuffer(), { type: "array" });
+      const raw = window.XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
+      return raw.map(r => {
         const norm = {};
         Object.keys(r).forEach(k => { norm[String(k).trim().toLowerCase()] = String(r[k] ?? "").trim(); });
         return norm;
       });
     }
-    const text = await file.text();
-    return parseCsvRows(text);
+    return parseCsvRows(await file.text());
   }
 
   function pickCol(row, candidates) {
@@ -825,13 +1555,17 @@ document.addEventListener("DOMContentLoaded", () => {
     return "";
   }
 
-  // ---- Events & Handlers ----
+  // ==================== AUTH & EVENT WIRING ====================
   async function unlockCrm() {
     loginSection.classList.add("hidden");
     dashboard.classList.remove("hidden");
     if (logoutBtn) logoutBtn.classList.remove("hidden");
+    if (refreshBtn) refreshBtn.classList.remove("hidden");
+    if (mobileSidebarToggle) mobileSidebarToggle.classList.remove("hidden");
     refreshAuthUi();
+    resetBlogEditor();
     await loadAllData();
+    switchTab("analytics");
     clearInterval(syncTimer);
     syncTimer = setInterval(loadAllData, 5000);
   }
@@ -841,9 +1575,12 @@ document.addEventListener("DOMContentLoaded", () => {
     sessionStorage.removeItem(CRM_SESSION_KEY);
     if (isSupabaseMode() && sb) await sb.signOut();
     supabaseAuthed = false;
+    if (wbGhToken) wbGhToken.value = "";
     dashboard.classList.add("hidden");
     loginSection.classList.remove("hidden");
     if (logoutBtn) logoutBtn.classList.add("hidden");
+    if (refreshBtn) refreshBtn.classList.add("hidden");
+    if (mobileSidebarToggle) mobileSidebarToggle.classList.add("hidden");
     refreshAuthUi();
   }
 
@@ -852,7 +1589,6 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       const rawUser = (userInput ? userInput.value : "").trim();
       const p = passInput ? passInput.value : "";
-
       if (isSupabaseMode()) {
         try {
           await sb.signIn(rawUser, p);
@@ -867,7 +1603,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         return;
       }
-
       const h = await sha256Hex(p);
       if (rawUser.toLowerCase() === CRM_USER && h === CRM_PASS_HASH) {
         if (loginError) loginError.classList.add("hidden");
@@ -879,38 +1614,72 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-
   if (logoutBtn) logoutBtn.addEventListener("click", lockCrm);
 
   if (sbSaveBtn) {
     sbSaveBtn.addEventListener("click", () => {
       try {
         sb.saveConfig(sbUrlEl.value, sbAnonEl.value);
-        if (sbStatusEl) {
-          sbStatusEl.textContent = "Supabase saved! Sign in above with your Supabase admin email.";
-          sbStatusEl.classList.remove("hidden");
-        }
+        if (sbStatusEl) { sbStatusEl.textContent = "Supabase saved! Sign in above with your Supabase admin email."; sbStatusEl.classList.remove("hidden"); }
         refreshAuthUi();
       } catch (err) {
-        if (sbStatusEl) {
-          sbStatusEl.textContent = err.message;
-          sbStatusEl.classList.remove("hidden");
-        }
+        if (sbStatusEl) { sbStatusEl.textContent = err.message; sbStatusEl.classList.remove("hidden"); }
       }
     });
   }
-
   if (sbClearBtn) {
     sbClearBtn.addEventListener("click", () => {
       if (sb) sb.clearConfig();
-      if (sbStatusEl) {
-        sbStatusEl.textContent = "Supabase disconnected; switched to local mode.";
-        sbStatusEl.classList.remove("hidden");
-      }
+      if (sbStatusEl) { sbStatusEl.textContent = "Disconnected Supabase; switched to local mode."; sbStatusEl.classList.remove("hidden"); }
       refreshAuthUi();
     });
   }
 
+  // Analytics Events
+  if (analyticsRangeEl) analyticsRangeEl.addEventListener("change", renderAnalyticsDashboard);
+  if (toggleCustomizeAnalyticsBtn && analyticsCustomizePanel) {
+    toggleCustomizeAnalyticsBtn.addEventListener("click", () => {
+      analyticsCustomizePanel.classList.toggle("hidden");
+      if (!analyticsCustomizePanel.classList.contains("hidden")) renderAnalyticsCustomizeToggles();
+    });
+  }
+  if (resetAnalyticsLayoutBtn) {
+    resetAnalyticsLayoutBtn.addEventListener("click", () => {
+      saveJsonStorage(ANALYTICS_CFG_KEY, DEFAULT_ANALYTICS_WIDGETS.map(w => ({ ...w })));
+      renderAnalyticsCustomizeToggles();
+      renderAnalyticsDashboard();
+      showBanner("Analytics panel layout reset to defaults.");
+    });
+  }
+  if (openCustomMetricBtn && customMetricModal) {
+    openCustomMetricBtn.addEventListener("click", () => { customMetricModal.classList.remove("hidden"); customMetricModal.classList.add("flex"); });
+  }
+  if (closeCustomMetricBtn && customMetricModal) {
+    closeCustomMetricBtn.addEventListener("click", () => { customMetricModal.classList.add("hidden"); customMetricModal.classList.remove("flex"); });
+  }
+  if (customMetricForm) {
+    customMetricForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("crmMetricTitle").value.trim();
+      if (!title) return;
+      const metric = {
+        id: `met-${Date.now()}`,
+        title,
+        source: document.getElementById("crmMetricSource").value,
+        status: document.getElementById("crmMetricStatus").value,
+        service: document.getElementById("crmMetricService").value.trim(),
+        city: document.getElementById("crmMetricCity").value.trim()
+      };
+      saveJsonStorage(CUSTOM_METRICS_KEY, [...getCustomMetrics(), metric]);
+      customMetricForm.reset();
+      customMetricModal.classList.add("hidden");
+      customMetricModal.classList.remove("flex");
+      renderAnalyticsDashboard();
+      showBanner(`Custom metric "${title}" added to Analytics!`);
+    });
+  }
+
+  // Support Online / Reply Events
   if (toggleOnlineBtn) {
     toggleOnlineBtn.addEventListener("click", async () => {
       const nextOnline = !supportStatusState.is_online;
@@ -921,6 +1690,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try { await sb.setSupportStatus(nextOnline, name); } catch (err) { showBanner(err.message, true); }
       }
       renderSupportStatusBtn();
+      renderAnalyticsDashboard();
       showBanner(nextOnline ? "Live Support is now ONLINE on the website chatbot!" : "Live Support switched OFFLINE.");
     });
   }
@@ -933,31 +1703,15 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!text) return;
       const agentName = (agentNameInput ? agentNameInput.value : "").trim() || "M4M Support Team";
       replyInput.value = "";
-
-      const msg = {
-        id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        sessionId: activeSessionId,
-        sender: "support",
-        senderName: agentName,
-        message: text,
-        createdAt: new Date().toISOString()
-      };
-
+      const msg = { id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, sessionId: activeSessionId, sender: "support", senderName: agentName, message: text, createdAt: new Date().toISOString() };
       if (bridge) {
         const cur = bridge.getChatMessages(activeSessionId);
         bridge.saveChatMessages(activeSessionId, [...cur, msg]);
-        const nextSessions = bridge.getChatSessions().map(s =>
-          s.id === activeSessionId
-            ? { ...s, status: "live_support", unreadAdmin: 0, lastMessage: text, lastMessageAt: msg.createdAt }
-            : s
-        );
-        bridge.saveChatSessions(nextSessions);
+        bridge.saveChatSessions(bridge.getChatSessions().map(s => s.id === activeSessionId ? { ...s, status: "live_support", unreadAdmin: 0, lastMessage: text, lastMessageAt: msg.createdAt } : s));
       }
-
       if (isSupabaseMode() && supabaseAuthed) {
         try { await sb.sendSupportReply(activeSessionId, text, agentName); } catch (err) { showBanner(err.message, true); }
       }
-
       await loadAllData();
     });
   }
@@ -965,177 +1719,363 @@ document.addEventListener("DOMContentLoaded", () => {
   if (markResolvedBtn) {
     markResolvedBtn.addEventListener("click", async () => {
       if (!activeSessionId) return;
-      if (bridge) {
-        const next = bridge.getChatSessions().map(s =>
-          s.id === activeSessionId ? { ...s, status: "closed", unreadAdmin: 0 } : s
-        );
-        bridge.saveChatSessions(next);
-      }
-      if (isSupabaseMode() && supabaseAuthed) {
-        try { await sb.updateChatSessionAdmin(activeSessionId, { status: "closed", unread_admin: 0 }); } catch (_) {}
-      }
+      if (bridge) bridge.saveChatSessions(bridge.getChatSessions().map(s => s.id === activeSessionId ? { ...s, status: "closed", unreadAdmin: 0 } : s));
+      if (isSupabaseMode() && supabaseAuthed) { try { await sb.updateChatSessionAdmin(activeSessionId, { status: "closed", unread_admin: 0 }); } catch (_) {} }
       await loadAllData();
-      showBanner("Chat marked closed (full transcript retained in history).");
+      showBanner("Chat marked closed (transcript saved).");
     });
   }
 
+  // Leads Events
   if (refreshBtn) refreshBtn.addEventListener("click", loadAllData);
-  [leadSearchEl, sourceFilterEl, statusFilterEl].forEach(el => el && el.addEventListener("input", renderLeadsTable));
-  if (chatFilterEl) chatFilterEl.addEventListener("change", renderChatSessionsList);
-  [blogSearchEl, blogStatusFilterEl].forEach(el => el && el.addEventListener("input", renderBlogsTable));
+  [leadSearchEl, sourceFilterEl, statusFilterEl].forEach(el => el && el.addEventListener("input", renderLeadsView));
+  if (leadsViewKanbanBtn && leadsViewTableBtn) {
+    leadsViewKanbanBtn.addEventListener("click", () => {
+      leadsViewMode = "kanban";
+      leadsViewKanbanBtn.className = "px-3 py-2 bg-amber-400 text-black font-semibold";
+      leadsViewTableBtn.className = "px-3 py-2 bg-black text-amber-300 font-semibold";
+      renderLeadsView();
+    });
+    leadsViewTableBtn.addEventListener("click", () => {
+      leadsViewMode = "table";
+      leadsViewTableBtn.className = "px-3 py-2 bg-amber-400 text-black font-semibold";
+      leadsViewKanbanBtn.className = "px-3 py-2 bg-black text-amber-300 font-semibold";
+      renderLeadsView();
+    });
+  }
 
-  if (addLeadBtn && addLeadModal) {
-    addLeadBtn.addEventListener("click", () => { addLeadModal.classList.remove("hidden"); addLeadModal.classList.add("flex"); });
-  }
-  if (closeAddModalBtn && addLeadModal) {
-    closeAddModalBtn.addEventListener("click", () => { addLeadModal.classList.add("hidden"); addLeadModal.classList.remove("flex"); });
-  }
+  if (addLeadBtn && addLeadModal) addLeadBtn.addEventListener("click", () => { addLeadModal.classList.remove("hidden"); addLeadModal.classList.add("flex"); });
+  if (closeAddModalBtn && addLeadModal) closeAddModalBtn.addEventListener("click", () => { addLeadModal.classList.add("hidden"); addLeadModal.classList.remove("flex"); });
   if (addLeadForm) {
     addLeadForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const fd = new FormData(addLeadForm);
-      const data = Object.fromEntries(fd.entries());
-      const lead = { ...data, source: "Manual", status: "New" };
+      const lead = { ...Object.fromEntries(new FormData(addLeadForm).entries()), source: "Manual", status: "New" };
       if (bridge) await bridge.recordLead(lead);
-      if (isSupabaseMode() && supabaseAuthed) {
-        try { await sb.upsertLead({ id: `lead-${Date.now()}`, ...lead }); } catch (_) {}
-      }
+      if (isSupabaseMode() && supabaseAuthed) { try { await sb.upsertLead({ id: `lead-${Date.now()}`, ...lead }); } catch (_) {} }
       addLeadForm.reset();
       addLeadModal.classList.add("hidden");
       addLeadModal.classList.remove("flex");
       await loadAllData();
-      showBanner("Manual lead added to CRM.");
+      showBanner("Lead added to CRM.");
     });
   }
 
   if (exportCsvBtn) {
     exportCsvBtn.addEventListener("click", () => {
       const headers = ["Date", "Source", "Status", "Name", "Phone", "Email", "Company", "Service", "City", "Notes"];
-      const csvRows = [
-        headers.join(","),
-        ...leadsState.map(l => [
-          l.createdAt || "", l.source || "", l.status || "", l.name || "", l.phone || "",
-          l.email || "", l.company || "", l.service || "", l.city || "", l.notes || l.details || ""
-        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","))
-      ];
+      const csvRows = [headers.join(","), ...leadsState.map(l => [l.createdAt || "", l.source || "", l.status || "", l.name || "", l.phone || "", l.email || "", l.company || "", l.service || "", l.city || "", l.notes || l.details || ""].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","))];
       const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `M4M_CRM_Leads_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(a.href);
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `M4M_CRM_Leads_${todayIso()}.csv`; a.click(); URL.revokeObjectURL(a.href);
+    });
+  }
+
+  // Contacts Events
+  [contactSearchEl, contactCityFilterEl].forEach(el => el && el.addEventListener("input", renderContactsTable));
+  if (addContactBtn && contactModal) {
+    addContactBtn.addEventListener("click", () => {
+      if (contactModalHeading) contactModalHeading.textContent = "Add New Contact";
+      if (contactEditId) contactEditId.value = "";
+      if (contactForm) contactForm.reset();
+      contactModal.classList.remove("hidden"); contactModal.classList.add("flex");
+    });
+  }
+  if (closeContactModalBtn && contactModal) closeContactModalBtn.addEventListener("click", () => { contactModal.classList.add("hidden"); contactModal.classList.remove("flex"); });
+  if (contactForm) {
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const editId = contactEditId ? contactEditId.value.trim() : "";
+      const record = {
+        id: editId || `ct-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        name: contactNameInput.value.trim(),
+        phone: contactPhoneInput.value.trim(),
+        email: contactEmailInput.value.trim(),
+        company: contactCompanyInput.value.trim(),
+        city: contactCityInput.value.trim(),
+        role: contactRoleInput.value.trim(),
+        tags: contactTagsInput.value.trim(),
+        notes: contactNotesInput.value.trim(),
+        source: "Manual",
+        updatedAt: new Date().toISOString()
+      };
+      manualContactsState = editId
+        ? manualContactsState.map(c => c.id === editId ? record : c)
+        : [record, ...manualContactsState];
+      saveJsonStorage(CONTACTS_KEY, manualContactsState);
+      if (isSupabaseMode() && supabaseAuthed && typeof sb.upsertContact === "function") {
+        try { await sb.upsertContact(record); } catch (_) {}
+      }
+      contactModal.classList.add("hidden"); contactModal.classList.remove("flex");
+      updateSidebarBadges();
+      renderContactsTable();
+      renderAnalyticsDashboard();
+      showBanner("Contact saved to CRM Directory!");
+    });
+  }
+  if (exportContactsBtn) {
+    exportContactsBtn.addEventListener("click", () => {
+      const contacts = getMergedContacts();
+      const headers = ["Name", "Role", "Company", "City", "Phone", "Email", "Tags", "Source", "Leads", "Chats", "Notes"];
+      const rows = [headers.join(","), ...contacts.map(c => [c.name, c.role, c.company, c.city, c.phone, c.email, c.tags, c.source, c.leadCount, c.chatCount, c.notes].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","))];
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `M4M_CRM_Contacts_${todayIso()}.csv`; a.click(); URL.revokeObjectURL(a.href);
+    });
+  }
+
+  // Blog & SEO Studio Events (Workbench Merged)
+  if (chatFilterEl) chatFilterEl.addEventListener("change", renderChatSessionsList);
+  [blogSearchEl, blogStatusFilterEl].forEach(el => el && el.addEventListener("input", renderBlogsTable));
+  if (toggleBlogEditorBtn && blogComposerBox) {
+    toggleBlogEditorBtn.addEventListener("click", () => {
+      const opening = blogComposerBox.classList.contains("hidden");
+      blogComposerBox.classList.toggle("hidden");
+      if (opening && !wbEditId.value) resetBlogEditor();
+    });
+  }
+  if (closeBlogEditorBtn && blogComposerBox) closeBlogEditorBtn.addEventListener("click", () => blogComposerBox.classList.add("hidden"));
+  if (wbResetFormBtn) wbResetFormBtn.addEventListener("click", resetBlogEditor);
+
+  if (wbTitle) {
+    wbTitle.addEventListener("input", () => {
+      if (!slugManuallyEdited && wbSlug && engine) wbSlug.value = engine.slugify(wbTitle.value);
+      if (wbCoverAlt && !wbCoverAlt.value.trim()) wbCoverAlt.placeholder = `${wbTitle.value.trim()} — Media 4 Masscomm`;
+      checkSlugAvailability();
+    });
+  }
+  if (wbSlug) {
+    wbSlug.addEventListener("input", () => { slugManuallyEdited = true; checkSlugAvailability(); });
+    wbSlug.addEventListener("blur", () => { if (engine) wbSlug.value = engine.slugify(wbSlug.value); checkSlugAvailability(); });
+  }
+  if (wbCanonicalUrl) wbCanonicalUrl.addEventListener("input", () => { canonicalManuallyEdited = Boolean(wbCanonicalUrl.value.trim()); });
+  if (wbSeoTitle) wbSeoTitle.addEventListener("input", () => updateCharCounter(wbSeoTitle, wbSeoTitleCount, 40, 60));
+  if (wbSeoDesc) wbSeoDesc.addEventListener("input", () => updateCharCounter(wbSeoDesc, wbSeoDescCount, 110, 160));
+  if (wbAutoSeoBtn) {
+    wbAutoSeoBtn.addEventListener("click", () => {
+      const t = (wbTitle.value || "").trim();
+      const ex = (wbExcerpt.value || "").trim();
+      if (t) wbSeoTitle.value = (t.length + 6 <= 60) ? `${t} | M4M` : t.slice(0, 60).trim();
+      if (ex) wbSeoDesc.value = ex.length <= 158 ? ex : `${ex.slice(0, 155).trim()}...`;
+      if (wbCoverAlt && !wbCoverAlt.value.trim() && t) wbCoverAlt.value = `${t} — Media 4 Masscomm Pvt. Ltd.`;
+      updateCharCounter(wbSeoTitle, wbSeoTitleCount, 40, 60);
+      updateCharCounter(wbSeoDesc, wbSeoDescCount, 110, 160);
+      checkSlugAvailability();
+    });
+  }
+  document.querySelectorAll(".wb-md-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (!wbContent) return;
+      const snippet = (btn.getAttribute("data-md-snippet") || "").replace(/\\n/g, "\n");
+      const start = wbContent.selectionStart || 0;
+      const end = wbContent.selectionEnd || 0;
+      wbContent.value = `${wbContent.value.slice(0, start)}${snippet}${wbContent.value.slice(end)}`;
+      wbContent.focus();
+      wbContent.selectionStart = wbContent.selectionEnd = start + snippet.length;
+      renderSplitPreview();
+    });
+  });
+  if (wbContent) wbContent.addEventListener("input", renderSplitPreview);
+  if (wbToggleSplitPreviewBtn && wbSplitPreviewBox) wbToggleSplitPreviewBtn.addEventListener("click", () => { wbSplitPreviewBox.classList.toggle("hidden"); renderSplitPreview(); });
+  if (wbLivePreviewBtn) wbLivePreviewBtn.addEventListener("click", () => { if (typeof window.openBlogReaderModal === "function") window.openBlogReaderModal(collectBlogFormRecord(wbStatus.value || "draft")); });
+  if (wbCoverPreset && wbCover) wbCoverPreset.addEventListener("change", () => { if (wbCoverPreset.value) wbCover.value = wbCoverPreset.value; });
+  if (wbCoverUpload && wbCover) {
+    wbCoverUpload.addEventListener("change", () => {
+      const file = wbCoverUpload.files && wbCoverUpload.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, 900 / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          if (isSupabaseMode() && supabaseAuthed && canvas.toBlob) {
+            canvas.toBlob(async (blob) => {
+              if (!blob) return;
+              try {
+                wbCover.value = await sb.uploadImage(blob, file.name.replace(/\.[^.]+$/, ".webp"));
+                showBanner("Uploaded cover image to Supabase Storage!");
+              } catch (err) {
+                wbCover.value = canvas.toDataURL("image/webp", 0.82);
+              }
+            }, "image/webp", 0.82);
+          } else {
+            wbCover.value = canvas.toDataURL("image/webp", 0.82);
+          }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function persistBlogPost(forcedStatus) {
+    if (!checkSlugAvailability()) { showBanner("Duplicate or empty URL slug!", true); wbSlug && wbSlug.focus(); return; }
+    const existingId = wbEditId.value.trim();
+    const oldSlug = wbOriginalSlug ? wbOriginalSlug.value.trim() : "";
+    const record = collectBlogFormRecord(forcedStatus);
+    const redirectObj = existingId && oldSlug && oldSlug !== record.slug && record.status === "published"
+      ? { fromSlug: oldSlug, toSlug: record.slug }
+      : null;
+
+    if (isSupabaseMode() && supabaseAuthed) {
+      try { await sb.upsertPost(record, redirectObj); }
+      catch (err) { showBanner(`Supabase save failed: ${err.message}`, true); return; }
+    }
+
+    if (existingId) {
+      blogsState = blogsState.map(p => p.id === existingId ? record : p);
+      if (redirectObj) saveRedirectsSafe([...getRedirectsSafe().filter(r => r.fromSlug !== oldSlug), redirectObj]);
+      showBanner(`Updated "${record.title}" (${record.status}).`);
+    } else {
+      blogsState = [record, ...blogsState];
+      showBanner(record.status === "draft" ? `Saved draft "${record.title}".` : `Published "${record.title}"!`);
+    }
+    saveBlogsSafe(blogsState);
+    resetBlogEditor();
+    updateSidebarBadges();
+    renderAnalyticsDashboard();
+    renderBlogsTable();
+  }
+
+  if (wbSaveDraftBtn) wbSaveDraftBtn.addEventListener("click", () => { if (!wbTitle.value.trim()) { showBanner("Enter a Blog Title first.", true); return; } persistBlogPost("draft"); });
+  if (wbPostForm) wbPostForm.addEventListener("submit", (e) => { e.preventDefault(); persistBlogPost(wbStatus.value || "published"); });
+
+  if (wbDownloadZipBtn && engine) {
+    wbDownloadZipBtn.addEventListener("click", () => {
+      const files = engine.buildPublishPackageFiles(blogsState, getRedirectsSafe());
+      const blob = new Blob([engine.buildZipBytes(files)], { type: "application/zip" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `media4masscomm-blog-package-${todayIso()}.zip`; a.click(); URL.revokeObjectURL(a.href);
+      showBanner(`Downloaded ZIP package (${files.length} files: static HTML, sitemap, robots & blog-data.js).`);
+    });
+  }
+  if (wbDownloadDataBtn && engine) {
+    wbDownloadDataBtn.addEventListener("click", () => {
+      const blob = new Blob([engine.generateBlogDataJs(blogsState)], { type: "application/javascript;charset=utf-8" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "blog-data.js"; a.click(); URL.revokeObjectURL(a.href);
+    });
+  }
+  if (wbCopyDataBtn && engine) {
+    wbCopyDataBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(engine.generateBlogDataJs(blogsState)); showBanner("blog-data.js copied to clipboard!"); } catch (_) {}
+    });
+  }
+  if (wbSeedSupabaseBtn && engine) {
+    wbSeedSupabaseBtn.addEventListener("click", async () => {
+      if (!(isSupabaseMode() && supabaseAuthed)) { showBanner("Connect Supabase Admin first.", true); return; }
+      try { await sb.seedPosts(blogsState.map(engine.normalizePost)); await loadAllData(); showBanner(`Seeded ${blogsState.length} posts into Supabase!`); } catch (err) { showBanner(err.message, true); }
+    });
+  }
+  if (wbResetDefaultsBtn) {
+    wbResetDefaultsBtn.addEventListener("click", async () => {
+      if (!confirm("Reset browser blog edits back to default published posts?")) return;
+      localStorage.removeItem("m4m_blog_posts_v1");
+      localStorage.removeItem("m4m_blog_redirects_v1");
+      await loadAllData();
+      resetBlogEditor();
+      showBanner("Reset to repository default posts.");
+    });
+  }
+  if (wbPushGithubBtn && engine) {
+    wbPushGithubBtn.addEventListener("click", async () => {
+      const repo = (wbGhRepo ? wbGhRepo.value : "mrbanarasi/Media4Masscomm").trim();
+      const branch = (wbGhBranch ? wbGhBranch.value : "main").trim() || "main";
+      const token = (wbGhToken ? wbGhToken.value : "").trim();
+      if (!token) { alert("Paste your GitHub Personal Access Token (RAM-only — never stored)."); return; }
+      const setProg = (m) => { if (wbGhStatus) { wbGhStatus.classList.remove("hidden"); wbGhStatus.textContent = m; } };
+      const ghFetch = async (url, opts = {}) => {
+        const res = await fetch(url, { ...opts, headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", ...(opts.headers || {}) } });
+        if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+        return res.json();
+      };
+      wbPushGithubBtn.disabled = true;
+      setProg("1/5 Connecting to GitHub...");
+      try {
+        const baseApi = `https://api.github.com/repos/${repo}`;
+        const refData = await ghFetch(`${baseApi}/git/ref/heads/${encodeURIComponent(branch)}`);
+        const commitData = await ghFetch(`${baseApi}/git/commits/${refData.object.sha}`);
+        const treeData = await ghFetch(`${baseApi}/git/trees/${commitData.tree.sha}?recursive=1`);
+        const pkgFiles = engine.buildPublishPackageFiles(blogsState, getRedirectsSafe());
+        const newPathsSet = new Set(pkgFiles.map(f => f.path));
+        const deletions = (treeData.tree || []).filter(i => /^asset\/blog\/[^/]+\/index\.html$/i.test(i.path) && !newPathsSet.has(i.path)).map(i => ({ path: i.path, mode: "100644", type: "blob", sha: null }));
+        const treeEntries = [];
+        for (let i = 0; i < pkgFiles.length; i++) {
+          setProg(`3/5 Uploading (${i + 1}/${pkgFiles.length}): ${pkgFiles[i].path}`);
+          const b = await ghFetch(`${baseApi}/git/blobs`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: pkgFiles[i].content, encoding: "utf-8" }) });
+          treeEntries.push({ path: pkgFiles[i].path, mode: "100644", type: "blob", sha: b.sha });
+        }
+        setProg("4/5 Creating commit...");
+        const newTree = await ghFetch(`${baseApi}/git/trees`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ base_tree: commitData.tree.sha, tree: [...treeEntries, ...deletions] }) });
+        const newCommit = await ghFetch(`${baseApi}/git/commits`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: `Publish blog updates (${pkgFiles.length} files) via M4M CRM`, tree: newTree.sha, parents: [refData.object.sha] }) });
+        const updated = await ghFetch(`${baseApi}/git/refs/heads/${encodeURIComponent(branch)}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sha: newCommit.sha, force: false }) });
+        setProg(`Success! Confirmed commit ${updated.object.sha.slice(0, 7)} on ${branch}.`);
+        showBanner("GitHub commit confirmed!");
+      } catch (err) {
+        setProg(`Failed: ${err.message}`);
+        showBanner(`GitHub push failed: ${err.message}`, true);
+      } finally {
+        wbPushGithubBtn.disabled = false;
+      }
     });
   }
 
   if (rebuildBtn) {
     rebuildBtn.addEventListener("click", async () => {
-      if (!(isSupabaseMode() && supabaseAuthed)) {
-        showBanner("Connect Supabase Admin & deploy Edge Function first to trigger live GitHub rebuild.", true);
-        return;
-      }
+      if (!(isSupabaseMode() && supabaseAuthed)) { showBanner("Connect Supabase Admin first or use Download ZIP / Push to GitHub.", true); return; }
       rebuildBtn.disabled = true;
-      try {
-        await sb.triggerRebuild();
-        showBanner("GitHub Actions static rebuild dispatched! Live site will update in ~1 min.");
-      } catch (err) {
-        showBanner(err.message, true);
-      } finally {
-        rebuildBtn.disabled = false;
-      }
+      try { await sb.triggerRebuild(); showBanner("GitHub Actions static rebuild dispatched!"); } catch (err) { showBanner(err.message, true); } finally { rebuildBtn.disabled = false; }
     });
   }
 
   if (copySnippetBtn && snippetPre) {
-    copySnippetBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(snippetPre.textContent);
-        showBanner("Supabase public config snippet copied! Paste inside M4M_CONFIG in asset/js/script.js.");
-      } catch (_) {}
-    });
+    copySnippetBtn.addEventListener("click", async () => { try { await navigator.clipboard.writeText(snippetPre.textContent); showBanner("Config snippet copied!"); } catch (_) {} });
   }
 
-  // ---- Chatbot Settings & Training Event Listeners ----
-  if (botAvatarInput && botAvatarPreview) {
-    botAvatarInput.addEventListener("input", () => {
-      botAvatarPreview.src = botAvatarInput.value.trim() || "img/chatbots.webp";
-    });
-  }
-
+  // Chatbot Training Events
+  if (botAvatarInput && botAvatarPreview) botAvatarInput.addEventListener("input", () => { botAvatarPreview.src = botAvatarInput.value.trim() || "img/chatbots.webp"; });
   if (botConfigForm) {
     botConfigForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       botConfigState = {
-        botName: (botNameInput ? botNameInput.value : "").trim() || "Anuj",
-        botRole: (botRoleInput ? botRoleInput.value : "").trim() || "Event & Branding Specialist",
-        avatarPath: (botAvatarInput ? botAvatarInput.value : "").trim() || "img/chatbots.webp",
-        welcomeEn: (botWelcomeEn ? botWelcomeEn.value : "").trim(),
-        welcomeHi: (botWelcomeHi ? botWelcomeHi.value : "").trim(),
-        readBlogs: botReadBlogsChk ? botReadBlogsChk.checked : true,
-        autoHinglish: botAutoHinglishChk ? botAutoHinglishChk.checked : true
+        botName: (botNameInput.value || "").trim() || "Anuj",
+        botRole: (botRoleInput.value || "").trim() || "Event & Branding Specialist",
+        avatarPath: (botAvatarInput.value || "").trim() || "img/chatbots.webp",
+        welcomeEn: botWelcomeEn.value.trim(),
+        welcomeHi: botWelcomeHi.value.trim(),
+        readBlogs: botReadBlogsChk.checked,
+        autoHinglish: botAutoHinglishChk.checked
       };
       await persistChatbotKnowledge("config", botConfigState);
       renderChatbotTrainingUi();
-      showBanner("Chatbot identity & language settings saved!");
+      showBanner("Chatbot settings saved!");
     });
   }
-
   if (botSimForm && window.M4MChatbotEngine) {
     botSimForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const q = (botSimInput ? botSimInput.value : "").trim();
+      const q = (botSimInput.value || "").trim();
       if (!q) return;
-      if (botSimOutput) botSimOutput.textContent = "Thinking...";
-      const res = await window.M4MChatbotEngine.generateReply(q, {
-        previousMessages: [],
-        visitorProfile: {},
-        prevLang: "en"
-      });
-      if (botSimMeta) {
-        botSimMeta.textContent = `Language: ${res.lang === "hi" ? "Hinglish" : "English"} • Source: ${res.sourceType} (${res.sourceTitle})`;
-        botSimMeta.classList.remove("hidden");
-      }
-      if (botSimOutput) botSimOutput.textContent = res.reply;
+      botSimOutput.textContent = "Thinking...";
+      const res = await window.M4MChatbotEngine.generateReply(q, { previousMessages: [], visitorProfile: {}, prevLang: "en" });
+      if (botSimMeta) { botSimMeta.textContent = `Language: ${res.lang === "hi" ? "Hinglish" : "English"} • Source: ${res.sourceType} (${res.sourceTitle})`; botSimMeta.classList.remove("hidden"); }
+      botSimOutput.textContent = res.reply;
     });
   }
-
   if (qaForm) {
     qaForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const editId = qaEditId ? qaEditId.value.trim() : "";
-      const item = {
-        id: editId || `qa-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        question: (qaQuestion ? qaQuestion.value : "").trim(),
-        keywords: (qaKeywords ? qaKeywords.value : "").trim(),
-        category: (qaCategory ? qaCategory.value : "").trim() || "General",
-        answerEn: (qaAnswerEn ? qaAnswerEn.value : "").trim(),
-        answerHi: (qaAnswerHi ? qaAnswerHi.value : "").trim(),
-        link: (qaLink ? qaLink.value : "").trim()
-      };
-      qaState = editId
-        ? qaState.map(x => x.id === editId ? item : x)
-        : [item, ...qaState];
+      const item = { id: editId || `qa-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, question: qaQuestion.value.trim(), keywords: qaKeywords.value.trim(), category: qaCategory.value.trim() || "General", answerEn: qaAnswerEn.value.trim(), answerHi: qaAnswerHi.value.trim(), link: qaLink.value.trim() };
+      qaState = editId ? qaState.map(x => x.id === editId ? item : x) : [item, ...qaState];
       await persistChatbotKnowledge("qa", qaState);
-      qaForm.reset();
-      if (qaEditId) qaEditId.value = "";
-      if (qaCategory) qaCategory.value = "General";
-      if (qaCancelEditBtn) qaCancelEditBtn.classList.add("hidden");
-      renderChatbotTrainingUi();
-      showBanner("Q&A pair saved to Anuj chatbot knowledge!");
+      qaForm.reset(); if (qaEditId) qaEditId.value = ""; if (qaCategory) qaCategory.value = "General"; if (qaCancelEditBtn) qaCancelEditBtn.classList.add("hidden");
+      renderChatbotTrainingUi(); renderAnalyticsDashboard(); showBanner("Q&A saved!");
     });
   }
-
-  if (qaCancelEditBtn) {
-    qaCancelEditBtn.addEventListener("click", () => {
-      if (qaForm) qaForm.reset();
-      if (qaEditId) qaEditId.value = "";
-      qaCancelEditBtn.classList.add("hidden");
-    });
-  }
-
+  if (qaCancelEditBtn) qaCancelEditBtn.addEventListener("click", () => { qaForm && qaForm.reset(); if (qaEditId) qaEditId.value = ""; qaCancelEditBtn.classList.add("hidden"); });
   if (qaFileInput) {
     qaFileInput.addEventListener("change", async () => {
-      const file = qaFileInput.files && qaFileInput.files[0];
-      if (!file) return;
+      const file = qaFileInput.files && qaFileInput.files[0]; if (!file) return;
       try {
         const rows = await readSpreadsheetOrCsvFile(file);
         const imported = [];
@@ -1143,181 +2083,75 @@ document.addEventListener("DOMContentLoaded", () => {
           const question = pickCol(r, ["question", "query", "sawaal", "intent"]);
           const answerEn = pickCol(r, ["answer_en", "english", "answer"]);
           const answerHi = pickCol(r, ["answer_hi", "hinglish", "hindi"]);
-          if (!question || (!answerEn && !answerHi)) return;
-          imported.push({
-            id: `qa-imp-${Date.now()}-${idx}`,
-            question,
-            keywords: pickCol(r, ["keywords", "tags", "keyword"]),
-            category: pickCol(r, ["category", "topic"]) || "Imported",
-            answerEn: answerEn || answerHi,
-            answerHi,
-            link: pickCol(r, ["link", "url", "slug"])
-          });
+          if (question && (answerEn || answerHi)) imported.push({ id: `qa-imp-${Date.now()}-${idx}`, question, keywords: pickCol(r, ["keywords", "tags"]), category: pickCol(r, ["category"]) || "Imported", answerEn: answerEn || answerHi, answerHi, link: pickCol(r, ["link", "url"]) });
         });
-        if (!imported.length) {
-          showBanner("No valid Q&A rows found. Use columns: Question, Keywords, Category, Answer_EN, Answer_HI, Link.", true);
-        } else {
-          qaState = [...imported, ...qaState];
-          await persistChatbotKnowledge("qa", qaState);
-          renderChatbotTrainingUi();
-          showBanner(`Imported ${imported.length} Q&A pair(s) into Anuj chatbot!`);
-        }
-      } catch (err) {
-        showBanner(err.message || "Could not parse Q&A file.", true);
-      } finally {
-        qaFileInput.value = "";
-      }
+        if (!imported.length) showBanner("No valid Q&A rows found.", true);
+        else { qaState = [...imported, ...qaState]; await persistChatbotKnowledge("qa", qaState); renderChatbotTrainingUi(); renderAnalyticsDashboard(); showBanner(`Imported ${imported.length} Q&As!`); }
+      } catch (err) { showBanner(err.message, true); } finally { qaFileInput.value = ""; }
     });
   }
-
   if (downloadQaTemplateBtn) {
     downloadQaTemplateBtn.addEventListener("click", () => {
-      const sample = [
-        ["Question", "Keywords", "Category", "Answer_EN", "Answer_HI", "Link"],
-        [
-          "What is the minimum lead time for exhibition stall fabrication?",
-          "exhibition, stall, booth, timeline, days, lead time",
-          "Exhibition",
-          "For custom 3D wooden/octanorm exhibition stalls in Delhi NCR & pan-India, we recommend 10 to 15 days so 3D design, fabrication, and graphics print cleanly.",
-          "Custom 3D exhibition stall fabrication ke liye 10 se 15 din ka time best rehta hai taaki 3D design, carpentry aur branding perfect finish ke saath tayyar ho sake.",
-          "service.html"
-        ],
-        [
-          "Do you organize RWA residential society carnivals in Gurugram?",
-          "rwa, society, carnival, mela, gurugram, activation",
-          "RWA Activities",
-          "Yes! We run end-to-end RWA activations, festive melas, kids zones, stalls, and lead-capture engagements across premium Gurugram and NCR societies.",
-          "Haan bilkul! Hum Gurugram aur Delhi NCR ki societies mein complete RWA carnivals, festive melas aur lead-generation activities execute karte hain.",
-          "service.html"
-        ]
-      ];
+      const sample = [["Question", "Keywords", "Category", "Answer_EN", "Answer_HI", "Link"], ["What is the minimum lead time for exhibition stall fabrication?", "exhibition, stall, booth, timeline", "Exhibition", "We recommend 10 to 15 days for custom 3D wooden stalls.", "Custom 3D stall ke liye 10 se 15 din best rehta hai.", "service.html"]];
       const csv = sample.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "Anuj_Chatbot_QA_Template.csv";
-      a.click();
-      URL.revokeObjectURL(a.href);
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = "Anuj_Chatbot_QA_Template.csv"; a.click();
     });
   }
-
   if (exportQaCsvBtn) {
     exportQaCsvBtn.addEventListener("click", () => {
-      const rows = [
-        ["Question", "Keywords", "Category", "Answer_EN", "Answer_HI", "Link"],
-        ...qaState.map(q => [q.question, q.keywords, q.category, q.answerEn, q.answerHi, q.link])
-      ];
+      const rows = [["Question", "Keywords", "Category", "Answer_EN", "Answer_HI", "Link"], ...qaState.map(q => [q.question, q.keywords, q.category, q.answerEn, q.answerHi, q.link])];
       const csv = rows.map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `M4M_Anuj_Trained_QA_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(a.href);
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = `M4M_Anuj_QA_${todayIso()}.csv`; a.click();
     });
   }
-
+  if (resetQaDefaultsBtn && bridge && typeof bridge.resetChatbotQaDefaults === "function") {
+    resetQaDefaultsBtn.addEventListener("click", async () => {
+      if (!confirm("Restore default pre-built Media 4 Masscomm Q&As?")) return;
+      qaState = bridge.resetChatbotQaDefaults();
+      await persistChatbotKnowledge("qa", qaState);
+      renderChatbotTrainingUi(); renderAnalyticsDashboard(); showBanner(`Restored ${qaState.length} default Q&As!`);
+    });
+  }
   if (articleForm) {
     articleForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const editId = articleEditId ? articleEditId.value.trim() : "";
-      const art = {
-        id: editId || `art-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        title: (articleTitle ? articleTitle.value : "").trim(),
-        keywords: (articleKeywords ? articleKeywords.value : "").trim(),
-        url: (articleUrl ? articleUrl.value : "").trim(),
-        content: (articleContent ? articleContent.value : "").trim()
-      };
-      articlesState = editId
-        ? articlesState.map(x => x.id === editId ? art : x)
-        : [art, ...articlesState];
+      const art = { id: editId || `art-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, title: articleTitle.value.trim(), keywords: articleKeywords.value.trim(), url: articleUrl.value.trim(), content: articleContent.value.trim() };
+      articlesState = editId ? articlesState.map(x => x.id === editId ? art : x) : [art, ...articlesState];
       await persistChatbotKnowledge("articles", articlesState);
-      articleForm.reset();
-      if (articleEditId) articleEditId.value = "";
-      if (articleCancelEditBtn) articleCancelEditBtn.classList.add("hidden");
-      renderChatbotTrainingUi();
-      showBanner("Training article saved! Anuj can now answer queries from it.");
+      articleForm.reset(); if (articleEditId) articleEditId.value = ""; if (articleCancelEditBtn) articleCancelEditBtn.classList.add("hidden");
+      renderChatbotTrainingUi(); renderAnalyticsDashboard(); showBanner("Training article saved!");
     });
   }
-
-  if (articleCancelEditBtn) {
-    articleCancelEditBtn.addEventListener("click", () => {
-      if (articleForm) articleForm.reset();
-      if (articleEditId) articleEditId.value = "";
-      articleCancelEditBtn.classList.add("hidden");
-    });
-  }
-
+  if (articleCancelEditBtn) articleCancelEditBtn.addEventListener("click", () => { articleForm && articleForm.reset(); if (articleEditId) articleEditId.value = ""; articleCancelEditBtn.classList.add("hidden"); });
   if (articleFileInput) {
     articleFileInput.addEventListener("change", async () => {
-      const file = articleFileInput.files && articleFileInput.files[0];
-      if (!file) return;
+      const file = articleFileInput.files && articleFileInput.files[0]; if (!file) return;
       try {
-        const fname = (file.name || "").toLowerCase();
-        const imported = [];
+        const fname = (file.name || "").toLowerCase(); const imported = [];
         if (fname.endsWith(".txt") || fname.endsWith(".md")) {
           const text = (await file.text()).trim();
-          const titleLine = text.split("\n")[0].replace(/^#+\s*/, "").trim() || file.name.replace(/\.(txt|md)$/i, "");
-          imported.push({
-            id: `art-imp-${Date.now()}`,
-            title: titleLine,
-            keywords: fname.replace(/\.(txt|md)$/i, "").replace(/[-_]+/g, ", "),
-            url: "",
-            content: text
-          });
+          imported.push({ id: `art-imp-${Date.now()}`, title: text.split("\n")[0].replace(/^#+\s*/, "").trim() || file.name, keywords: fname.replace(/\.(txt|md)$/i, ""), url: "", content: text });
         } else {
           const rows = await readSpreadsheetOrCsvFile(file);
           rows.forEach((r, idx) => {
-            const title = pickCol(r, ["title", "heading", "topic", "article"]);
-            const content = pickCol(r, ["content", "body", "article_text", "text", "description"]);
-            if (!title || !content) return;
-            imported.push({
-              id: `art-imp-${Date.now()}-${idx}`,
-              title,
-              keywords: pickCol(r, ["keywords", "tags", "category"]),
-              url: pickCol(r, ["url", "link"]),
-              content
-            });
+            const title = pickCol(r, ["title", "heading", "topic"]); const content = pickCol(r, ["content", "body", "text", "description"]);
+            if (title && content) imported.push({ id: `art-imp-${Date.now()}-${idx}`, title, keywords: pickCol(r, ["keywords", "tags"]), url: pickCol(r, ["url", "link"]), content });
           });
         }
-        if (!imported.length) {
-          showBanner("No valid articles found. For Excel/CSV use Title & Content columns, or upload a .txt/.md file.", true);
-        } else {
-          articlesState = [...imported, ...articlesState];
-          await persistChatbotKnowledge("articles", articlesState);
-          renderChatbotTrainingUi();
-          showBanner(`Imported ${imported.length} training article(s) into Anuj chatbot!`);
-        }
-      } catch (err) {
-        showBanner(err.message || "Could not import article file.", true);
-      } finally {
-        articleFileInput.value = "";
-      }
+        if (!imported.length) showBanner("No valid articles found.", true);
+        else { articlesState = [...imported, ...articlesState]; await persistChatbotKnowledge("articles", articlesState); renderChatbotTrainingUi(); renderAnalyticsDashboard(); showBanner(`Imported ${imported.length} article(s)!`); }
+      } catch (err) { showBanner(err.message, true); } finally { articleFileInput.value = ""; }
     });
   }
-
-  if (resetQaDefaultsBtn && bridge && typeof bridge.resetChatbotQaDefaults === "function") {
-    resetQaDefaultsBtn.addEventListener("click", async () => {
-      if (!confirm("Restore default pre-built Media 4 Masscomm Q&As? This resets custom edits to defaults.")) return;
-      qaState = bridge.resetChatbotQaDefaults();
-      await persistChatbotKnowledge("qa", qaState);
-      renderChatbotTrainingUi();
-      showBanner(`Restored ${qaState.length} pre-built Q&A pairs!`);
-    });
-  }
-
   if (macroForm) {
     macroForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const label = (macroLabelInput ? macroLabelInput.value : "").trim();
-      const text = (macroTextInput ? macroTextInput.value : "").trim();
+      const label = macroLabelInput.value.trim(); const text = macroTextInput.value.trim();
       if (!label || !text) return;
       macrosState = [...macrosState, { id: `mac-${Date.now()}`, label, text }];
       await persistChatbotKnowledge("macros", macrosState);
-      macroForm.reset();
-      renderChatMacrosBar();
-      renderChatbotTrainingUi();
-      showBanner("Support pre-reply template added!");
+      macroForm.reset(); renderChatMacrosBar(); renderChatbotTrainingUi(); showBanner("Pre-reply template added!");
     });
   }
 
@@ -1332,13 +2166,9 @@ document.addEventListener("DOMContentLoaded", () => {
   (async () => {
     if (isSupabaseMode() && sb) {
       const sess = await sb.getSession();
-      if (sess) {
-        supabaseAuthed = true;
-        await unlockCrm();
-      }
+      if (sess) { supabaseAuthed = true; await unlockCrm(); }
     } else if (sessionStorage.getItem(CRM_SESSION_KEY) === CRM_PASS_HASH) {
       await unlockCrm();
     }
   })();
 });
-
